@@ -1,0 +1,248 @@
+# TASK.md — Autoware 学习手册实施任务与进度
+
+> 方案与验收口径：`PLAN.md`（冲突时以 PLAN 为准，改动先登记在本文件「偏差与决策记录」）。
+> 用途：把实现拆成可独立完成、可验收的小任务，作为跨会话的上下文锚点；内容较多，一次只做一个任务，避免上下文失控。
+> 最近更新：2026-12-18
+
+---
+
+## 0. 使用与同步规则
+
+### 状态图例
+
+| 状态 | 含义 | 标记时机 |
+|---|---|---|
+| `[ ]` | 待办 | 初始 / 重置 |
+| `[~]` | 进行中 | 开工前标记；同一时间最多 1 个主任务 |
+| `[x]` | 已完成 | 产出存在且验证通过后标记 |
+| `[!]` | 阻塞 | 写清阻塞原因与待确认项 |
+| `[-]` | 跳过 | 评审决定不做，写原因 |
+
+### 执行约定
+
+1. **上下文恢复**：每次开始工作先读本文件「当前状态」+ 本次任务所在表格 + 必要时再读 `PLAN.md` 对应小节；不整篇加载长文档。
+2. **一次一个任务**：开工前一分钟把任务改为 `[~]`；完成后改为 `[x]` 并更新「进度总览」与顶部「最近更新」；阻塞改 `[!]`。
+3. **完成定义（DoD）**：
+   - 产出写入计划路径，无未完成占位；
+   - 涉及构建/路由的通过 `npm run build` 与对应检查；
+   - 满足 PLAN 模板（一句话定位 + 本节精要 + 正文 + 常见坑 + 相关页面 + 原始文档引用）；
+   - 满足双端要求（PC 1280/1440px + 手机 360/390px）；
+   - 文案用中文重写、自绘图示，不复制官方截图/整段英文。
+4. **提交粒度**：一个任务或同波次小任务一次提交；message 用 `feat:` / `docs:` / `fix:` / `chore:` 前缀；未经要求不 `amend` / `push`。
+5. **阶段门**：M0 确认完成 → M1 验收通过 → M2 全部完成（无占位）→ M3 最终验收；阶段切换时同步「进度总览」与「里程碑验收」。
+6. **变更管理**：发现与 PLAN 不一致时，先写入文末「偏差与决策记录」，再继续实现；不静默改变口径。
+
+### 当前状态
+
+- **当前阶段**：M0 方案冻结与基线
+- **当前任务**：`K0.1` 方案评审确认（待用户确认 `PLAN.md` 第 8 节 11 项）
+- **下一步顺序**：`K0.1` → `K0.2` → `K0.3` → `M1-01`
+- **必需口径速记**：
+  - 规模：41 页 = 首页 1 + 架构 7 + 安装 6 + 仿真 8 + 教程 8 + 参考设计 3 + 数据集 3 + 知识索引 5
+  - 版本锚点：官方文档 `main` 分支 / Autoware 2.0.0（2026-12-18 快照）
+  - 定位：学习整理站点，不取代官方文档；每页末尾保留相关原始文档引用链接
+  - 双端：PC（1280/1440px）与手机（360/390px）均需阅读与操作友好
+  - 提交基线：`26e9be4`（以 `git log --oneline -3` 实际结果为准）
+
+### 上下文恢复卡（可直接粘贴到新会话）
+
+```text
+请先读 /Users/moks/Develop/git/github/autoware_learn/TASK.md 的「当前状态」与对应阶段任务表，
+再按 PLAN.md 对应小节执行下一个未完成任务。一次只做一个任务，完成后同步 TASK.md 状态、进度总览并提交。
+```
+
+---
+
+## 1. 进度总览
+
+| 阶段 | 任务总数 | 已完成 | 进行中 | 待办/阻塞 | 里程碑状态 |
+|---|---:|---:|---:|---:|---|
+| M0 方案冻结与基线 | 4 | 1 | 0 | 3 | `[~]` 进行中 |
+| M1 地基可预览 | 16 | 0 | 0 | 16 | `[ ]` 待办 |
+| M2 内容与组件 | 67 | 0 | 0 | 67 | `[ ]` 待办 |
+| M3 部署与最终验收 | 10 | 0 | 0 | 10 | `[ ]` 待办 |
+| **合计** | **97** | **1** | **0** | **96** | — |
+
+交付物进度：内容页 + 首页 0/41（M1 先建 41 个路由占位）；交互组件 0/23（M1 先交付 4 个基础版）；部署文件 0/4；README 0/1。
+
+---
+
+## 2. M0 方案冻结与基线
+
+| ID | 任务 | 产出 / 验收 | 依赖 | 状态 |
+|---|---|---|---|---|
+| K0.1 | 方案评审确认 | 确认 `PLAN.md` 第 8 节 11 项；如有调整先改 PLAN 再动工 | — | `[ ]` |
+| K0.2 | 记录官方基线 | 确认文档源码（`/tmp/opencode/autoware-documentation` 或重新稀疏克隆），记录 commit hash、Autoware 2.0.0、快照日期到 `PLAN.md` 第 0 节 | K0.1 | `[ ]` |
+| K0.3 | 盘点可复用资产 | 列出 `ros2_jazzy` 可复用的配置/主题/组件/数据/部署文件与改造点，存入实施笔记（可写入本文件或临时会话） | K0.1 | `[ ]` |
+| K0.4 | 建立 TASK.md 与同步规则 | 本文件创建完成，状态图例、进度总览、阶段任务表可用 | — | `[x]` |
+
+---
+
+## 3. M1 地基可预览
+
+> 目标：可运行站点骨架 + 数据层 + 41 个路由占位 + 4 个基础交互组件；验收通过后才进入 M2。
+
+| ID | 任务 | 产出 / 文件 | 验收要点 | 依赖 | 状态 |
+|---|---|---|---|---|---|
+| M1-01 | 工程脚手架 | `package.json`、`.gitignore`、npm scripts（`dev`/`build`/`preview`）、VitePress 1.6 + Vue 3 依赖 | `npm install` 成功，脚本可执行 | K0.1 | `[ ]` |
+| M1-02 | VitePress 配置 | `docs/.vitepress/config.mts` | `BASE_PATH` 支持、本地搜索、`cleanUrls`、head/favicon、8 项顶部导航、7 个板块 41 路由侧边栏 | M1-01 | `[ ]` |
+| M1-03 | 主题入口与全局样式 | `docs/.vitepress/theme/index.ts`、`custom.css` | Autoware 品牌色、暗色模式、提示块、表格/代码/双端样式、页脚定位声明 | M1-02 | `[ ]` |
+| M1-04 | 品牌资源 | `docs/public/favicon.svg`、`logo.svg` | 站点图标与 logo 生效，无外部图片依赖 | M1-01 | `[ ]` |
+| M1-05 | 拓扑数据 | `docs/.vitepress/data/topology.ts` | 41 节点、六方向分类、路径、摘要、依赖边、官方链接、精要字段完整 | M1-02 | `[ ]` |
+| M1-06 | 总结与路线数据 | `docs/.vitepress/data/summary.ts` | 六方向精要总结 + 4 条学习路线阶段定义 + 自检点 | M1-05 | `[ ]` |
+| M1-07 | 官方文档映射数据 | `docs/.vitepress/data/official-index.ts` | 6 方向 + Home/Contributing/Community 栏目映射字段完整 | M1-02 | `[ ]` |
+| M1-08 | 术语数据 | `docs/.vitepress/data/glossary.ts` | 80+ 中英术语、分组、解释 | M1-02 | `[ ]` |
+| M1-09 | 场景元数据 | `docs/.vitepress/data/scenarios.ts` | 基础/进阶场景、操作要点、快捷键、对应页面 | M1-05 | `[ ]` |
+| M1-10 | 数据集元数据 | `docs/.vitepress/data/datasets.ts` | Istanbul / Bus-ODD / AutoCore.ai 传感器、格式、大小、下载与回放入口 | M1-05 | `[ ]` |
+| M1-11 | 页面模板 + 41 路由占位 | `docs/**/*.md` 41 个页面 | 每页含一句话定位、本节精要（3–5 条）、原始文档引用占位；无 404 路由 | M1-02、M1-03、M1-05 | `[ ]` |
+| M1-12 | `HomeLanding` 基础 | `theme/components/HomeLanding.vue` | Hero、六方向入口卡片、事实卡、主按钮可点击；PC/手机可用 | M1-05、M1-11 | `[ ]` |
+| M1-13 | `PageIndex` 基础 | `theme/components/PageIndex.vue` | 按方向/关键词筛选全部页面并跳转 | M1-05、M1-11 | `[ ]` |
+| M1-14 | `KnowledgeGraph` 基础 | `theme/components/KnowledgeGraph.vue` | 节点着色、筛选、搜索、拖拽、缩放、重置、点击跳转、手机列表视图基础 | M1-05、M1-11 | `[ ]` |
+| M1-15 | `ArchLayers` 基础 | `theme/components/ArchLayers.vue` | 七栈分层展示 + Architecture 2.0 标注，可嵌入首页与内容页 | M1-05 | `[ ]` |
+| M1-16 | M1 验收与进度同步 | 验收记录、TASK 状态、PLAN 执行记录 | `npm run build` 通过；41 路由可访问；亮/暗色、搜索、PC + 390px 手机首屏/导航可用且无页面级横向溢出 | M1-01～M1-15 | `[ ]` |
+
+---
+
+## 4. M2 内容与组件
+
+> 波次顺序：2A 首页+架构 → 2B 安装 → 2C 仿真 → 2D 教程 → 2E 参考设计+数据集 → 2F 知识索引 → 2G 验收。
+> 每页必须遵循 PLAN 4.2 模板，并在文末列出涉及的原始文档引用链接（可多条）。
+
+### 2A 首页与架构设计（`/architecture/`，7 页 + 首页 + 6 组件）
+
+| ID | 任务 | 路径 / 文件 | 产出要点 | 依赖 | 状态 |
+|---|---|---|---|---|---|
+| H1 | 首页完整内容 | `docs/index.md` + `HomeLanding` 完整 | 六方向精要总结、4 步推荐路径、事实卡、方向入口、知识图谱入口 | M1-16 | `[ ]` |
+| A1 | 架构总览 | `/architecture/` | 定位与能力、microautonomy、Core/Universe/Index、七栈全景、阅读地图 | M1-16 | `[ ]` |
+| A2 | 核心概念与仓库模型 | `/architecture/concepts-repos` | 组件接口 vs AD API、仓库演进、关键仓库表、`.repos` 文件族、发布流程 | M1-16 | `[ ]` |
+| A3 | 架构 2.0：生成器—选择器 | `/architecture/architecture-v2` | 固定管线 vs generator–selector、`planning_setting`、Selector 未启用、Diffusion Planner、AI 模型 | M1-16 | `[ ]` |
+| A4 | 组件栈（上） | `/architecture/components-environment` | Sensing / Map / Localization / Perception 输入输出与目录结构 | M1-16 | `[ ]` |
+| A5 | 组件栈（下） | `/architecture/components-planning` | Planning / Control / Vehicle interface、MRM、command gate、operation mode | M1-16 | `[ ]` |
+| A6 | 接口设计 | `/architecture/interfaces` | 三类接口、四种通信方式与 ROS 映射、命名/数据结构约定、版本兼容 | M1-16 | `[ ]` |
+| A7 | 启动与运行架构 | `/architecture/launch-runtime` | `autoware_launch` 三配置、sensor kit/vehicle launch、地图目录、节点图入口 | M1-16 | `[ ]` |
+| CA1 | `ArchLayers` 完整 | `theme/components/ArchLayers.vue` | 七栈交互分层与 2.0 标注完善，A1/A4/A5 复用 | M1-16 | `[ ]` |
+| CA2 | `RepoLayers` | `theme/components/RepoLayers.vue` | Core/Universe/Index 嵌套层与仓库依赖图 | M1-16 | `[ ]` |
+| CA3 | `GeneratorSelector` | `theme/components/GeneratorSelector.vue` | Generator → Candidate → Selector → Trajectory，可切 `rule_based`/`diffusion_planner` | M1-16 | `[ ]` |
+| CA4 | `ComponentFlow` | `theme/components/ComponentFlow.vue` | 七栈可点击链路，与 A4/A5/S1 联动 | M1-16 | `[ ]` |
+| CA5 | `InterfaceMatrix` | `theme/components/InterfaceMatrix.vue` | 三类接口 × 四种通信方式矩阵与命名约定 | M1-16 | `[ ]` |
+| CA6 | `LaunchArchitecture` | `theme/components/LaunchArchitecture.vue` | launch / sensor kit / vehicle / 组件装配关系 | M1-16 | `[ ]` |
+
+### 2B 安装（`/installation/`，6 页 + 3 组件）
+
+| ID | 任务 | 路径 / 文件 | 产出要点 | 依赖 | 状态 |
+|---|---|---|---|---|---|
+| I1 | 安装总览与选型 | `/installation/` | 平台与硬件、Universe/Core/Index、Docker/源码/Debian 决策、`~/autoware_data` 概览 | 2A 完成 | `[ ]` |
+| I2 | Docker 安装 | `/installation/docker` | 镜像与 tag、前置、Ansible `install_docker`、quick start、demo/devel/basic Compose、devcontainer | 2A 完成 | `[ ]` |
+| I3 | 源码安装 | `/installation/source` | 前置、clone+tag、`install_dev_env`、`vcs`/`rosdep`/`colcon`、ccache、常见坑 | 2A 完成 | `[ ]` |
+| I4 | Autoware Core 安装 | `/installation/core` | Core 范围、何时选、Docker/源码/Debian、与 Universe 差异 | 2A 完成 | `[ ]` |
+| I5 | 地图、模型与数据准备 | `/installation/artifacts` | `~/autoware_data` 布局、Ansible tags、样例地图/bag、Hugging Face 模型、核验命令、无 CUDA | 2A 完成 | `[ ]` |
+| I6 | 附加设置、工具与部署 | `/installation/settings` | 网络/DDS/CycloneDDS/`lo`/Zenoh/多机、console、工具、Open AD Kit、验收与排障入口 | 2A 完成 | `[ ]` |
+| CI1 | `InstallDecision` | `theme/components/InstallDecision.vue` | Docker/源码/Core 路线选择器 | I1 | `[ ]` |
+| CI2 | `InstallFlow` | `theme/components/InstallFlow.vue` | 分步命令流（Docker/源码/Core 复用） | I2–I4 | `[ ]` |
+| CI3 | `DataLayoutTree` | `theme/components/DataLayoutTree.vue` | `~/autoware_data` 目录树高亮 | I1、I5 | `[ ]` |
+
+### 2C 仿真（`/simulation/`，8 页 + 3 组件）
+
+| ID | 任务 | 路径 / 文件 | 产出要点 | 依赖 | 状态 |
+|---|---|---|---|---|---|
+| S1 | 仿真总览与选型 | `/simulation/` | 四类仿真对比矩阵、三类 launch 总览、前置检查清单 | 2B 完成 | `[ ]` |
+| S2 | 规划仿真主流程 | `/simulation/planning/lane-driving` | 准备、启动、初始/目标位姿、起步（`Auto`/服务调用）、`$HOME` 坑、15 km/h 限速 | 2B 完成 | `[ ]` |
+| S3 | 规划仿真：基础场景 | `/simulation/planning/basic-scenarios` | 泊车、靠边驶出/停车、变道操作差异 | S2 | `[ ]` |
+| S4 | 规划仿真：进阶场景 | `/simulation/planning/advanced-scenarios` | 假车/假人、避障、红绿灯、人行横道、快捷键 | S2 | `[ ]` |
+| S5 | CLI 与 Launch GUI | `/simulation/launch-gui` | 三配置参数速查、Launch GUI 安装启动、Profile 与调参 | S1 | `[ ]` |
+| S6 | Rosbag 回放仿真 | `/simulation/rosbag-replay` | 地图/bag 准备、`logging_simulator.launch.xml`、`ros2 bag play -r 0.2`、RViz、时间戳警告、样例限制 | S2 | `[ ]` |
+| S7 | 数字孪生仿真：AWSIM | `/simulation/awsim` | AWSIM 定位、Quick Start Demo/URP、Shinjuku-Map、`e2e_simulator.launch.xml`、`awsim_sensor_kit`、Docker Compose 提示 | S1 | `[ ]` |
+| S8 | 场景仿真与评测（延伸） | `/simulation/scenario-eval` | `scenario_simulator_v2`、scenario/random test、`driving_log_replayer_v2`、Evaluation 入口、边界说明 | S1 | `[ ]` |
+| CS1 | `SimCompare` | `theme/components/SimCompare.vue` | 仿真类型对比矩阵（测什么/模拟什么/前置/入口） | S1 | `[ ]` |
+| CS2 | `SimWorkflow` | `theme/components/SimWorkflow.vue` | 规划仿真/回放四步流程可复用 | S2、S6 | `[ ]` |
+| CS3 | `ScenarioCards` | `theme/components/ScenarioCards.vue` | 基础/进阶场景卡片与快捷键表 | S3、S4 | `[ ]` |
+
+> 备注：S5 的 `LaunchProfiles` 未列入 PLAN 4.3 组件表，按「偏差与决策记录」处理（独立组件或复用 `LaunchArchitecture`）。
+
+### 2D 教程（`/tutorials/`，8 页 + 2 组件）
+
+| ID | 任务 | 路径 / 文件 | 产出要点 | 依赖 | 状态 |
+|---|---|---|---|---|---|
+| T1 | 教程总览与阅读地图 | `/tutorials/` | 官方三部分、前置假设、8 步全流程与阅读顺序 | 2C 完成 | `[ ]` |
+| T2 | 实车集成：总体流程与仓库 | `/tutorials/integration/overview` | 硬件前置、元仓库（vehicle/sensor）、8 步总览、适配 launch、验收清单 | 2C 完成 | `[ ]` |
+| T3 | 实车集成：车辆/传感器模型与标定 | `/tutorials/integration/vehicle-sensor` | 车辆尺寸参数、sensor kit、individual params、标定类型矩阵、相机集成 | T2 | `[ ]` |
+| T4 | 实车集成：车辆接口 | `/tutorials/integration/vehicle-interface` | `vehicle_interface` 包、架构、Ackermann、差速定制、线控对接验证 | T2 | `[ ]` |
+| T5 | 实车集成：建图与地图 | `/tutorials/integration/maps` | 地图文件构成、点云与 Lanelet2 制作、SLAM 对比、UTM/MGRS、地图服务商 | T2 | `[ ]` |
+| T6 | 实车集成：启动、调参与评测 | `/tutorials/integration/launch-tuning` | 各模块 launch、定位/感知/规划调参、性能评测、AWSIM 集成、启动延迟 | T3–T5 | `[ ]` |
+| T7 | 模型训练与部署 | `/tutorials/ml-models` | 红绿灯分类、CenterPoint 3D、YOLOX 细检测、数据集格式、ONNX 转换与部署 | 2C 完成 | `[ ]` |
+| T8 | 开发与调试技巧 | `/tutorials/dev-debug` | 自定义消息、colcon/ccache、clang-tidy、依赖分析、调试工具、无 CUDA、分片点云、新节点评测 | 2C 完成 | `[ ]` |
+| CT1 | `TutorialPipeline` | `theme/components/TutorialPipeline.vue` | 8 步管线，高亮当前步骤并跳转对应页面 | T1、T2、T6 | `[ ]` |
+| CT2 | `MapCreationFlow` | `theme/components/MapCreationFlow.vue` | 点云 + 矢量 + 投影信息制作流程与方案选择 | T5 | `[ ]` |
+
+### 2E 参考设计与数据集（`/reference-design/` 3 页、`/datasets/` 3 页 + 4 组件）
+
+| ID | 任务 | 路径 / 文件 | 产出要点 | 依赖 | 状态 |
+|---|---|---|---|---|---|
+| R1 | 参考设计总览与选型 | `/reference-design/` | Reference Design 定义、TRL、决策树四问、生产平台示例、真实案例、速查表 | 2D 完成 | `[ ]` |
+| R2 | 指南与示例平台 | `/reference-design/guidelines` | PoV、LSA、Off-road、赛车、ITRI Bus/AutoSDV/Delivery vehicle 对比卡 | R1 | `[ ]` |
+| R3 | 指标与参考硬件 | `/reference-design/metrics-hardware` | Meta-info / Tech-info 指标 0–5、参考硬件分类与查阅方式 | R1 | `[ ]` |
+| D1 | 数据集总览与使用方式 | `/datasets/` | 三数据集一览、格式与 topic、下载方式、回放流程、注意与来源、匿名化入口 | 2D 完成 | `[ ]` |
+| D2 | 数据集详解与下载 | `/datasets/catalog` | Istanbul 传感器/topic/报告；Bus-ODD `applanix_msgs` 与 AWS CLI；AutoCore bag+pcap | D1 | `[ ]` |
+| D3 | 数据匿名化与共享 | `/datasets/anonymization` | `autoware_rosbag2_anonymizer`、四模型、安装、prompts/配置、两种用法、排障与引用 | D1 | `[ ]` |
+| CR1 | `ReferenceDecision` | `theme/components/ReferenceDecision.vue` | 四问决策树（成熟度 → 环境 → 位置 → 尺寸 → 指南） | R1 | `[ ]` |
+| CR2 | `GuidelineCards` | `theme/components/GuidelineCards.vue` | PoV/LSA/Off-road/赛车/示例平台对比卡片 | R2 | `[ ]` |
+| CR3 | `MetricMatrix` | `theme/components/MetricMatrix.vue` | 指标 0–5 定义与参考硬件分类 | R3 | `[ ]` |
+| CR4 | `DatasetCatalog` | `theme/components/DatasetCatalog.vue` | 数据集卡片/表格与下载、回放、topic 表 | D1、D2 | `[ ]` |
+
+### 2F 知识索引（`/knowledge/`，5 页 + 4 组件）
+
+| ID | 任务 | 路径 / 文件 | 产出要点 | 依赖 | 状态 |
+|---|---|---|---|---|---|
+| K1 | 知识图谱与六方向精要 | `/knowledge/` | 覆盖 41 页节点的交互图谱 + 六方向精要总结（每方向 3–5 条 + 必读页面） | 2E 完成、链接冻结 | `[ ]` |
+| K2 | 学习路线 | `/knowledge/roadmap` | 4 条路线（快速跑通/架构理解/实车集成/数据与模型），含目标、必读页面、过关检查点 | 2E 完成 | `[ ]` |
+| K3 | 官方文档全景索引 | `/knowledge/official-index` | 6 方向 + Home/Contributing/Community 映射、官方 URL、要点、对应页面、优先级 | 2E 完成 | `[ ]` |
+| K4 | 术语速查表 | `/knowledge/glossary` | 80+ 术语，分组筛选与跳转 | M1-08 | `[ ]` |
+| K5 | 命令与场景速查卡 | `/knowledge/cheatsheet` | 按方向分组的可复制命令（安装/仿真/教程/数据集）与排障入口 | 2E 完成 | `[ ]` |
+| CK1 | `KnowledgeGraph` 完整 | `theme/components/KnowledgeGraph.vue` | 六方向筛选、邻接高亮、搜索、拖拽/缩放/重置、跳转；手机触控与列表视图完整 | M1-14、K1 | `[ ]` |
+| CK2 | `GlossaryTable` | `theme/components/GlossaryTable.vue` | 分组筛选、搜索、跳转 | K4 | `[ ]` |
+| CK3 | `OfficialIndex` | `theme/components/OfficialIndex.vue` | 映射表筛选与优先级筛选 | K3 | `[ ]` |
+| CK4 | `PageIndex` 完整 | `theme/components/PageIndex.vue` | 全站页面按方向/关键词索引，与拓扑数据一致 | M1-13 | `[ ]` |
+
+### 2G M2 验收与同步
+
+| ID | 任务 | 产出 / 验收 | 依赖 | 状态 |
+|---|---|---|---|---|
+| V1 | 构建与死链检查 | `npm run build` 通过；死链检查 0 报错；41 路由可访问；无未完成占位 | 2F 完成 | `[ ]` |
+| V2 | 命令与版本核对 | 安装/仿真/教程/数据集页面命令逐条对照官方源码；Humble/Jazzy 与 2.0.0 差异标注清晰 | V1 | `[ ]` |
+| V3 | 双端、暗色与组件走查 | PC 1280/1440 + 手机 360/390；亮/暗色；表格/代码/图示/卡片不截断可滚动；图谱触控与列表视图 | V1 | `[ ]` |
+| V4 | M2 进度同步 | 更新 TASK.md 全部状态与进度总览；更新 PLAN.md 执行记录；提交 | V1–V3 | `[ ]` |
+
+---
+
+## 5. M3 部署与最终验收
+
+| ID | 任务 | 产出 / 文件 | 验收要点 | 依赖 | 状态 |
+|---|---|---|---|---|---|
+| M3-01 | GitHub Pages 部署 workflow | `.github/workflows/deploy.yml` | 构建并部署 Pages；按参考项目方式配置触发条件 | M2 完成 | `[ ]` |
+| M3-02 | Nginx 配置 | `deploy/nginx.conf` | 静态托管、子路径、缓存与 SPA 路由可用 | M2 完成 | `[ ]` |
+| M3-03 | Docker 镜像 | `deploy/Dockerfile` | 可构建并运行静态站点 | M3-02 | `[ ]` |
+| M3-04 | 部署说明 | `deploy/README.md` | 说明 GitHub Pages / Nginx / Docker / `BASE_PATH` 用法 | M3-01～M3-03 | `[ ]` |
+| M3-05 | 使用说明 | `README.md` | 启动、构建、目录、部署、来源与定位声明完整 | M2 完成 | `[ ]` |
+| M3-06 | 子路径构建验证 | `BASE_PATH=/autoware-learn/` 构建 | 子路径下路由与静态资源正常加载 | M3-01～M3-03 | `[ ]` |
+| M3-07 | 全站最终构建/路由检查 | 检查记录 | 41 路由 200、每页有 H1、无控制台错误、内部与图谱动态链接 0 死链 | M3-05 | `[ ]` |
+| M3-08 | 双端与交互最终验收 | 验收矩阵记录 | PC/手机全 41 路由无页面级横向溢出；亮/暗色；图谱桌面与触控/列表视图复测通过 | M3-07 | `[ ]` |
+| M3-09 | 官方链接与事实核对 | 核对记录 | 抽查 20+ 官方链接与 `autoware-documentation` 源码/官网路径一致；关键版本事实与 PLAN 第 0 节一致 | M3-07 | `[ ]` |
+| M3-10 | 交付收尾 | TASK/PLAN 更新与最终提交 | TASK 全部状态与进度总览同步；PLAN 各阶段执行记录更新；最终提交 | M3-01～M3-09 | `[ ]` |
+
+---
+
+## 6. 偏差与决策记录
+
+> 实施中发现的方案偏差、临时决策、补充口径统一登记于此，并同步到 `PLAN.md`。
+
+| 编号 | 日期 | 事项 | 决策 / 处理 | 状态 |
+|---|---|---|---|---|
+| D-001 | 2026-12-18 | `PLAN.md` 中 S5 提到 `LaunchProfiles`，但 4.3 组件清单未列 | 实施 S5 时决定：新增独立组件并同步 PLAN 4.3，或复用 `LaunchArchitecture`；完成后回填 | 待定 |
+
+---
+
+## 7. 变更日志
+
+| 日期 | 变更 |
+|---|---|
+| 2026-12-18 | 创建 TASK.md：拆分 M0–M3 共 97 个任务，建立状态图例、进度总览、上下文恢复卡与偏差记录 |
