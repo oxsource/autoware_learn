@@ -34,9 +34,10 @@
 
 ### 当前状态
 
-- **当前阶段**：M0 方案冻结与基线
-- **当前任务**：`K0.1` 方案评审确认（待用户确认 `PLAN.md` 第 8 节 11 项）
-- **下一步顺序**：`K0.1` → `K0.2` → `K0.3` → `M1-01`
+- **当前阶段**：M1 地基可预览（待开始）
+- **当前任务**：`M1-01` 工程脚手架（下一步立即执行）
+- **下一步顺序**：`M1-01` → `M1-02` → `M1-03` → `M1-04` → `M1-05`
+- **已冻结基线**：`autoware-documentation` `main` @ `61389adf4fdea0545d77d3b02f668a39f91d351c`（2026-12-17 提交，2026-12-18 快照）/ Autoware 2.0.0
 - **必需口径速记**：
   - 规模：41 页 = 首页 1 + 架构 7 + 安装 6 + 仿真 8 + 教程 8 + 参考设计 3 + 数据集 3 + 知识索引 5
   - 版本锚点：官方文档 `main` 分支 / Autoware 2.0.0（2026-12-18 快照）
@@ -57,11 +58,11 @@
 
 | 阶段 | 任务总数 | 已完成 | 进行中 | 待办/阻塞 | 里程碑状态 |
 |---|---:|---:|---:|---:|---|
-| M0 方案冻结与基线 | 4 | 1 | 0 | 3 | `[~]` 进行中 |
+| M0 方案冻结与基线 | 4 | 4 | 0 | 0 | `[x]` 已完成 |
 | M1 地基可预览 | 16 | 0 | 0 | 16 | `[ ]` 待办 |
 | M2 内容与组件 | 67 | 0 | 0 | 67 | `[ ]` 待办 |
 | M3 部署与最终验收 | 10 | 0 | 0 | 10 | `[ ]` 待办 |
-| **合计** | **97** | **1** | **0** | **96** | — |
+| **合计** | **97** | **4** | **0** | **93** | — |
 
 交付物进度：内容页 + 首页 0/41（M1 先建 41 个路由占位）；交互组件 0/23（M1 先交付 4 个基础版）；部署文件 0/4；README 0/1。
 
@@ -71,9 +72,9 @@
 
 | ID | 任务 | 产出 / 验收 | 依赖 | 状态 |
 |---|---|---|---|---|
-| K0.1 | 方案评审确认 | 确认 `PLAN.md` 第 8 节 11 项；如有调整先改 PLAN 再动工 | — | `[ ]` |
-| K0.2 | 记录官方基线 | 确认文档源码（`/tmp/opencode/autoware-documentation` 或重新稀疏克隆），记录 commit hash、Autoware 2.0.0、快照日期到 `PLAN.md` 第 0 节 | K0.1 | `[ ]` |
-| K0.3 | 盘点可复用资产 | 列出 `ros2_jazzy` 可复用的配置/主题/组件/数据/部署文件与改造点，存入实施笔记（可写入本文件或临时会话） | K0.1 | `[ ]` |
+| K0.1 | 方案评审确认 | 确认 `PLAN.md` 第 8 节 11 项；用户指示开始 M0，按建议方案全部采用并冻结口径 | — | `[x]` |
+| K0.2 | 记录官方基线 | 文档源码 `main` @ `61389adf4fdea0545d77d3b02f668a39f91d351c`（2026-12-17 提交 / 2026-12-18 快照）；Autoware 2.0.0（Core 1.10.0 / Universe 0.53.1）已写入 `PLAN.md` 第 0 节与第 7 节 | K0.1 | `[x]` |
+| K0.3 | 盘点可复用资产 | 已整理 `ros2_jazzy` 的构建、主题、组件、数据、部署资产及改造点，见本文「附录 A」 | K0.1 | `[x]` |
 | K0.4 | 建立 TASK.md 与同步规则 | 本文件创建完成，状态图例、进度总览、阶段任务表可用 | — | `[x]` |
 
 ---
@@ -241,8 +242,30 @@
 
 ---
 
-## 7. 变更日志
+## 7. 附录 A：可复用资产清单（K0.3）
+
+> 来源：`../ros2_jazzy`（参考仓库，共 36 个 md 页面 + 10 个组件）。仅复用工程骨架、主题与交互模式，内容与数据全部为 Autoware 重写。
+
+| 类别 | ros2_jazzy 资产 | 规模 | 本站用法与改造点 |
+|---|---|---|---|
+| 工程 | `package.json`、`.gitignore` | 16 行 | 改项目名/描述为 Autoware 学习手册；保留 `dev`/`build`/`preview` 与 VitePress 1.6 + Vue 3 版本口径 |
+| 配置 | `docs/.vitepress/config.mts` | 163 行 | 保留 `BASE_PATH`/`cleanUrls`/本地搜索/head 结构；替换导航为 8 项、侧边栏为 7 板块 41 路由、文案与关键词 |
+| 主题 | `theme/index.ts`、`custom.css` | 30 / 228 行 | 注册 23 个组件（按需分阶段）；品牌色改为 `#3f2ee3` / `#00c8ff` / `#00e678`、暗色 `#00002a`；补充双端与表格/代码溢出规则 |
+| 首页 | `components/HomeLanding.vue` | 1243 行 | 作为首页骨架：替换 Hero（学习整理定位）、6 方向卡片、六方向精要、4 步路径、事实卡；M1 先交付基础版，M2 补全 |
+| 图谱 | `components/KnowledgeGraph.vue` | 887 行 | 复用 SVG 节点/边/拖拽/缩放/筛选模式；接入 41 节点拓扑，支持六方向筛选、手机触控与列表视图（M1 基础、M2 完整） |
+| 架构图 | `components/ArchStack.vue` | 442 行 | 改造为 `ArchLayers`（七栈 + Architecture 2.0 标注） |
+| 流程类 | `components/BuildFlow.vue`、`ExecPipeline.vue`、`LifecycleStates.vue` | 210 / 246 / 189 行 | 交互流程/时间线模式参考：用于 `InstallFlow`、`SimWorkflow`、`TutorialPipeline`、`MapCreationFlow`、`GeneratorSelector` 等 |
+| 对比类 | `components/CommCompare.vue` | 389 行 | 交互对比模式改造为 `InterfaceMatrix`，并参考制作 `SimCompare`、`MetricMatrix` |
+| 索引类 | `components/ConceptIndex.vue`、`GlossaryTable.vue`、`OfficialIndex.vue` | 372 / 226 / 393 行 | `ConceptIndex` → `PageIndex`；`GlossaryTable`/`OfficialIndex` 复用筛选排序交互，替换数据契约 |
+| 数据层 | `data/topology.ts`、`official-index.ts`、`glossary.ts` | 337 / 681 / 76 行 | `ConceptNode/Category/edges` 结构扩展为 41 页拓扑（`summary`/`official`/精要等）；后两者按官方 6 方向与新术语表重写；另增 `summary.ts`、`scenarios.ts`、`datasets.ts` |
+| 部署 | `deploy/`（`Dockerfile` 19、`nginx.conf` 64、`README.md` 122）、`.github/workflows/deploy.yml`（66 行） | — | M3 复用部署结构，调整品牌、仓库名与 `BASE_PATH`；workflow 触发方式参照 `v*` tag 与 `workflow_dispatch` |
+| 文档 | `docs/**/*.md`（36 篇） | — | 不搬内容；参考 VitePress 页面/组件嵌入写法与样式类名 |
+
+---
+
+## 8. 变更日志
 
 | 日期 | 变更 |
 |---|---|
 | 2026-12-18 | 创建 TASK.md：拆分 M0–M3 共 97 个任务，建立状态图例、进度总览、上下文恢复卡与偏差记录 |
+| 2026-12-18 | 完成 M0：确认方案口径；记录官方基线 `61389ad` / 2.0.0；盘点 ros2_jazzy 可复用资产（附录 A）；进入 M1 |

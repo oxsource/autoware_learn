@@ -1,6 +1,6 @@
 # Autoware 中文学习手册 · 实施方案与任务清单
 
-> 状态：**方案更新（v2）· 待评审**（2026-12-18）
+> 状态：**方案已确认（v2）· 实施中**（2026-12-18；任务进度见 `TASK.md`）
 > 目标入口：
 > - <https://docs.autoware.org/main/design/>
 > - <https://docs.autoware.org/main/installation/>
@@ -18,6 +18,7 @@
 ## 0. 素材来源与已核对事实
 
 - 已浅克隆官方文档源码 `autowarefoundation/autoware-documentation` 的 `main` 分支到 `/tmp/opencode/autoware-documentation`（2026-12-18），用于精读与核对；官网与源码同源。
+- **官方基线（K0.2 记录）**：`autoware-documentation` `main` @ `61389adf4fdea0545d77d3b02f668a39f91d351c`（提交时间 `2026-12-17T19:08:25+09:00`，快照日期 2026-12-18）；对应 **Autoware 2.0.0**（Core `1.10.0`、Universe `0.53.1`；相关工具固定版本示例：`autoware_tools` 0.8.0、`scenario_simulator_v2` 22.0.0）。
 - 已核对、写作时以此为基准的关键事实：
   - 当前主线版本 **Autoware 2.0.0**（2026-10 发布）；近期约 2–3 个月一个版本（1.8.0 / 1.9.0 / 2.0.0）。
   - 官方支持平台：**Ubuntu 22.04 + ROS 2 Humble** 与 **Ubuntu 24.04 + ROS 2 Jazzy**，amd64 / arm64；推荐最低 8 核 CPU、16 GB RAM；GPU 可选（神经网络功能需要 NVIDIA GPU）。
@@ -367,7 +368,7 @@ autoware_learn/
 ## 7. 质量与准确性控制
 
 - **单一事实来源**：`autowarefoundation/autoware-documentation` `main` 分支源码（`/tmp/opencode/autoware-documentation`）+ 必要时 `autoware` 仓库与官方页面交叉核对。
-- **版本锚点**：以 2026-12-18 文档快照（Autoware 2.0.0）为准；页面标明版本与核对日期，避免误用旧参数。
+- **版本锚点**：以 2026-12-18 文档快照（`autoware-documentation` `main` @ `61389ad4`，Autoware 2.0.0）为准；页面标明版本与核对日期，避免误用旧参数。
 - **命令规范**：每条命令注明执行目录与环境（如 `cd ~/autoware`、`source ~/autoware/install/setup.bash`、`source /opt/ros/jazzy/setup.bash`、`ROS_DISTRO`）；保留 `$HOME` 与 `~` 等易错点提示。
 - **精要标准**：每页“本节精要”不超过 5 条、每条一句话；板块首页必须有“必读顺序”与“速览表”；表格优先于长段落。
 - **定位声明**：首页、知识索引与每页页脚均声明“本站为学习整理，非官方文档；以官方文档为准”，不暗示替代官方文档。
