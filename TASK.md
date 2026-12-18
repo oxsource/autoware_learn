@@ -34,9 +34,10 @@
 
 ### 当前状态
 
-- **当前阶段**：M1 地基可预览（待开始）
-- **当前任务**：`M1-01` 工程脚手架（下一步立即执行）
-- **下一步顺序**：`M1-01` → `M1-02` → `M1-03` → `M1-04` → `M1-05`
+- **当前阶段**：M2 内容与组件（待开始）
+- **当前任务**：`H1` 首页完整内容（下一步立即执行）
+- **下一步顺序**：`H1` → `A1` → `A2` → `A3` → `CA2`
+- **已完成里程碑**：M0（基线冻结）、M1（地基可预览，4 个基础组件 + 41 路由占位，验收记录见第 8 节）
 - **已冻结基线**：`autoware-documentation` `main` @ `61389adf4fdea0545d77d3b02f668a39f91d351c`（2026-12-17 提交，2026-12-18 快照）/ Autoware 2.0.0
 - **必需口径速记**：
   - 规模：41 页 = 首页 1 + 架构 7 + 安装 6 + 仿真 8 + 教程 8 + 参考设计 3 + 数据集 3 + 知识索引 5
@@ -59,12 +60,12 @@
 | 阶段 | 任务总数 | 已完成 | 进行中 | 待办/阻塞 | 里程碑状态 |
 |---|---:|---:|---:|---:|---|
 | M0 方案冻结与基线 | 4 | 4 | 0 | 0 | `[x]` 已完成 |
-| M1 地基可预览 | 16 | 0 | 0 | 16 | `[ ]` 待办 |
+| M1 地基可预览 | 16 | 16 | 0 | 0 | `[x]` 已完成 |
 | M2 内容与组件 | 67 | 0 | 0 | 67 | `[ ]` 待办 |
 | M3 部署与最终验收 | 10 | 0 | 0 | 10 | `[ ]` 待办 |
-| **合计** | **97** | **4** | **0** | **93** | — |
+| **合计** | **97** | **20** | **0** | **77** | — |
 
-交付物进度：内容页 + 首页 0/41（M1 先建 41 个路由占位）；交互组件 0/23（M1 先交付 4 个基础版）；部署文件 0/4；README 0/1。
+交付物进度：内容页完成度 0/41（41 路由已建立：40 占位页 + 首页基础）；交互组件完整度 0/23（M1 已交付 `HomeLanding`、`ArchLayers`、`PageIndex`、`KnowledgeGraph` 4 个基础版）；部署文件 0/4；README 0/1。
 
 ---
 
@@ -85,22 +86,22 @@
 
 | ID | 任务 | 产出 / 文件 | 验收要点 | 依赖 | 状态 |
 |---|---|---|---|---|---|
-| M1-01 | 工程脚手架 | `package.json`、`.gitignore`、npm scripts（`dev`/`build`/`preview`）、VitePress 1.6 + Vue 3 依赖 | `npm install` 成功，脚本可执行 | K0.1 | `[ ]` |
-| M1-02 | VitePress 配置 | `docs/.vitepress/config.mts` | `BASE_PATH` 支持、本地搜索、`cleanUrls`、head/favicon、8 项顶部导航、7 个板块 41 路由侧边栏 | M1-01 | `[ ]` |
-| M1-03 | 主题入口与全局样式 | `docs/.vitepress/theme/index.ts`、`custom.css` | Autoware 品牌色、暗色模式、提示块、表格/代码/双端样式、页脚定位声明 | M1-02 | `[ ]` |
-| M1-04 | 品牌资源 | `docs/public/favicon.svg`、`logo.svg` | 站点图标与 logo 生效，无外部图片依赖 | M1-01 | `[ ]` |
-| M1-05 | 拓扑数据 | `docs/.vitepress/data/topology.ts` | 41 节点、六方向分类、路径、摘要、依赖边、官方链接、精要字段完整 | M1-02 | `[ ]` |
-| M1-06 | 总结与路线数据 | `docs/.vitepress/data/summary.ts` | 六方向精要总结 + 4 条学习路线阶段定义 + 自检点 | M1-05 | `[ ]` |
-| M1-07 | 官方文档映射数据 | `docs/.vitepress/data/official-index.ts` | 6 方向 + Home/Contributing/Community 栏目映射字段完整 | M1-02 | `[ ]` |
-| M1-08 | 术语数据 | `docs/.vitepress/data/glossary.ts` | 80+ 中英术语、分组、解释 | M1-02 | `[ ]` |
-| M1-09 | 场景元数据 | `docs/.vitepress/data/scenarios.ts` | 基础/进阶场景、操作要点、快捷键、对应页面 | M1-05 | `[ ]` |
-| M1-10 | 数据集元数据 | `docs/.vitepress/data/datasets.ts` | Istanbul / Bus-ODD / AutoCore.ai 传感器、格式、大小、下载与回放入口 | M1-05 | `[ ]` |
-| M1-11 | 页面模板 + 41 路由占位 | `docs/**/*.md` 41 个页面 | 每页含一句话定位、本节精要（3–5 条）、原始文档引用占位；无 404 路由 | M1-02、M1-03、M1-05 | `[ ]` |
-| M1-12 | `HomeLanding` 基础 | `theme/components/HomeLanding.vue` | Hero、六方向入口卡片、事实卡、主按钮可点击；PC/手机可用 | M1-05、M1-11 | `[ ]` |
-| M1-13 | `PageIndex` 基础 | `theme/components/PageIndex.vue` | 按方向/关键词筛选全部页面并跳转 | M1-05、M1-11 | `[ ]` |
-| M1-14 | `KnowledgeGraph` 基础 | `theme/components/KnowledgeGraph.vue` | 节点着色、筛选、搜索、拖拽、缩放、重置、点击跳转、手机列表视图基础 | M1-05、M1-11 | `[ ]` |
-| M1-15 | `ArchLayers` 基础 | `theme/components/ArchLayers.vue` | 七栈分层展示 + Architecture 2.0 标注，可嵌入首页与内容页 | M1-05 | `[ ]` |
-| M1-16 | M1 验收与进度同步 | 验收记录、TASK 状态、PLAN 执行记录 | `npm run build` 通过；41 路由可访问；亮/暗色、搜索、PC + 390px 手机首屏/导航可用且无页面级横向溢出 | M1-01～M1-15 | `[ ]` |
+| M1-01 | 工程脚手架 | `package.json`、`.gitignore`、npm scripts（`dev`/`build`/`preview`）、VitePress 1.6 + Vue 3 依赖 | `npm install` 成功，脚本可执行 | K0.1 | `[x]` |
+| M1-02 | VitePress 配置 | `docs/.vitepress/config.mts` | `BASE_PATH` 支持、本地搜索、`cleanUrls`、head/favicon、8 项顶部导航、7 个板块 41 路由侧边栏 | M1-01 | `[x]` |
+| M1-03 | 主题入口与全局样式 | `docs/.vitepress/theme/index.ts`、`custom.css` | Autoware 品牌色、暗色模式、提示块、表格/代码/双端样式、页脚定位声明 | M1-02 | `[x]` |
+| M1-04 | 品牌资源 | `docs/public/favicon.svg`、`logo.svg` | 站点图标与 logo 生效，无外部图片依赖 | M1-01 | `[x]` |
+| M1-05 | 拓扑数据 | `docs/.vitepress/data/topology.ts` | 41 节点、六方向分类、路径、摘要、依赖边、官方链接、精要字段完整 | M1-02 | `[x]` |
+| M1-06 | 总结与路线数据 | `docs/.vitepress/data/summary.ts` | 六方向精要总结 + 4 条学习路线阶段定义 + 自检点 | M1-05 | `[x]` |
+| M1-07 | 官方文档映射数据 | `docs/.vitepress/data/official-index.ts` | 6 方向 + Home/Contributing/Community 栏目映射字段完整 | M1-02 | `[x]` |
+| M1-08 | 术语数据 | `docs/.vitepress/data/glossary.ts` | 80+ 中英术语、分组、解释（当前 133 条 / 8 组） | M1-02 | `[x]` |
+| M1-09 | 场景元数据 | `docs/.vitepress/data/scenarios.ts` | 基础/进阶场景、操作要点、快捷键、对应页面（7 个场景） | M1-05 | `[x]` |
+| M1-10 | 数据集元数据 | `docs/.vitepress/data/datasets.ts` | Istanbul / Bus-ODD / AutoCore.ai 传感器、格式、大小、下载与回放入口 | M1-05 | `[x]` |
+| M1-11 | 页面模板 + 41 路由占位 | `docs/**/*.md` 41 个页面 | 每页含一句话定位、本节精要（3–5 条）、原始文档引用占位；无 404 路由 | M1-02、M1-03、M1-05 | `[x]` |
+| M1-12 | `HomeLanding` 基础 | `theme/components/HomeLanding.vue` | Hero、六方向入口卡片、事实卡、主按钮可点击；PC/手机可用 | M1-05、M1-11 | `[x]` |
+| M1-13 | `PageIndex` 基础 | `theme/components/PageIndex.vue` | 按方向/关键词筛选全部页面并跳转 | M1-05、M1-11 | `[x]` |
+| M1-14 | `KnowledgeGraph` 基础 | `theme/components/KnowledgeGraph.vue` | 节点着色、筛选、搜索、拖拽、缩放、重置、点击跳转、手机列表视图基础 | M1-05、M1-11 | `[x]` |
+| M1-15 | `ArchLayers` 基础 | `theme/components/ArchLayers.vue` | 七栈分层展示 + Architecture 2.0 标注，已嵌入首页与架构总览占位页 | M1-05 | `[x]` |
+| M1-16 | M1 验收与进度同步 | 验收记录见第 8 节、TASK 状态、PLAN 执行记录 | `npm run build` / `dev` 可用；41 路由 200；PC + 390px 手机截图验证无页面级横向溢出；`/knowledge/` 默认手机列表视图 | M1-01～M1-15 | `[x]` |
 
 ---
 
@@ -263,9 +264,21 @@
 
 ---
 
-## 8. 变更日志
+## 8. 阶段验收记录
+
+### M1 地基可预览（2026-12-18，完成）
+
+- 构建：`npm run build` 通过（VitePress 1.6.4）；`npm run dev` 可启动并可访问 `/` 与 `/knowledge/`（本机代理环境下用 `curl --noproxy '*'` 验证）。
+- 路由：41/41 路由 HTTP 200 且含 `<h1>`；构建产物 42 个 HTML（41 页 + 404）。
+- 数据：41 节点 / 55 依赖边 / 7 分类；术语 133 条（8 组）；官方映射 33 条；4 条学习路线；7 个场景；3 个数据集；数据引用校验无坏 ID。
+- 组件：`HomeLanding`、`ArchLayers`、`PageIndex`、`KnowledgeGraph` 基础版完成并注册；首页嵌入 `ArchLayers`，`/architecture/` 嵌入 `ArchLayers`，`/knowledge/` 嵌入 `KnowledgeGraph` 与 `PageIndex`。
+- 双端：Firefox 无头截图验证首页 1440×1000 / 390×844、知识图谱页 1440×1250 / 390×2400；手机端 `/knowledge/` 默认列表视图，页面图表/卡片可重排，无页面级横向溢出；图谱节点拖拽/缩放/筛选/搜索/跳转逻辑已实现，缩放控件移至状态栏避免遮挡列头。
+- 范围说明：40 个内容页仍为 M1 占位（一句话 + 本节精要 + 相关页面 + 原始文档引用）；完整正文、命令与专属组件在 M2 按波次补齐。
+
+## 9. 变更日志
 
 | 日期 | 变更 |
 |---|---|
 | 2026-12-18 | 创建 TASK.md：拆分 M0–M3 共 97 个任务，建立状态图例、进度总览、上下文恢复卡与偏差记录 |
 | 2026-12-18 | 完成 M0：确认方案口径；记录官方基线 `61389ad` / 2.0.0；盘点 ros2_jazzy 可复用资产（附录 A）；进入 M1 |
+| 2026-12-18 | 完成 M1：搭建 VitePress 站点、主题与数据层；建立 41 路由占位；交付 HomeLanding / ArchLayers / PageIndex / KnowledgeGraph 基础版；完成构建、路由与双端截图验收 |
