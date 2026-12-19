@@ -46,44 +46,9 @@ Sensing → Perception → Localization → Planning → Trajectory → Control
 - 扩散/采样式规划器会生成多个候选轨迹，再从中挑选；固定管线默认只输出一条轨迹。
 - 黑盒神经网络难以直接验证安全性，需要统一的后处理与安全约束机制。
 
-架构 2.0 的做法不是废弃规则栈，而是把固定管线的“前半段”抽象掉，形成 Generator–Selector 框架：
+架构 2.0 的做法不是废弃规则栈，而是把固定管线的“前半段”抽象掉，形成 Generator–Selector 框架。下面切换 `planning_setting`，查看 2.0.0 中每一步的真实状态：
 
-<div class="gs-diagram" role="img" aria-label="Generator–Selector 概念图：多个生成器输出候选轨迹，Selector 经过拼接、安全检查、排序和适配后输出一条轨迹给控制。Autoware 2.0.0 中 Selector 尚未启动。">
-  <div class="gs-label">Generators · Autoware 2.0.0 同时只启用一个</div>
-  <div class="gs-generators">
-    <div class="gs-node">
-      <strong>规则规划栈</strong>
-      <span>rule_based：默认，沿用 Autoware 1.x 行为</span>
-    </div>
-    <div class="gs-node">
-      <strong>Diffusion Planner</strong>
-      <span>diffusion_planner：可选的学习型规划器</span>
-    </div>
-    <div class="gs-node gs-node--ghost">
-      <strong>其他 Generator</strong>
-      <span>端到端模型、备用规则规划器或采样规划器</span>
-    </div>
-  </div>
-  <div class="gs-arrow" aria-hidden="true">↓ 候选轨迹 CandidateTrajectories</div>
-  <div class="gs-selector">
-    <div class="gs-selector-title">Selector · Autoware 2.0.0 中未启动（启动文件保留占位）</div>
-    <div class="gs-selector-steps">
-      <span>Concatenate</span>
-      <span>Safety Gate</span>
-      <span>Ranking</span>
-      <span>Adapt</span>
-    </div>
-    <div class="gs-selector-note">
-      设计目标：统一处理多个 Generator 的候选轨迹。2.0.0 实际路径：
-      <code>autoware_trajectory_modifier</code> 取第一条候选 → <code>autoware_planning_validator</code> 校验 → 发布 <code>/planning/trajectory</code>。
-    </div>
-  </div>
-  <div class="gs-arrow" aria-hidden="true">↓ 最终轨迹 Trajectory</div>
-  <div class="gs-output">
-    <strong>Control</strong>
-    <span>轨迹跟踪</span>
-  </div>
-</div>
+<GeneratorSelector initial="rule_based" />
 
 > 一句话记忆：**架构 2.0 是框架；2.0.0 的落地状态是“规则栈默认 + Diffusion Planner 可选 + Selector 待启用”。**
 

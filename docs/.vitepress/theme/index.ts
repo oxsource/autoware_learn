@@ -5,6 +5,7 @@ import './custom.css'
 import HomeLanding from './components/HomeLanding.vue'
 import ArchLayers from './components/ArchLayers.vue'
 import RepoLayers from './components/RepoLayers.vue'
+import GeneratorSelector from './components/GeneratorSelector.vue'
 
 export default {
   extends: DefaultTheme,
@@ -12,5 +13,6 @@ export default {
     app.component('HomeLanding', HomeLanding)
     app.component('ArchLayers', ArchLayers)
     app.component('RepoLayers', RepoLayers)
+    app.component('GeneratorSelector', GeneratorSelector)
   }
 } satisfies Theme

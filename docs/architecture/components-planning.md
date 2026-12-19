@@ -125,6 +125,10 @@ Control
 - 预设文件用 `launch_*` 参数启用或关闭各模块，例如 `launch_obstacle_cruise_module`、`launch_obstacle_stop_module`、`launch_lane_change_left_module` 等；也可在启动命令行覆盖。
 - `planning_setting` 选择轨迹来源：`rule_based`（默认）或 `diffusion_planner`（详见 [架构 2.0：生成器—选择器](/architecture/architecture-v2)）。
 
+下面切换 `planning_setting`，交互查看轨迹来源、Selector 状态与实际路径：
+
+<GeneratorSelector initial="rule_based" />
+
 主要参考实现节点：
 
 | 节点 | 所属包 | 作用 |
