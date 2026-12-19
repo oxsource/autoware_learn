@@ -8,6 +8,7 @@ import RepoLayers from './components/RepoLayers.vue'
 import GeneratorSelector from './components/GeneratorSelector.vue'
 import ComponentFlow from './components/ComponentFlow.vue'
 import InterfaceMatrix from './components/InterfaceMatrix.vue'
+import LaunchArchitecture from './components/LaunchArchitecture.vue'
 
 export default {
   extends: DefaultTheme,
@@ -18,5 +19,6 @@ export default {
     app.component('GeneratorSelector', GeneratorSelector)
     app.component('ComponentFlow', ComponentFlow)
     app.component('InterfaceMatrix', InterfaceMatrix)
+    app.component('LaunchArchitecture', LaunchArchitecture)
   }
 } satisfies Theme
