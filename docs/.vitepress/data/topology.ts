@@ -125,8 +125,11 @@ export const pages: PageNode[] = [
     prereq: ['home'],
     official: [
       `${DOCS}/design/`,
+      `${DOCS}/design/autoware-concepts/`,
+      `${DOCS}/design/autoware-system-capabilities/`,
       `${DOCS}/design/autoware-architecture-v1/`,
-      `${DOCS}/design/autoware-architecture-v2/`
+      `${DOCS}/design/autoware-architecture-v2/`,
+      `${DOCS}/design/repository-structure/`
     ],
     keyPoints: [
       'Autoware 以 microautonomy 为理念：按需组合组件，而非固定单体',
