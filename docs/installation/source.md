@@ -218,7 +218,7 @@ source ~/autoware/install/setup.bash
 ros2 launch autoware_launch planning_simulator.launch.xml map_path:=$HOME/autoware_data/maps/sample-map-planning vehicle_model:=sample_vehicle sensor_model:=sample_sensor_kit
 ```
 
-> 地图路径必须用 `$HOME`，不能写 `~`；否则地图会加载失败。运行前先确认样例地图与模型已按 [地图、模型与数据准备](/installation/artifacts) 下载。
+> 地图路径必须用 `$HOME`，不能写 `~`；否则地图会加载失败。运行前先确认样例地图与模型已按 [地图、模型与数据准备](/installation/artifacts) 下载。完整交互步骤见 [规划仿真：车道行驶主流程](/simulation/planning/lane-driving)。
 
 ## 6. 更新工作空间与 1.9.0 → 2.0.0 迁移
 

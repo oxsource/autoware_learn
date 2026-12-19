@@ -325,7 +325,7 @@ colcon build --symlink-install --cmake-args -DCMAKE_BUILD_TYPE=Release
 
 ### 仿真器
 
-- **规划仿真**不需要额外仿真器：`autoware_simple_planning_simulator` 属于 Core 仓库，已在 `autoware.repos` 中；只需准备样例地图，见 [数据准备](/installation/artifacts)。
+- **规划仿真**不需要额外仿真器：`autoware_simple_planning_simulator` 属于 Core 仓库，已在 `autoware.repos` 中；只需准备样例地图，见 [数据准备](/installation/artifacts) 与 [规划仿真：车道行驶主流程](/simulation/planning/lane-driving)。
 - **scenario_simulator_v2**：对 Autoware 跑场景测试。`repositories/simulator.repos` 固定版本（**2.0.0 对应 22.0.0**）；构建步骤见官方 Scenario simulator 安装页。
 - **AWSIM**：Unity 端到端仿真器，见官方 AWSIM 教程。
 - **CARLA**：Unreal 仿真器，经 `autoware_carla_interface` 连接，见官方 CARLA 教程。

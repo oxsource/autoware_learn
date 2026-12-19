@@ -185,7 +185,7 @@ ros2 launch autoware_launch autoware.launch.xml \
    ```
    也可使用 `AutowareStatePanel` 的 **AUTO** 按钮；需要停止时按 **STOP**。
 
-> 规划仿真的详细步骤（初始位姿→目标位姿→起步、约定速度限制等）见 仿真板块（整理中）；本页重点是启动与装配，不替代具体仿真/实车教程。
+> 规划仿真的详细步骤（初始位姿→目标位姿→起步、约定速度限制等）见 [规划仿真：车道行驶主流程](/simulation/planning/lane-driving)；本页重点是启动与装配，不替代具体仿真/实车教程。
 
 ## 5. 查看实际节点图
 
@@ -237,7 +237,9 @@ ros2 launch autoware_launch autoware.launch.xml \
 - [源码安装（Universe）](/installation/source)
 - [地图、模型与数据准备](/installation/artifacts)
 - [开发者附加设置、工具与部署](/installation/settings)
-- 后续将补充：规划仿真主流程、CLI 与 Launch GUI
+- [规划仿真：车道行驶主流程](/simulation/planning/lane-driving)
+- [CLI 与 Autoware Launch GUI](/simulation/launch-gui)
+- [仿真总览与选型](/simulation/)
 
 ## 原始文档引用
 

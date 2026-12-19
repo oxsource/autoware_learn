@@ -345,7 +345,9 @@ Perception 基于 Sensing 提供的数据识别周围环境，为 Planning 提�
 - [接口设计](/architecture/interfaces)
 - [启动与运行架构](/architecture/launch-runtime)
 - [安装总览与路线选择](/installation/)
-- 后续将补充：规划仿真主流程、建图与地图、开发与调试技巧
+- [规划仿真：车道行驶主流程](/simulation/planning/lane-driving)
+- [Rosbag 回放仿真](/simulation/rosbag-replay)
+- 后续将补充：建图与地图、开发与调试技巧
 
 ## 原始文档引用
 

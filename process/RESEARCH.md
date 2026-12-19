@@ -3,7 +3,7 @@
 > 本文件是学习手册的研究/整理草稿，统一汇总散落的研究要点，**不随站点构建进入 `dist/`**。
 > - 官方文档基线：`autoware-documentation` `main` @ `61389adf4fdea0545d77d3b02f668a39f91d351c`（2026-12-17 提交，2026-12-18 快照）
 > - 主线版本：Autoware 2.0.0（Core 1.10.0 / Universe 0.53.1）
-> - 正式页面：`docs/` 仅保留已完成并发布的页面（目前为首页 `/`、架构设计 A1–A7（7/7）与安装 I1–I6（6/6）：`/installation/`、`/installation/docker`、`/installation/source`、`/installation/core`、`/installation/artifacts`、`/installation/settings`）
+> - 正式页面：`docs/` 仅保留已完成并发布的页面（目前为首页 `/`、架构设计 A1–A7（7/7）、安装 I1–I6（6/6）与仿真 S1–S8（8/8）：`/simulation/` 及 `/simulation/planning/lane-driving`、`/simulation/planning/basic-scenarios`、`/simulation/planning/advanced-scenarios`、`/simulation/launch-gui`、`/simulation/rosbag-replay`、`/simulation/awsim`、`/simulation/scenario-eval`）
 > - 附件目录：`docs/public/<模块>/`；构建后对应 `dist/<模块>/`
 > - 研究过程文档：`process/PLAN.md`、`process/TASK.md`、本文件；均不进入 `docs/` 与 `dist/`
 
@@ -521,43 +521,50 @@ Docker、源码、Core 三条路线，以及数据与模型的准备。
 #### S1 仿真总览与选型（Simulation Overview）
 
 - 路径：`/simulation/`
-- 状态：研究中
-- 一句话定位：先分清四类仿真各自验证什么，再选择规划仿真、回放、数字孪生或场景评测。
+- 状态：已发布
+- 一句话定位：先分清四类仿真各自模拟什么、验证哪些组件，再按目标选择规划仿真、Rosbag 回放、数字孪生或场景评测。
 - 本节精要 / 研究要点：
-  - 四类仿真：规划仿真（planning simulator）、Rosbag 回放、数字孪生（AWSIM 等）、场景仿真/评测
-  - 规划仿真验证规划控制逻辑；数字孪生验证端到端传感器；Rosbag 回放复现真实数据；场景仿真用于标准化评测
-  - 三类常用 launch：planning_simulator.launch.xml、logging_simulator.launch.xml、e2e_simulator.launch.xml
-  - 按目标选择：先跑规划仿真，再按需进入回放、场景评测或数字孪生
-- 前置：I1 安装总览与路线选择（/installation/）；I5 地图、模型与数据准备（/installation/artifacts）
+  - 官方四类仿真矩阵：数字孪生（Sensing/Perception/Localization/Planning/Control 全栈，模拟传感器/车辆动力学/NPC）；规划仿真（Planning/Control，模拟感知输出/定位输出/地图输出）；Rosbag 回放（Sensing/Perception/Localization，回放 LiDAR、GNSS/INS、车辆状态等）；场景仿真（Planning/Control，OpenSCENARIO 描述 NPC/红绿灯、感知/定位输出与成败条件）
+  - 三类 launch：`planning_simulator.launch.xml`、`logging_simulator.launch.xml`、`e2e_simulator.launch.xml`，底层进入 `autoware.launch.xml` 组件装配
+  - 推荐路径：规划仿真车道行驶 → 基础/进阶场景、Rosbag 回放、Launch GUI → AWSIM 或场景评测；第一次不需要先装外部仿真器
+  - 运行前检查：Autoware 安装/source、17 模型目录、样例地图/rosbag、DDS 网络配置、地图与场景匹配、GPU/显示、AWSIM 启动顺序；launch 路径必须 `$HOME` 不能 `~`
+  - Evaluation 与 Launch GUI 作为评测与管理入口
+- 前置：I1/I5
 - 官方引用：
   - https://docs.autoware.org/main/simulation/
   - https://docs.autoware.org/main/simulation/planning-simulation/
+  - https://docs.autoware.org/main/simulation/rosbag-replay-simulation/
+  - https://docs.autoware.org/main/simulation/digital-twin-simulation/awsim-tutorial/
+  - https://docs.autoware.org/main/simulation/scenario-simulation/driving-log-replayer/
+  - https://docs.autoware.org/main/simulation/evaluation/
 
 #### S2 规划仿真：车道行驶主流程（Planning Simulation: Lane Driving）
 
 - 路径：`/simulation/planning/lane-driving`
-- 状态：研究中
-- 一句话定位：从启动 planning simulator 到设置初始/目标位姿并起步的四步主流程。
+- 状态：已发布
+- 一句话定位：启动 planning simulator，P 设初始位姿、G 设目标位姿、Auto 或服务调用起步的四步主流程。
 - 本节精要 / 研究要点：
-  - 启动前 source ~/autoware/install/setup.bash；地图路径使用 $HOME 而不是 ~
-  - 启动 planning_simulator.launch.xml，搭配 sample_vehicle、sample_sensor_kit 与 sample-map-planning
-  - 四步：启动 → P 键设初始位姿 → G 键设目标位姿 → Auto 按钮或 /api/operation_mode/change_to_autonomous 服务起步
-  - 默认场景最高速度约 15 km/h；需要更高速度时按调参说明修改规划参数
-- 前置：S1 仿真总览与选型（/simulation/）；I5 地图、模型与数据准备（/installation/artifacts）
+  - 准备：样例地图 `~/autoware_data/maps/sample-map-planning`（lanelet2_map.osm、pointcloud_map.pcd、map_projector_info.yaml）、17 个模型目录、DDS 网络；样例地图版权 TIER IV 2020；`demo_artifacts`/`artifacts` 命令
+  - 启动：`source ~/autoware/install/setup.bash`；`ros2 launch autoware_launch planning_simulator.launch.xml map_path:=$HOME/autoware_data/maps/sample-map-planning vehicle_model:=sample_vehicle sensor_model:=sample_sensor_kit`；Docker runtime 已自动 source；`$HOME` 不能写 `~`
+  - 四步：启动 → `P`/`2D Pose Estimate` 按住左键拖拽设初始位姿且方向与车道箭头一致 → `G`/`2D Goal Pose` 设目标并出现规划路径 → `AutowareStatePanel` 的 `Auto` 按钮或 `ros2 service call /api/operation_mode/change_to_autonomous autoware_adapi_v1_msgs/srv/ChangeOperationMode {}`；Auto 后按钮选中置灰，到达后 Routing=Arrived
+  - 15 km/h 默认限速：修改 `autoware_launch` 仓库 `autoware_universe_launch/autoware_planning_config/config/scenario_planning/common/common.param.yaml` 的 `max_vel`（例 20.0=72 km/h），重启后在 RViz 调速度滑块
+  - 坑：`~`、初始方向反了、没设目标点 Auto、新终端没 source、缺模型/地图、滑块改不了速
+- 前置：S1、I5
 - 官方引用：
+  - https://docs.autoware.org/main/simulation/planning-simulation/
   - https://docs.autoware.org/main/simulation/planning-simulation/lane-driving/
 
 #### S3 规划仿真：基础场景（Planning Simulation: Basic Scenarios）
 
 - 路径：`/simulation/planning/basic-scenarios`
-- 状态：研究中
-- 一句话定位：在车道行驶主流程之上，通过不同初始/目标位姿体验泊车、靠边与变道。
+- 状态：已发布
+- 一句话定位：在车道行驶主流程上，通过初始/目标位姿和地图切换体验泊车、靠边驶出/停车与变道。
 - 本节精要 / 研究要点：
-  - 泊车：在停车场设置目标位姿，LaneDriving 进入停车场后切换到 Parking，自由空间规划倒车入库
-  - 靠边驶出 / 靠边停车：由 start planner / goal planner 规划从路肩汇入或驶向路肩的路径
-  - 变道：使用 Nishishinjuku 地图，在相邻车道设置初始位姿与目标位姿后按 Auto 触发 lane change
-  - 各场景共用 planning simulator 启动流程；泊车、靠边用 sample map，变道与后续人行横道需 Nishishinjuku 地图
-- 前置：S2 规划仿真：车道行驶主流程（/simulation/planning/lane-driving）
+  - 泊车（sample-map-planning，1 个停车场 5 个车位）：`LaneDriving` 沿车道进停车场，`autoware_scenario_selector` 在自车在停车场内、目标不在车道、自动驾驶已停止时切到 `Parking`；`autoware_freespace_planner`（hybrid A*）生成可含前进/倒车的自由空间路径，倒车段前会停车换挡；`launch_parking_module` 在 default_preset 控制开关（默认启用）；Routing 最终 Arrived；起点在停车场旁车道、G 在停车位内并指定朝向
+  - Pull out / Pull over（sample-map-planning，1 条路肩车道）：start planner 负责路肩→车道（仅在自车停在路肩时运行，车道中央起点不触发）；goal planner 负责车道→路肩目标；用 `R`（2D Rough Goal Pose）可让 Autoware 移动目标便于靠边，用 `G` 把目标设在车道上则直接停在车道目标
+  - 变道：Nishishinjuku 地图（不是 sample-map-planning）；下载 `wget -P ~/autoware_data/maps/ 'https://github.com/autowarefoundation/AWSIM/releases/download/v1.1.0/nishishinjuku_autoware_map.zip'` + `unzip -d ~/autoware_data/maps ...`；用 `$HOME/autoware_data/maps/nishishinjuku_autoware_map` 启动；P/G 放相邻车道后 Auto
+  - 该 Nishishinjuku 地图也用于人行横道场景
+- 前置：S2
 - 官方引用：
   - https://docs.autoware.org/main/simulation/planning-simulation/parking/
   - https://docs.autoware.org/main/simulation/planning-simulation/pull-over-out/
@@ -566,14 +573,15 @@ Docker、源码、Core 三条路线，以及数据与模型的准备。
 #### S4 规划仿真：进阶场景（Planning Simulation: Advanced Scenarios）
 
 - 路径：`/simulation/planning/advanced-scenarios`
-- 状态：研究中
-- 一句话定位：放置假车/假人、避障、红绿灯与人行横道等交互式验证场景。
+- 状态：已发布
+- 一句话定位：放置假车/假人、避障、红绿灯与人行横道等交互式规划验证场景。
 - 本节精要 / 研究要点：
-  - Interactive 模式下可放置假车/假人；速度参数只影响新放置的对象
-  - 支持 Delete All 清除对象，并可用快捷键操作；避障由规划器根据障碍物绕行
-  - 红绿灯场景可设置、更新与重置信号灯状态
-  - 人行横道场景用于验证减速、停车与通行逻辑
-- 前置：S2 规划仿真：车道行驶主流程（/simulation/planning/lane-driving）
+  - 假对象：`2D Dummy Car`/`2D Dummy Pedestrian`/`2D Dummy Bus`，地图点击拖拽设置位姿，`Tool Properties -> 2D Dummy ...` 设 velocity；改 velocity 只影响之后新放对象；`Delete All Objects` 后需点三维视图空白处；Interactive 默认关闭，在 Tool Properties 勾选并再点工具激活；`Shift+右键`添加、`Alt+右键`删除、右键按住拖拽移动
+  - 避障：static obstacle avoidance 模块只避让静止车辆；公交放车道边缘、速度 0（bus 默认 0；car 默认 3 m/s 需先改 0）、不放路口；放车道中央会被判模糊目标，车辆停在后方等待操作者确认；步骤：同车道 P/G → 放 bus → Auto
+  - 红绿灯：规划仿真不做真实识别，运行 `autoware_dummy_traffic_light_publisher`；默认 `dummy_traffic_light_mode:=empty` 发布空信号列表，所有灯按绿处理；显示 ID：Displays > Map > Lanelet2VectorMap > Namespaces 勾 `traffic_light_id`，点击 Map 两次重载；Panels > Add new panel > `tier4_traffic_light_rviz_plugin/TrafficLightPublishPanel`；填 ID/颜色 SET → PUBLISH，更新再 SET，RESET 移除；模式 `empty`/`standalone`（循环绿黄红）/`fixed`（`fixed_color` 默认红）；10Hz 发布 `/perception/traffic_light_recognition/traffic_signals`，面板与 dummy 同话题可能互相覆盖；dummy 转发 `/simulator/input/traffic_signals`，面板不发布到该话题
+  - 人行横道：Nishishinjuku 地图；同时评估行人/物体与关联信号灯；无信号化：假人在人行横道上（不必在路径中央）→ 减速停车 → 等数秒 → 通过；信号化：绿灯+行人同无信号化；红灯无行人因 `traffic_light` 停；红灯+行人共同影响，片刻后可能只显示 `traffic_light`，移动行人可再显示两个标记；转绿后通过；推荐交互式假行人
+  - 快捷键：P/G/R、Shift+右键、Alt+右键、右键拖拽
+- 前置：S2
 - 官方引用：
   - https://docs.autoware.org/main/simulation/planning-simulation/placing-objects/
   - https://docs.autoware.org/main/simulation/planning-simulation/avoidance/
@@ -583,62 +591,86 @@ Docker、源码、Core 三条路线，以及数据与模型的准备。
 #### S5 CLI 与 Autoware Launch GUI（CLI & Launch GUI）
 
 - 路径：`/simulation/launch-gui`
-- 状态：研究中
-- 一句话定位：用命令行或 Launch GUI 管理三类启动配置、Profile 与常用参数。
+- 状态：已发布
+- 一句话定位：用命令行或 Launch GUI 管理三类启动配置、参数、Profile 与回放/监控。
 - 本节精要 / 研究要点：
-  - 分清 planning_simulator、logging_simulator、e2e_simulator 三种 launch 配置的用途
-  - Autoware Launch GUI 可启动车道行驶/logging 仿真并监控运行状态
-  - 通过 Profile 切换参数配置；常见参数 map_path、vehicle_model、sensor_model 需与场景一致
-  - 修改参数后重启对应 launch，并用 RViz 与 AutowareStatePanel 验证
-- 前置：S1 仿真总览与选型（/simulation/）
+  - 三类 launch：planning_simulator（RViz 交互规划控制；sample-map-planning、sample_vehicle、sample_sensor_kit）；logging_simulator（真实 rosbag 回放；sample-map-rosbag、sample_vehicle、sample_sensor_kit）；e2e_simulator（AWSIM：Shinjuku map、sample_vehicle、awsim_sensor_kit；CARLA 对应套件）
+  - 常用参数：map_path（目录且用 `$HOME`）、vehicle_model、sensor_model、planning_setting（rule_based/diffusion_planner）、use_sim_time、launch_* 开关；顶层参数覆盖下层同名，但部分路径固定在 component_*/tier4_* launch
+  - Launch GUI：Tauri/NextJS 桌面应用；选择 launch/添加参数/启动、CPU/内存与日志监控搜索高亮、Profile 保存加载、编辑参数 YAML、标定工具、bag 查看/播放/录制（.db3/.mcap + flags）、话题列表/echo、SSH 远程启动、托盘与 CLI 启动
+  - 安装：官方链接 `autowarefoundation/autoware-launch-gui#installation`；README .deb 依赖 `libwebkit2gtk-4.1-0 libjavascriptcoregtk-4.1-0 libsoup-3.0-0 libsoup-3.0-common`，`sudo apt install ./autoware-launch-gui_{version}_amd64.deb`，`autoware-launch-gui`；源码开发需 Rust+Node.js+pnpm `pnpm tauri dev`
+  - GUI 规划仿真：设 Autoware path → 选 planning_simulator.launch.xml → 调 map_path/vehicle_model/sensor_model → 启动 → 按 S2 P/G/Auto；GUI Rosbag：选 logging_simulator.launch.xml → 启动 → Rosbag 标签选 bag、调速度（样例 0.2）、播放 → RViz base_link/Third Person Follower；Profile 与监控、参数修改后重启 launch 并用 RViz/AutowareStatePanel 验证
+  - D-001：不新增独立 LaunchProfiles 组件，使用静态参数速查 + LaunchArchitecture/A7 链接
+- 前置：S1
 - 官方引用：
   - https://docs.autoware.org/main/simulation/planning-simulation/using-launch-gui/
+  - https://docs.autoware.org/main/simulation/rosbag-replay-simulation/
+  - https://docs.autoware.org/main/tutorials/integrating-autoware/launch-autoware/
+  - https://github.com/autowarefoundation/autoware-launch-gui
 
 #### S6 Rosbag 回放仿真（Rosbag Replay Simulation）
 
 - 路径：`/simulation/rosbag-replay`
-- 状态：研究中
-- 一句话定位：用真实采集的 rosbag 驱动 Autoware：准备地图与 bag，启动 logging simulator 并回放。
+- 状态：已发布
+- 一句话定位：用真实 rosbag 驱动 Autoware：准备样例地图/bag/模型，启动 logging simulator 后回放。
 - 本节精要 / 研究要点：
-  - 准备与 bag 匹配的样例地图，并确认 bag 内容与时间戳
-  - 启动 logging_simulator.launch.xml，再用 `ros2 bag play <bag> -r 0.2` 回放（速率可调）
-  - 在 RViz 的 Views 面板把 Target Frame 从 viewer 改为 base_link 以聚焦自车，并可切换 Third Person Follower 视角
-  - 注意样例 bag 不含图像数据，红绿灯识别无法测试且检测精度会下降；出现时间戳警告属正常现象
-- 前置：S1 仿真总览与选型（/simulation/）；I5 地图、模型与数据准备（/installation/artifacts）
+  - 准备：`demo_artifacts` 下载 `~/autoware_data/maps/sample-map-rosbag/` 与 `~/autoware_data/recordings/bags/sample-rosbag/`；`artifacts` 确保 17 模型目录；样例版权 TIER IV 2020
+  - 启动：`source ~/autoware/install/setup.bash`；`ros2 launch autoware_launch logging_simulator.launch.xml map_path:=$HOME/autoware_data/maps/sample-map-rosbag vehicle_model:=sample_vehicle sensor_model:=sample_sensor_kit`
+  - 回放：另终端 `source ~/autoware/install/setup.bash`；`ros2 bag play ~/autoware_data/recordings/bags/sample-rosbag/ -r 0.2`（可按性能调速）
+  - RViz：Views 面板 Target Frame `viewer`→`base_link` 聚焦自车；Type 改 `Third Person Follower` 等
+  - 警告：播放前错误/警告在初始化后应消失；bag 时间戳与系统时间不一致的时间戳警告正常
+  - 样例限制：无图像数据 → 无法测红绿灯识别，目标检测精度下降；Launch GUI 替代：logging + Rosbag 标签选 bag/调速/播放
+- 前置：S1、I5
 - 官方引用：
   - https://docs.autoware.org/main/simulation/rosbag-replay-simulation/
+  - https://docs.autoware.org/main/simulation/planning-simulation/using-launch-gui/
+  - https://github.com/autowarefoundation/autoware/tree/2.0.0/ansible/roles/demo_artifacts
 
 #### S7 数字孪生仿真：AWSIM（Digital Twin: AWSIM）
 
 - 路径：`/simulation/awsim`
-- 状态：研究中
-- 一句话定位：用 AWSIM 在虚拟城市中跑端到端仿真：先启动 AWSIM，再启动 e2e_simulator。
+- 状态：已发布
+- 一句话定位：用 AWSIM 在虚拟 Shinjuku 中模拟传感器、车辆动力学与 NPC，再以 e2e_simulator + awsim_sensor_kit 接入 Autoware；先 AWSIM 后 Autoware。
 - 本节精要 / 研究要点：
-  - AWSIM 是数字孪生仿真器，常与 Shinjuku-Map 搭配验证端到端 E2E 仿真
-  - 推荐按文档使用 Quick Start Demo 或 URP 轻量版
-  - 启动顺序：先启动 AWSIM，再运行 e2e_simulator.launch.xml，sensor_model 使用 awsim_sensor_kit
-  - Docker Compose 可简化启动；其他仿真器见兼容性测试入口
-- 前置：S1 仿真总览与选型（/simulation/）；I1 安装总览与路线选择（/installation/）
+  - AWSIM 定位：Autoware 开发/测试仿真器，TIER IV 最初开发、现由 AWF GitHub 组织维护；AWSIM Labs 已归档（官方公告）；Quick Start Demo 列出 PC 要求/网络/运行步骤
+  - 版本：URP 轻量版 `AWSIM-Demo-Lightweight.zip` 官方推荐；HDRP 版 `AWSIM-Demo.zip` 画质高但非常重；Demo 在东京 Shinjuku
+  - 地图：AWSIM Downloads 下载 `Shinjuku-Map.zip` 解压；`map/` 含 Lanelet2、点云与投影；`map_path:=<path-to-Shinjuku-Map>/map`
+  - 启动顺序：先 AWSIM；再 `source ~/autoware/install/setup.bash`；`ros2 launch autoware_launch e2e_simulator.launch.xml vehicle_model:=sample_vehicle sensor_model:=awsim_sensor_kit map_path:=<path-to-Shinjuku-Map>/map`
+  - AWSIM 直接发布 Autoware 消息，默认 `simulator_type:=awsim`，不启动额外仿真器接口；Docker Compose `docker/examples/demos/awsim` 在容器跑同一 launch，AWSIM 在宿主机，需 `network_mode: host` 与 NVIDIA GPU
+  - 其他仿真器：CARLA 1.0/0.9、MORAI Sim、PanoSim；CARLA 2.0.0 demo 用 0.9.16 + 自备 Town01，不混用 0.10 Town10HD_Opt
+  - 兼容性测试：`autoware_tools` 0.8.0 的 `simulator_compatibility_test`（pytest+rclpy）；测试 gear/velocity/steering/turn indicators/hazard lights 命令与状态话题；test_base、test_sim_common_manual_testing（任何仿真器手动）、test_morai_sim（自动化）；命令 vcs tools.repos + colcon build --packages-select + pytest
+- 前置：S1、I1
 - 官方引用：
   - https://docs.autoware.org/main/simulation/digital-twin-simulation/awsim-tutorial/
   - https://docs.autoware.org/main/simulation/digital-twin-simulation/compatibility-test/
+  - https://autowarefoundation.github.io/AWSIM/GettingStarted/QuickStartDemo/
+  - https://autowarefoundation.github.io/AWSIM/Downloads/
+  - https://github.com/autowarefoundation/autoware/tree/2.0.0/docker/examples/demos/awsim
 
 #### S8 场景仿真与评测（延伸）（Scenario Simulation & Evaluation）
 
 - 路径：`/simulation/scenario-eval`
-- 状态：研究中
-- 一句话定位：用 scenario_simulator_v2 与 driving_log_replayer_v2 做可重复的场景测试与评测。
+- 状态：已发布
+- 一句话定位：用 scenario_simulator_v2 做 scenario/random test，用 driving_log_replayer_v2 回放评测，并了解 evaluator 包与 Evaluation 入口；属于延伸评测能力。
 - 本节精要 / 研究要点：
-  - scenario_simulator_v2 用于场景测试与 random test；Autoware 2.0.0 对应工具版本为 22.0.0
-  - driving_log_replayer_v2 用于回放行驶日志并评测，依赖条件需按文档准备
-  - Evaluation 页面汇总定位/场景等评测方法与工具入口
-  - 场景仿真属于延伸评测能力：先把规划仿真与 Rosbag 回放跑通再进入
-- 前置：S1 仿真总览与选型（/simulation/）；S2 规划仿真：车道行驶主流程（/simulation/planning/lane-driving）
+  - 场景仿真：OpenSCENARIO 场景描述 NPC/红绿灯、感知/定位输出与成败条件，测 Planning/Control；工具对比 scenario test / random test / DLR v2 / evaluator
+  - scenario_simulator_v2：Autoware 2.0.0 `repositories/simulator.repos` 固定 22.0.0；`vcs import src < repositories/simulator.repos`；`source /opt/ros/humble/setup.bash`（24.04 换 jazzy）+ rosdep + `colcon build --symlink-install --cmake-args -DCMAKE_BUILD_TYPE=Release`；Docker 示例 `docker/examples/demos/scenario-simulator` 两容器
+  - scenario test 命令：`ros2 launch scenario_test_runner scenario_test_runner.launch.py architecture_type:=awf/universe/20250130 record:=false scenario:='$(find-pkg-share scenario_test_runner)/scenario/sample.yaml' sensor_model:=sample_sensor_kit vehicle_model:=sample_vehicle use_custom_centerline:=true rviz_config:=$(ros2 pkg prefix autoware_launch)/share/autoware_launch/rviz/scenario_simulator.rviz`
+  - random test 命令：`ros2 launch random_test_runner random_test.launch.py architecture_type:=awf/universe/20250130 sensor_model:=sample_sensor_kit vehicle_model:=sample_vehicle`
+  - DLR v2 原理：scenario.yaml → 启动 Autoware + 回放 rosbag → 评测节点检查输出 → `result.jsonl` + 结果 bag；use cases localization/perception/obstacle_segmentation/traffic_light/planning_control/diagnostics 等；v1 已归档
+  - DLR v2 要求：源码 Autoware 工作空间、Ubuntu 22.04/Humble/Py3.10 或 24.04/Jazzy/Py3.12、评测感知需 NVIDIA GPU、`zstd`、`gdown`；`driving_log_replayer.repos` 含 perception_eval/driving_log_replayer_v2/ros2_numpy/ros2bag_extensions；还需 `tools.repos`（autoware_tools）；rosdep + colcon；main 跟随最新，2.0.0 不兼容时用对应时间 release tag
+  - 样例 localization：gdown 下载 sample_dataset_v2.tar.zst 与 sample-map-planning.zip，tar -I zstd 解压，mv map 到 sample_dataset/map；复制 sample/localization/scenario.yaml；`ros2 launch driving_log_replayer_v2 driving_log_replayer_v2.launch.py scenario_path:=$HOME/driving_log_replayer_v2/localization.yaml`；结果 `~/driving_log_replayer_v2/out/<date-time>/` 与 `out/latest`；localization 启动不带感知/规划/控制的 logging simulator
+  - 批量：`pipx install git+https://github.com/tier4/driving_log_replayer_v2.git`；`dlr2 simulation run <scenario-root>`（每子目录 scenario.yaml + 数据集）
+  - Evaluation：evaluator 包（planning/control/localization/perception_online/kinematic/scenario_simulator_v2_adapter）；tier4_metrics_rviz_plugin 在 autoware_tools 的 RViz 显示 planning 指标；城市环境定位评估基于 Istanbul 数据集，但官方步骤为 2024 年 9 月 fork 分支，**不适用于 2.0.0 工作空间**（2.0.0 sample_sensor_kit_launch 已并入 autoware_launch、autoware.repos 不再导入 individual_params）；兼容性测试见 S7
+  - 边界：先跑 S2 与 S6；Docker 示例按 README 共享 CycloneDDS 与样例地图/场景
+- 前置：S1、S2
 - 官方引用：
   - https://docs.autoware.org/main/simulation/scenario-simulation/scenario-simulator/installation/
   - https://docs.autoware.org/main/simulation/scenario-simulation/scenario-simulator/scenario-test-simulation/
+  - https://docs.autoware.org/main/simulation/scenario-simulation/scenario-simulator/random-test-simulation/
   - https://docs.autoware.org/main/simulation/scenario-simulation/driving-log-replayer/
   - https://docs.autoware.org/main/simulation/evaluation/
+  - https://docs.autoware.org/main/simulation/evaluation/urban-environment-localization/
+  - https://tier4.github.io/driving_log_replayer_v2/
 
 ### 教程（Tutorials，8 页）
 

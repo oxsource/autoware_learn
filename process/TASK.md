@@ -39,10 +39,10 @@
 ### 当前状态
 
 - **当前阶段**：M2 内容与组件（进行中）
-- **当前任务**：`S1` 仿真总览与选型（下一步立即执行）
-- **下一步顺序**：`S1` → `S2` → `S3` → `S4` → `S5` → `S6` → `S7` → `S8` → `CS1`–`CS3`（下一批先完成 `S1`–`S8`，8 个任务后统一汇报）
-- **已完成里程碑**：M0（基线冻结）、M1（地基可预览，4 个基础组件 + 41 路由占位，验收记录见第 8 节）；M2 已完成 `H1`、`A1`–`A7`、`CA1`–`CA6`、`I1`–`I6`、`CI1`–`CI3`
-- **目录策略**：正式页面在 `docs/`（当前为首页、架构设计 7 页 A1–A7 与安装 6 页 I1–I6）；研究单文件 `process/RESEARCH.md`；过程文档 `process/`；附件 `docs/public/<模块>/` → `dist/<模块>/`
+- **当前任务**：`CS1` `SimCompare`（下一步立即执行）
+- **下一步顺序**：`CS1` → `CS2` → `CS3` → `T1` → `T2` → `T3` → `T4` → `T5`（下一批 8 个任务：仿真组件 3 个 + 教程前 5 页，完成后统一汇报）
+- **已完成里程碑**：M0（基线冻结）、M1（地基可预览，4 个基础组件 + 41 路由占位，验收记录见第 8 节）；M2 已完成 `H1`、`A1`–`A7`、`CA1`–`CA6`、`I1`–`I6`、`CI1`–`CI3`、`S1`–`S8`
+- **目录策略**：正式页面在 `docs/`（当前为首页、架构设计 7 页 A1–A7、安装 6 页 I1–I6 与仿真 8 页 S1–S8）；研究单文件 `process/RESEARCH.md`；过程文档 `process/`；附件 `docs/public/<模块>/` → `dist/<模块>/`
 - **已冻结基线**：`autoware-documentation` `main` @ `61389adf4fdea0545d77d3b02f668a39f91d351c`（2026-12-17 提交，2026-12-18 快照）/ Autoware 2.0.0
 - **必需口径速记**：
   - 规模：41 页 = 首页 1 + 架构 7 + 安装 6 + 仿真 8 + 教程 8 + 参考设计 3 + 数据集 3 + 知识索引 5
@@ -67,11 +67,11 @@
 |---|---:|---:|---:|---:|---|
 | M0 方案冻结与基线 | 4 | 4 | 0 | 0 | `[x]` 已完成 |
 | M1 地基可预览 | 16 | 16 | 0 | 0 | `[x]` 已完成 |
-| M2 内容与组件 | 67 | 23 | 0 | 44 | `[~]` 进行中 |
+| M2 内容与组件 | 67 | 31 | 0 | 36 | `[~]` 进行中 |
 | M3 部署与最终验收 | 10 | 0 | 0 | 10 | `[ ]` 待办 |
-| **合计** | **97** | **43** | **0** | **54** | — |
+| **合计** | **97** | **51** | **0** | **46** | — |
 
-交付物进度：正式页面 14/41（`H1`、`A1`–`A7`、`I1`–`I6` 已发布；其余 27 页研究要点合并至 `process/RESEARCH.md`，不生成占位 md）；交互组件完整度 10/23（`HomeLanding`、`ArchLayers`、`RepoLayers`、`GeneratorSelector`、`ComponentFlow`、`InterfaceMatrix`、`LaunchArchitecture`、`InstallDecision`、`InstallFlow`、`DataLayoutTree` 完整；`PageIndex`、`KnowledgeGraph` 暂未启用；`LaunchArchitecture` 已接入 A7，待 S5 复用；`InstallDecision` 已接入 I1/I4；`InstallFlow` 已接入 I2/I3/I4；`DataLayoutTree` 已接入 I1/I5）；附件目录：7 个模块已在 `docs/public/<模块>/` 预留并映射到 `dist/<模块>/`；部署文件 0/4；README 0/1。
+交付物进度：正式页面 22/41（`H1`、`A1`–`A7`、`I1`–`I6`、`S1`–`S8` 已发布；其余 19 页研究要点合并至 `process/RESEARCH.md`，不生成占位 md）；交互组件完整度 10/23（`HomeLanding`、`ArchLayers`、`RepoLayers`、`GeneratorSelector`、`ComponentFlow`、`InterfaceMatrix`、`LaunchArchitecture`、`InstallDecision`、`InstallFlow`、`DataLayoutTree` 完整；`PageIndex`、`KnowledgeGraph` 暂未启用；`LaunchArchitecture` 已接入 A7，待 S5 复用；`InstallDecision` 已接入 I1/I4；`InstallFlow` 已接入 I2/I3/I4；`DataLayoutTree` 已接入 I1/I5；仿真页 `SimCompare`/`SimWorkflow`/`ScenarioCards` 待 CS1–CS3 接入，S1–S8 当前以静态对比表与流程/链示意图呈现）；附件目录：7 个模块已在 `docs/public/<模块>/` 预留并映射到 `dist/<模块>/`；部署文件 0/4；README 0/1。
 
 ---
 
@@ -153,14 +153,14 @@
 
 | ID | 任务 | 路径 / 文件 | 产出要点 | 依赖 | 状态 |
 |---|---|---|---|---|---|
-| S1 | 仿真总览与选型 | `/simulation/` | 四类仿真对比矩阵、三类 launch 总览、前置检查清单 | 2B 完成 | `[ ]` |
-| S2 | 规划仿真主流程 | `/simulation/planning/lane-driving` | 准备、启动、初始/目标位姿、起步（`Auto`/服务调用）、`$HOME` 坑、15 km/h 限速 | 2B 完成 | `[ ]` |
-| S3 | 规划仿真：基础场景 | `/simulation/planning/basic-scenarios` | 泊车、靠边驶出/停车、变道操作差异 | S2 | `[ ]` |
-| S4 | 规划仿真：进阶场景 | `/simulation/planning/advanced-scenarios` | 假车/假人、避障、红绿灯、人行横道、快捷键 | S2 | `[ ]` |
-| S5 | CLI 与 Launch GUI | `/simulation/launch-gui` | 三配置参数速查、Launch GUI 安装启动、Profile 与调参 | S1 | `[ ]` |
-| S6 | Rosbag 回放仿真 | `/simulation/rosbag-replay` | 地图/bag 准备、`logging_simulator.launch.xml`、`ros2 bag play -r 0.2`、RViz、时间戳警告、样例限制 | S2 | `[ ]` |
-| S7 | 数字孪生仿真：AWSIM | `/simulation/awsim` | AWSIM 定位、Quick Start Demo/URP、Shinjuku-Map、`e2e_simulator.launch.xml`、`awsim_sensor_kit`、Docker Compose 提示 | S1 | `[ ]` |
-| S8 | 场景仿真与评测（延伸） | `/simulation/scenario-eval` | `scenario_simulator_v2`、scenario/random test、`driving_log_replayer_v2`、Evaluation 入口、边界说明 | S1 | `[ ]` |
+| S1 | 仿真总览与选型 | `/simulation/` | 四类仿真对比矩阵、三类 launch 总览、前置检查清单 | 2B 完成 | `[x]` |
+| S2 | 规划仿真主流程 | `/simulation/planning/lane-driving` | 准备、启动、初始/目标位姿、起步（`Auto`/服务调用）、`$HOME` 坑、15 km/h 限速 | 2B 完成 | `[x]` |
+| S3 | 规划仿真：基础场景 | `/simulation/planning/basic-scenarios` | 泊车、靠边驶出/停车、变道操作差异 | S2 | `[x]` |
+| S4 | 规划仿真：进阶场景 | `/simulation/planning/advanced-scenarios` | 假车/假人、避障、红绿灯、人行横道、快捷键 | S2 | `[x]` |
+| S5 | CLI 与 Launch GUI | `/simulation/launch-gui` | 三配置参数速查、Launch GUI 安装启动、Profile 与调参 | S1 | `[x]` |
+| S6 | Rosbag 回放仿真 | `/simulation/rosbag-replay` | 地图/bag 准备、`logging_simulator.launch.xml`、`ros2 bag play -r 0.2`、RViz、时间戳警告、样例限制 | S2 | `[x]` |
+| S7 | 数字孪生仿真：AWSIM | `/simulation/awsim` | AWSIM 定位、Quick Start Demo/URP、Shinjuku-Map、`e2e_simulator.launch.xml`、`awsim_sensor_kit`、Docker Compose 提示 | S1 | `[x]` |
+| S8 | 场景仿真与评测（延伸） | `/simulation/scenario-eval` | `scenario_simulator_v2`、scenario/random test、`driving_log_replayer_v2`、Evaluation 入口、边界说明 | S1 | `[x]` |
 | CS1 | `SimCompare` | `theme/components/SimCompare.vue` | 仿真类型对比矩阵（测什么/模拟什么/前置/入口） | S1 | `[ ]` |
 | CS2 | `SimWorkflow` | `theme/components/SimWorkflow.vue` | 规划仿真/回放四步流程可复用 | S2、S6 | `[ ]` |
 | CS3 | `ScenarioCards` | `theme/components/ScenarioCards.vue` | 基础/进阶场景卡片与快捷键表 | S3、S4 | `[ ]` |
@@ -245,7 +245,7 @@
 
 | 编号 | 日期 | 事项 | 决策 / 处理 | 状态 |
 |---|---|---|---|---|
-| D-001 | 2026-12-18 | `PLAN.md` 中 S5 提到 `LaunchProfiles`，但 4.3 组件清单未列 | 实施 S5 时决定：新增独立组件并同步 PLAN 4.3，或复用 `LaunchArchitecture`；完成后回填 | 待定 |
+| D-001 | 2026-12-18 | `PLAN.md` 中 S5 提到 `LaunchProfiles`，但 4.3 组件清单未列 | S5 已发布：不新增独立 `LaunchProfiles` 组件，采用静态“三类 launch + 常用参数”速查表并链接 `LaunchArchitecture` 与 A7；后续如需图形化 Profile 展示，可扩展 `LaunchArchitecture` 或另增组件并同步 PLAN 4.3 | 已关闭 |
 
 ---
 
@@ -313,3 +313,12 @@
 | 2026-12-19 | 完成 M2-CI2 `InstallFlow`：实现 Docker Universe、源码 Universe、Core 三个标签页；Core 内含 Docker/源码/Debian 子路线；分步步骤导航、命令展示与复制、注意事项、上下步按钮，支持 `initialMode`/`initialCoreRoute`；注册主题组件并接入 I2/I3/I4；构建与桌面/手机验证通过 |
 | 2026-12-19 | 完成 M2-CI3 `DataLayoutTree`：实现 `~/autoware_data` 16 节点交互目录树，展示节点用途/写入角色/读取方/启动参数/注意点与链接，提供整体布局/模型/样例与回放/启动参数 4 个关注点高亮，支持 `initialFocus`/`initialSelected`；注册主题组件并接入 I1、I5（替换 I1 静态目录树）；构建与桌面/手机验证通过 |
 | 2026-12-19 | 完成安装方向批次验收：`npm run build` 通过；构建产物 15 个页面内部链接/锚点检查 0 错误；6 个安装路由均 200；I1–I6 与 `InstallDecision`/`InstallFlow`/`DataLayoutTree` 桌面 1440px 与手机 390px 截图走查通过，组件内部代码块可横向滚动、无页面级横向溢出；清理安装页“后续 I*”与待发布链接占位 |
+| 2026-12-19 | 完成 M2-S1 仿真总览与选型：交付 `/simulation/`；覆盖四类仿真（数字孪生/规划/Rosbag/场景）官方测试矩阵、选型路径与流程示意、三类 launch 总览与命令骨架、`$HOME` 注意、运行前检查清单、推荐学习顺序与常见误区；已加入顶部导航/仿真侧边栏/首页发布集并更新架构交叉链接；构建与桌面/手机截图验证通过 |
+| 2026-12-19 | 完成 M2-S2 规划仿真：车道行驶主流程：交付 `/simulation/planning/lane-driving`；覆盖样例地图/模型/网络准备与命令、启动命令、四步主流程（P/G/Auto 或 `/api/operation_mode/change_to_autonomous` 服务）、15 km/h 限速与 `max_vel` 调整、$HOME 坑与常见误区；构建与桌面/手机截图验证通过 |
+| 2026-12-19 | 完成 M2-S3 规划仿真：基础场景：交付 `/simulation/planning/basic-scenarios`；覆盖泊车（LaneDriving→Parking、free-space hybrid A*、倒车换挡、`launch_parking_module`）、靠边驶出/停车（start/goal planner、`R` 粗目标、start planner 触发条件）、变道（Nishishinjuku 地图下载解压与启动、相邻车道 P/G）、场景地图速查与常见误区；构建与桌面/手机截图验证通过 |
+| 2026-12-19 | 完成 M2-S4 规划仿真：进阶场景：交付 `/simulation/planning/advanced-scenarios`；覆盖 RViz 快捷键与假对象放置/交互模式/Delete All、避障（静止障碍条件与放置位置）、红绿灯（dummy publisher `empty`/`standalone`/`fixed` 与 TrafficLightPublishPanel SET/PUBLISH/RESET）、人行横道非信号化与信号化实验、常见误区；构建与桌面/手机截图验证通过 |
+| 2026-12-19 | 完成 M2-S5 CLI 与 Launch GUI：交付 `/simulation/launch-gui`；覆盖三类 launch/常用参数与命令骨架、GUI 功能与 .deb 安装依赖/命令、规划仿真与 Rosbag 回放 GUI 流程、Profile/监控/参数调整与验证、CLI/GUI 选择与常见误区；按 D-001 复用静态速查与 LaunchArchitecture 链接（不新增 LaunchProfiles 组件）；构建与桌面/手机截图验证通过 |
+| 2026-12-19 | 完成 M2-S6 Rosbag 回放仿真：交付 `/simulation/rosbag-replay`；覆盖样例地图/rosbag/模型准备与核验、`logging_simulator.launch.xml` 启动、`ros2 bag play -r 0.2`、RViz Target Frame/Third Person Follower、时间戳与启动初期日志说明、样例无图像限制、Launch GUI 回放与常见误区；构建与桌面/手机截图验证通过 |
+| 2026-12-19 | 完成 M2-S7 数字孪生仿真：AWSIM：交付 `/simulation/awsim`；覆盖 AWSIM 定位/全栈测试矩阵、Quick Start Demo、URP 轻量版（推荐）vs HDRP、Shinjuku-Map、先 AWSIM 后 `e2e_simulator.launch.xml` + `awsim_sensor_kit`、Docker Compose（宿主机 AWSIM）与兼容性测试 `simulator_compatibility_test`、常见误区；构建与桌面/手机截图验证通过 |
+| 2026-12-19 | 完成 M2-S8 场景仿真与评测（延伸）：交付 `/simulation/scenario-eval`；覆盖 scenario/random test 与 Driving Log Replayer v2 选型、`scenario_simulator_v2` 22.0.0 构建与官方命令、DLR v2 原理/依赖/构建/样例 localization 评测/dlr2 批量运行、evaluator 包与 Evaluation/城市定位评估版本警告、边界与常见误区；构建与桌面/手机截图验证通过 |
+| 2026-12-19 | 完成仿真方向批次验收：`npm run build` 通过；构建产物 23 个页面内部链接/锚点检查 0 错误；8 个仿真路由 200；S1–S8 桌面 1440px 与手机 390px 截图走查通过；导航/侧边栏/首页发布集与架构/安装交叉链接已更新；同步 D-001 决策记录 |

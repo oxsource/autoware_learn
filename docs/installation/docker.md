@@ -114,7 +114,7 @@ runtime 镜像启动后会打开 Bash shell；入口脚本会自动 source：
 
 - 地图卷与模型卷通常对应宿主机的 `~/autoware_data/maps` 与 `~/autoware_data/ml_models`（见 [安装总览](/installation/)）。
 - 默认使用容器内 CycloneDDS 配置；如果 ROS 2 节点需要跨主机通信，需按多机 DDS 文档覆盖默认配置。
-- 容器内可继续运行规划仿真或 Rosbag 回放；运行前按 [地图、模型与数据准备](/installation/artifacts) 确认模型与样例地图齐全。
+- 容器内可继续运行 [规划仿真](/simulation/) 或 [Rosbag 回放](/simulation/rosbag-replay)；运行前按 [地图、模型与数据准备](/installation/artifacts) 确认模型与样例地图齐全。
 
 ## 4. 预配置示例 Compose 场景
 
@@ -305,6 +305,9 @@ Open AD Kit 提供面向不同平台与场景的容器化部署模式与集成�
 - [Autoware Core 安装](/installation/core)
 - [地图、模型与数据准备](/installation/artifacts)
 - [开发者附加设置、工具与部署](/installation/settings)
+- [仿真总览与选型](/simulation/)
+- [规划仿真：车道行驶主流程](/simulation/planning/lane-driving)
+- [Rosbag 回放仿真](/simulation/rosbag-replay)
 
 ## 原始文档引用
 

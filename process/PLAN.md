@@ -269,7 +269,16 @@ autoware_learn/
 │   │   ├── core.md                      # 已发布：Autoware Core 安装
 │   │   ├── artifacts.md                 # 已发布：地图、模型与数据准备
 │   │   └── settings.md                  # 已发布：开发者附加设置、工具与部署
-│   ├── simulation/                      # 三、仿真（规划 8，正式页完成后加入）
+│   ├── simulation/                      # 三、仿真（8/8 已发布）
+│   │   ├── index.md                     # 已发布：仿真总览与选型
+│   │   ├── launch-gui.md                # 已发布：CLI 与 Autoware Launch GUI
+│   │   ├── rosbag-replay.md             # 已发布：Rosbag 回放仿真
+│   │   ├── awsim.md                     # 已发布：数字孪生仿真：AWSIM
+│   │   ├── scenario-eval.md             # 已发布：场景仿真与评测（延伸）
+│   │   └── planning/
+│   │       ├── lane-driving.md          # 已发布：规划仿真：车道行驶主流程
+│   │       ├── basic-scenarios.md       # 已发布：规划仿真：基础场景
+│   │       └── advanced-scenarios.md    # 已发布：规划仿真：进阶场景
 │   ├── tutorials/                       # 四、教程（规划 8，正式页完成后加入）
 │   ├── reference-design/                # 五、参考设计（规划 3，正式页完成后加入）
 │   ├── datasets/                        # 六、数据集（规划 3，正式页完成后加入）
@@ -334,7 +343,7 @@ autoware_learn/
 
 ### M2 内容完成
 
-> 执行状态：`[~]` 进行中（2026-12-18，`H1` 已完成；2026-12-19，`A1`–`A7`、`CA1`–`CA6`、`I1`–`I6`、`CI1`–`CI3` 已完成；进度见 `TASK.md`）。
+> 执行状态：`[~]` 进行中（2026-12-18，`H1` 已完成；2026-12-19，`A1`–`A7`、`CA1`–`CA6`、`I1`–`I6`、`CI1`–`CI3`、`S1`–`S8` 已完成；进度见 `TASK.md`）。
 
 - 架构 7 + 安装 6 + 仿真 8 + 教程 8 + 参考设计 3 + 数据集 3 + 知识索引 5 全部完成，无未完成占位。
 - 每页具备：一句话定位、本节精要 3–5 条、结构化正文（表格/步骤/命令）、常见坑、相关页面、官方原文链接。

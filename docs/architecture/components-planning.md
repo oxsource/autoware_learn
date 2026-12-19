@@ -388,7 +388,10 @@ MRM 是 fail-safe 机制的一部分。AD API 的 fail-safe 模块提供 RTI（�
 - 本页：组件栈（下）：规划、控制、车辆接口
 - [接口设计](/architecture/interfaces)
 - [启动与运行架构](/architecture/launch-runtime)
-- 后续将补充：规划仿真主流程、实车集成与车辆接口、开发与调试技巧
+- [规划仿真：车道行驶主流程](/simulation/planning/lane-driving)
+- [规划仿真：基础场景](/simulation/planning/basic-scenarios)
+- [规划仿真：进阶场景](/simulation/planning/advanced-scenarios)
+- 后续将补充：实车集成与车辆接口、开发与调试技巧
 
 ## 原始文档引用
 

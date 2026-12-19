@@ -159,7 +159,7 @@ ros2 launch autoware_launch planning_simulator.launch.xml \
   planning_setting:=diffusion_planner
 ```
 
-启动后在 RViz 中设置初始位姿与目标位姿，操作流程与规划仿真主流程一致（整理中）。
+启动后在 RViz 中设置初始位姿与目标位姿，操作流程与 [规划仿真：车道行驶主流程](/simulation/planning/lane-driving) 一致。
 
 ### 数据流细节
 

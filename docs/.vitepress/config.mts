@@ -32,7 +32,8 @@ export default defineConfig({
     nav: [
       { text: '首页', link: '/' },
       { text: '架构设计', link: '/architecture/', activeMatch: '^/architecture/' },
-      { text: '安装', link: '/installation/', activeMatch: '^/installation/' }
+      { text: '安装', link: '/installation/', activeMatch: '^/installation/' },
+      { text: '仿真', link: '/simulation/', activeMatch: '^/simulation/' }
     ],
 
     sidebar: {
@@ -60,6 +61,21 @@ export default defineConfig({
             { text: 'Autoware Core 安装', link: '/installation/core' },
             { text: '地图、模型与数据准备', link: '/installation/artifacts' },
             { text: '开发者附加设置、工具与部署', link: '/installation/settings' }
+          ]
+        }
+      ],
+      '/simulation/': [
+        {
+          text: '三、仿真',
+          items: [
+            { text: '仿真总览与选型', link: '/simulation/' },
+            { text: '规划仿真：车道行驶主流程', link: '/simulation/planning/lane-driving' },
+            { text: '规划仿真：基础场景', link: '/simulation/planning/basic-scenarios' },
+            { text: '规划仿真：进阶场景', link: '/simulation/planning/advanced-scenarios' },
+            { text: 'CLI 与 Launch GUI', link: '/simulation/launch-gui' },
+            { text: 'Rosbag 回放仿真', link: '/simulation/rosbag-replay' },
+            { text: '数字孪生仿真：AWSIM', link: '/simulation/awsim' },
+            { text: '场景仿真与评测（延伸）', link: '/simulation/scenario-eval' }
           ]
         }
       ]
