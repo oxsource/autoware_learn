@@ -3,7 +3,7 @@
 > 本文件是学习手册的研究/整理草稿，统一汇总散落的研究要点，**不随站点构建进入 `dist/`**。
 > - 官方文档基线：`autoware-documentation` `main` @ `61389adf4fdea0545d77d3b02f668a39f91d351c`（2026-12-17 提交，2026-12-18 快照）
 > - 主线版本：Autoware 2.0.0（Core 1.10.0 / Universe 0.53.1）
-> - 正式页面：`docs/` 仅保留已完成并发布的页面（目前为首页 `/`、架构设计 A1–A7（7/7）与安装 I1–I2：`/installation/`、`/installation/docker`）
+> - 正式页面：`docs/` 仅保留已完成并发布的页面（目前为首页 `/`、架构设计 A1–A7（7/7）与安装 I1–I6（6/6）：`/installation/`、`/installation/docker`、`/installation/source`、`/installation/core`、`/installation/artifacts`、`/installation/settings`）
 > - 附件目录：`docs/public/<模块>/`；构建后对应 `dist/<模块>/`
 > - 研究过程文档：`process/PLAN.md`、`process/TASK.md`、本文件；均不进入 `docs/` 与 `dist/`
 
@@ -423,27 +423,38 @@ Docker、源码、Core 三条路线，以及数据与模型的准备。
 #### I3 源码安装（Universe）（Source Installation）
 
 - 路径：`/installation/source`
-- 状态：研究中
-- 一句话定位：需要细粒度控制环境或定制代码时，用 vcs + rosdep + colcon 从源码构建。
+- 状态：已发布
+- 一句话定位：需要细粒度控制环境或定制代码时，用 Ansible `install_dev_env` 准备开发环境，再以 `vcs` + `rosdep` + `colcon` 从源码构建完整 Universe。
 - 本节精要 / 研究要点：
-  - 前置：Ubuntu、ROS 2（Humble 或 Jazzy）与开发依赖；clone 后 checkout 2.0.0
-  - 核心步骤：vcs import repositories/autoware.repos → rosdep install → colcon build
-  - install_dev_env 脚本可安装开发环境（可选择包含或跳过 NVIDIA 支持）
-  - 构建前 source ROS 与工作空间；ccache 可加速；网络与 console 设置见后续页面
+  - 前置与版本：Ubuntu 22.04 + Humble 或 Ubuntu 24.04 + Jazzy；Git；推荐 8 核/16GB，GPU 可选但神经网络检测/红绿灯需要 NVIDIA；稳定复现 `git checkout 2.0.0`（main 为开发分支）
+  - `install_dev_env` 版本矩阵：22.04 → Humble / CUDA 12.8 / TensorRT 10.8（amd64）或 10.3（arm64 Jetson Orin）；24.04 → Jazzy / CUDA 13.0 / TensorRT 10.13；其他 Ubuntu 版本停止；无 GPU 加 `--skip-tags nvidia`；安装前需同意 CUDA/cuDNN/TensorRT 许可
+  - 自动安装项：Ansible、构建/开发工具、geographiclib、RMW、ROS 2、ROS 2 开发工具、CUDA/cuDNN/TensorRT、spconv、acados、Agnocast、Autoware RViz 主题、artifacts；失败可按各角色 README 手工安装
+  - 可选 repos：`autoware.repos` 必选；`autoware-nightly.repos` 不稳定最新开发；`extra-packages.repos` 特定硬件驱动（依赖可能需手工装）；`tools.repos`（autoware_tools 0.8.0）与 `simulator.repos`（scenario_simulator_v2 22.0.0）按需；`autoware-index.repos` 由 aw-index-cli/browse site 生成，不手改
+  - 依赖与构建：`source /opt/ros/<distro>/setup.bash`（22.04 用 humble）→ `sudo apt update && sudo apt upgrade` → `rosdep update` → `rosdep install -y --from-paths src --ignore-src --rosdistro $ROS_DISTRO`；ccache 安装 + 60G 配置 + `.bashrc` 的 CC/CXX/CCACHE_DIR；`colcon build --symlink-install --cmake-args -DCMAKE_BUILD_TYPE=Release`；始终在根目录构建，可用 `--packages-up-to`/`--packages-select`，默认/Debug 很慢
+  - 运行前：源码安装必须配置网络（DDS 内核缓冲、CycloneDDS、lo 多播），console 可选；source 工作空间运行 planning simulator；launch 中必须用 `$HOME` 不能用 `~`
+  - 更新：`git pull` + `vcs import` + `vcs pull` + apt/rosdep + colcon；`vcs import` 类似 checkout 不拉远端，`vcs pull` 类似 pull 不切分支；仓库移动/删除时可 `rm -rf src/*` 重导（会删本地改动）；1.9→2.0 需重跑 `--tags artifacts` 并迁移 `autoware_livox_tag_filter` 到 Index
 - 前置：I1 安装总览与路线选择（/installation/）
 - 官方引用：
   - https://docs.autoware.org/main/installation/autoware/source-installation/
+  - https://docs.autoware.org/main/installation/autoware/autoware-index/
+  - https://docs.autoware.org/main/tutorials/others/advanced-usage-of-colcon/
+  - https://docs.autoware.org/main/community/support/troubleshooting/
+  - https://github.com/autowarefoundation/autoware/tree/2.0.0/ansible/roles/artifacts
 
 #### I4 Autoware Core 安装（Autoware Core Installation）
 
 - 路径：`/installation/core`
-- 状态：研究中
-- 一句话定位：只安装质量基线包集合：Core 的 Docker、源码与 Debian 三种获取方式。
+- 状态：已发布
+- 一句话定位：只安装 AWF 维护的质量基线包集合——Core Docker、Core 源码或 Core Debian 三种方式，适合不需要完整 ML 栈的部署与 ROS 2 集成。
 - 本节精要 / 研究要点：
-  - Core 是 AWF 维护的质量基线包集合，适合不需要 ML 感知的部署
-  - 安装路线：Core Docker、Core 源码、Core Debian 包（ros-jazzy-autoware-core）
-  - Debian 包版本可能落后于 release pin 的版本；精确版本请用源码或 Docker
-  - 依赖方向：Core 不依赖 Universe；Universe 依赖 Core
+  - Core 定位：AWF 质量基线（测试/覆盖率/静态分析更严格），基础能力（车道行驶、障碍物检测）；不依赖 NVIDIA、目前无神经网络目标检测；依赖方向 Universe → Core，Core 不依赖 Universe；Core 不等于精简版 Universe
+  - Core Docker 4 变体：`core-jazzy`（runtime）、`core-devel-jazzy`（含构建依赖与 /opt/autoware 下 Core 包）、`core-cuda-jazzy`（+ CUDA/TensorRT 与 autoware_cuda、cuda_blackboard、negotiated）、`core-devel-cuda-jazzy`；humble 替换 jazzy；Core CUDA 镜像在 2.0.0 后出现，无 2.0.0 及更早 release tag
+  - Core Docker 前置：CPU-only 镜像不需要 NVIDIA Container Toolkit（Docker install 加 `--skip-tags nvidia`）；CUDA 镜像需 NVIDIA Container Toolkit/驱动并接受 NVIDIA 许可
+  - 运行：`docker pull` + `docker run --rm -it --net host`（CUDA 加 `--gpus all`）；entrypoint 尝试 lo 多播与 DDS 内核设置，非 privileged 打印 `[entrypoint] WARN`；--net host 时在宿主机做 DDS/lo 配置或按需 privileged；runtime 自动 source ROS 与 `/opt/autoware/setup.bash`，devel 需手动 source `/opt/autoware/setup.bash`；VS Code 可用 core-devel devcontainer
+  - Core 源码：Ubuntu/ROS/Git 前置；可 `install_dev_env --tags core`（ROS 2、ROS 2 开发工具、构建工具、RMW、Agnocast、推荐工具、RViz 主题，也装工具并 rosdep init）；手动工具 `git python3-colcon-common-extensions python3-rosdep python3-vcs2l` + `sudo rosdep init`；clone 到 `$HOME/autoware_core_workspace`，checkout 2.0.0，vcs import `autoware.repos`（nightly 可选）；`rosdep install --from-paths src/core`；`colcon build --symlink-install --base-paths src/core --cmake-args -DCMAKE_BUILD_TYPE=Release`
+  - `src/core` 含 `autoware_core`、消息/工具仓库、`autoware_lanelet2_extension`、`autoware_rviz_plugins`、`autoware_simple_planning_simulator`、`autoware_system_designer`、`agnocast`
+  - Core Debian：需 ROS 2 apt 源；`sudo apt install ros-jazzy-autoware-core` / `ros-humble-autoware-core`，`source /opt/ros/<distro>/setup.bash`；build farm 版本可能旧于 release 固定版本（2.0.0 固定 autoware_core 1.10.0）；用 `apt policy ros-jazzy-autoware-core` 核对，精确版本用 Core 源码或 `core-jazzy-2.0.0` Docker
+  - 对比：Docker 快速/一致；源码精确版本/可定制但需 `--base-paths src/core`；Debian 最简单但版本可能滞后；需要 ML 感知/红绿灯/完整规划仿真则用 Universe
 - 前置：I1 安装总览与路线选择（/installation/）
 - 官方引用：
   - https://docs.autoware.org/main/installation/autoware/core-docker-installation/
@@ -453,32 +464,53 @@ Docker、源码、Core 三条路线，以及数据与模型的准备。
 #### I5 地图、模型与数据准备（Maps, Models & Artifacts）
 
 - 路径：`/installation/artifacts`
-- 状态：研究中
-- 一句话定位：Autoware 运行前需要的 ~/autoware_data 布局、artifacts 下载方式与模型变体。
+- 状态：已发布
+- 一句话定位：运行前准备 `~/autoware_data`：maps、ml_models、recordings 等资产布局，artifacts 与 demo_artifacts 角色、Hugging Face 模型变体布局、核验与无 CUDA 运行要点。
 - 本节精要 / 研究要点：
-  - 数据默认放在 ~/autoware_data：maps、ml_models 等子目录
-  - 可用 Ansible tags artifacts 或 demo_artifacts 下载样例地图、rosbag 与模型
-  - 2.0.0 的模型使用 Hugging Face 的变体目录结构（例如 lidar_centerpoint/tiny/）
-  - 无 CUDA 环境可使用 CPU 检测器/红绿灯识别；详见「无 CUDA 运行」指南
+  - 资产型布局：`~/autoware_data/` 下 `assets/`、`maps/`、`ml_models/`、`recordings/`、`scenarios/`；`data_path` 默认 `$(env HOME)/autoware_data/ml_models`（不是整个根目录），`map_path` 指向具体地图目录；Docker basic/devcontainer 挂载至 `/home/aw/autoware_data`；launch 中必须 `$HOME` 不能 `~`
+  - `artifacts` 角色：Hugging Face `AutowareFoundation` 固定 tag，用 `hf` CLI 下载到 `~/autoware_data/ml_models`；2.0.0 变体目录布局（如 `lidar_centerpoint/tiny/`、`diffusion_planner/v5.0/`、`vad/v0.1/`），launch 只读新布局；Diffusion Planner 角色下载 v3.0/v3.1/v4.0/v5.0，2.0.0 用 v5.0；完整性依赖 Hub 与传输，不是固定校验和；任务以运行 playbook 用户下载，仅 ownership 修正/pipx 安装需提权
+  - 17 个模型顶层目录：bevfusion、calibration_status_classifier、camera_streampetr、diffusion_planner、image_projection_based_fusion、lidar_apollo_instance_segmentation、lidar_centerpoint、lidar_frnet、lidar_transfusion、ptv3、simpl_prediction、tensorrt_bevdet、tensorrt_yolox、traffic_light_classifier、traffic_light_fine_detector、vad、yabloc_pose_initializer
+  - 旧布局迁移：`mkdir -p ~/autoware_data/ml_models`；`shopt -s extglob`；`mv ~/autoware_data/!(ml_models|maps|recordings|scenarios|assets) ~/autoware_data/ml_models/`；若用过 `~/autoware_map/` 移到 `maps/`；重跑 artifacts 安全
+  - `demo_artifacts` 角色：默认 `~/autoware_data`，可 `-e demo_artifacts__autoware_data_dir=...`；S3 样例（固定 SHA-256）：`maps/sample-map-planning/`、`maps/sample-map-rosbag/`、`recordings/bags/sample-rosbag/`（同目录留 zip）；样例 rosbag 因隐私不含图像，不能测红绿灯且检测精度下降；样例地图版权 TIER IV 2020
+  - CARLA 地图：`maps/carla-kashiwanoha/`（HF `map-carla-kashiwanoha` tag 0.2.0，排除 mp4；含 xodr + osm + projector，CARLA 用 xodr 建世界）；`maps/autoware_maps/Town10HD_Opt/`（HF `carla-ue5-maps` commit 682ddd4，约 24MB，含 osm/projector/pcd，适配 CARLA 0.10 世界；2.0.0 demo 仍用 0.9.16 + 自行下载 Town01，不可混用）
+  - 核验：`ls ~/autoware_data/{maps,recordings/bags}`、`ml_models` 下 `ls -C -w 30` 见 17 目录；样例地图含 `lanelet2_map.osm`、`pointcloud_map.pcd`、`map_projector_info.yaml`；变体目录如 `lidar_centerpoint`、`diffusion_planner/v5.0`、`vad/v0.1`
+  - 无 CUDA：`--skip-tags nvidia`（CMake 找不到 CUDA/TensorRT 时省略 GPU 代码）；LiDAR 检测在 `component_perception.launch.xml` 改 `lidar_detection_model` 默认值为 `clustering`（euclidean_cluster，CPU；其余 centerpoint/transfusion/bevfusion/apollo 需 TensorRT/CUDA；pointpainting 不在默认管线）；保持 `use_cuda_ground_segmentation`/`use_semantic_segmentation_ptv3`/`cuda_pointcloud_preprocessing` 为 false；红绿灯 `autoware.launch.xml` 的 `traffic_light_recognition/use_high_accuracy_detection` 改 false，`component_traffic_light.launch.xml` 的 car/pedestrian classifier_type 改 0（HSV filter；1=CNN、2=LAMP）；e2e 已设 false；改 launch 后按需重建
 - 前置：I1 安装总览与路线选择（/installation/）
 - 官方引用：
   - https://docs.autoware.org/main/installation/autoware/source-installation/
   - https://docs.autoware.org/main/installation/autoware/docker-installation/
+  - https://docs.autoware.org/main/simulation/planning-simulation/
+  - https://docs.autoware.org/main/simulation/rosbag-replay-simulation/
+  - https://docs.autoware.org/main/tutorials/others/running-autoware-without-cuda/
+  - https://github.com/autowarefoundation/autoware/tree/2.0.0/ansible/roles/artifacts
+  - https://github.com/autowarefoundation/autoware/tree/2.0.0/ansible/roles/demo_artifacts
 
 #### I6 开发者设置、工具与部署（Developer Settings & Tools）
 
 - 路径：`/installation/settings`
-- 状态：研究中
-- 一句话定位：网络/DDS/Zenoh 配置、console、相关工具与 Open AD Kit 部署入口。
+- 状态：已发布
+- 一句话定位：修改电脑与 shell 的开发者附加设置：网络/DDS/CycloneDDS/lo/Zenoh/多机/chrony、console、相关工具、Open AD Kit 与 Autoware Index 及验收排障。
 - 本节精要 / 研究要点：
-  - 网络配置覆盖 CycloneDDS、DDS 设置、lo 多播、Zenoh 与多机通信
-  - console 设置影响 ROS 2 日志输出显示
-  - 相关工具：autoware_tools、仿真器（如 scenario_simulator_v2）、标定工具、Colcon Dashboard
-  - Open AD Kit 是容器化部署与集成参考；Autoware Index 用于引入社区扩展包
+  - 定位：附加设置改变电脑与 shell 而非 Autoware 本身，建议安装后应用；源码安装运行前必须配置网络
+  - 网络与 DDS：单机默认 CycloneDDS（`rmw_cyclonedds_cpp`，Ansible 写入 `.bashrc`）；Docker 镜像内置 lo CycloneDDS 配置，entrypoint 多播/内核设置需 `--privileged` 或 `--cap-add=NET_ADMIN`
+  - 内核：`net.core.rmem_max=2147483647`（2GiB）、`net.ipv4.ipfrag_time=3`、`net.ipv4.ipfrag_high_thresh=134217728`（128MiB）；临时 sysctl -w 或永久 `/etc/sysctl.d/10-cyclone-max.conf`；`sysctl ...` 验证
+  - lo 多播：临时 `sudo ip link set lo multicast on`；永久 `/etc/systemd/system/multicast-lo.service`（oneshot `ExecStart=/usr/sbin/ip link set lo multicast on`，WantedBy=multi-user.target），daemon-reload/enable/start，`ip link show lo` 出现 MULTICAST；卸载步骤
+  - CycloneDDS XML：`~/cyclonedds.xml` 指定 `lo`、`ParticipantIndex=none`（Jazzy 默认约 32 上限，避免 participant index 报错）、MaxMessageSize 65500B、SocketReceiveBufferSize 10MB、WhcHigh 500kB；`.bashrc` 导出 `RMW_IMPLEMENTATION=rmw_cyclonedds_cpp`、`CYCLONEDDS_URI=file:///绝对路径`；不要设已废弃且导致错误的 `ROS_LOCALHOST_ONLY=1`；`ROS_DOMAIN_ID` 默认 0，Linux 建议 0–101，避免多机/测试冲突
+  - Zenoh：Jazzy 推荐（修复 GuardCondition use-after-free）；`apt install ros-jazzy-rmw-zenoh-cpp`、`RMW_IMPLEMENTATION=rmw_zenoh_cpp`；先 `ros2 run rmw_zenoh_cpp rmw_zenohd` 再启动 Autoware；`RUST_LOG` 控制日志
+  - 多机：所有机器 DDS 设置、同 ROS_DOMAIN_ID、同子网高带宽、UDP 防火墙放行；CycloneDDS `Interfaces` 改 `autodetermine="true"` 或实际网卡名（如 enp38s0，`ip -brief address` 查看）；改后重启节点 + `ros2 daemon stop`；Docker `--net host` 并挂载覆盖 `/home/aw/cyclonedds.xml`；验证 `ros2 multicast receive/send`（OS 选网卡，不受 XML 控制）、`ros2 doctor hello`；chrony 服务器 allow/客户端 server + makestep、restart、chronyc sources/tracking；官方案例 10GbE 约 50µs
+  - Console：`RCUTILS_COLORIZED_OUTPUT=1`、`RCUTILS_CONSOLE_OUTPUT_FORMAT`（severity/time/name/message/function_name/file_name/line_number）、`GTEST_COLOR=1`
+  - 相关工具（运行时不需要）：`autoware_tools`（`tools.repos`，2.0.0 固定 0.8.0）；规划仿真用 Core 自带 simple planning simulator；`scenario_simulator_v2`（`simulator.repos`，2.0.0 固定 22.0.0）；AWSIM/CARLA 与 Compose 示例；TIER IV 标定工具（wget calibration_tools_autoware.repos + vcs import + rosdep + colcon）；Colcon Dashboard（PPA `ppa:xmfcx/colcon-dashboard`、`python3-colcon-dashboard`、`colcon-dashboard --start-service`，打开 localhost:8642）
+  - 部署与扩展：Open AD Kit（openadkit 仓库与文档站）；Autoware Index：`pipx install aw-index-cli`，`compose --rosdistro jazzy --packages/--repository/--tags/--reference-design`（多个筛选 AND，自动含 index_dependencies，2.0.0 时只有 jazzy），生成 `repositories/autoware-index.repos` 不手改且 git ignore；`aw-index-cli check` 退出码 0/1/2、`list --rosdistro jazzy`；browse site Repos builder；`autoware_livox_tag_filter` 已移到 Index
+  - 验收清单：平台/版本、ROS source、sysctl、lo 多播、RMW/CycloneDDS 环境、17 模型、样例地图/rosbag、Jazzy participant index、多机发现与时钟、构建问题/Colcon Dashboard；官方排障入口
 - 前置：I1 安装总览与路线选择（/installation/）
 - 官方引用：
   - https://docs.autoware.org/main/installation/additional-settings-for-developers/
+  - https://docs.autoware.org/main/installation/additional-settings-for-developers/console-settings/
   - https://docs.autoware.org/main/installation/additional-settings-for-developers/network-configuration/
+  - https://docs.autoware.org/main/installation/additional-settings-for-developers/network-configuration/dds-settings/
+  - https://docs.autoware.org/main/installation/additional-settings-for-developers/network-configuration/enable-multicast-for-lo/
+  - https://docs.autoware.org/main/installation/additional-settings-for-developers/network-configuration/zenoh-settings/
+  - https://docs.autoware.org/main/installation/additional-settings-for-developers/network-configuration/multiple-computers/
   - https://docs.autoware.org/main/installation/related-tools/
   - https://docs.autoware.org/main/installation/autoware/autoware-index/
 

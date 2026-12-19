@@ -39,10 +39,10 @@
 ### 当前状态
 
 - **当前阶段**：M2 内容与组件（进行中）
-- **当前任务**：`I3` 源码安装（Universe）（下一步立即执行）
-- **下一步顺序**：`I3` → `I4` → `I5` → `I6` → `CI1`–`CI3`
-- **已完成里程碑**：M0（基线冻结）、M1（地基可预览，4 个基础组件 + 41 路由占位，验收记录见第 8 节）；M2 已完成 `H1`、`A1`–`A7`、`CA1`–`CA6`、`I1`、`I2`
-- **目录策略**：正式页面在 `docs/`（当前为首页与架构设计 7 页 A1–A7）；研究单文件 `process/RESEARCH.md`；过程文档 `process/`；附件 `docs/public/<模块>/` → `dist/<模块>/`
+- **当前任务**：`S1` 仿真总览与选型（下一步立即执行）
+- **下一步顺序**：`S1` → `S2` → `S3` → `S4` → `S5` → `S6` → `S7` → `S8` → `CS1`–`CS3`（下一批先完成 `S1`–`S8`，8 个任务后统一汇报）
+- **已完成里程碑**：M0（基线冻结）、M1（地基可预览，4 个基础组件 + 41 路由占位，验收记录见第 8 节）；M2 已完成 `H1`、`A1`–`A7`、`CA1`–`CA6`、`I1`–`I6`、`CI1`–`CI3`
+- **目录策略**：正式页面在 `docs/`（当前为首页、架构设计 7 页 A1–A7 与安装 6 页 I1–I6）；研究单文件 `process/RESEARCH.md`；过程文档 `process/`；附件 `docs/public/<模块>/` → `dist/<模块>/`
 - **已冻结基线**：`autoware-documentation` `main` @ `61389adf4fdea0545d77d3b02f668a39f91d351c`（2026-12-17 提交，2026-12-18 快照）/ Autoware 2.0.0
 - **必需口径速记**：
   - 规模：41 页 = 首页 1 + 架构 7 + 安装 6 + 仿真 8 + 教程 8 + 参考设计 3 + 数据集 3 + 知识索引 5
@@ -67,11 +67,11 @@
 |---|---:|---:|---:|---:|---|
 | M0 方案冻结与基线 | 4 | 4 | 0 | 0 | `[x]` 已完成 |
 | M1 地基可预览 | 16 | 16 | 0 | 0 | `[x]` 已完成 |
-| M2 内容与组件 | 67 | 16 | 0 | 51 | `[~]` 进行中 |
+| M2 内容与组件 | 67 | 23 | 0 | 44 | `[~]` 进行中 |
 | M3 部署与最终验收 | 10 | 0 | 0 | 10 | `[ ]` 待办 |
-| **合计** | **97** | **36** | **0** | **61** | — |
+| **合计** | **97** | **43** | **0** | **54** | — |
 
-交付物进度：正式页面 10/41（`H1`、`A1`–`A7`、`I1`–`I2` 已发布；其余 31 页研究要点合并至 `process/RESEARCH.md`，不生成占位 md）；交互组件完整度 7/23（`HomeLanding`、`ArchLayers`、`RepoLayers`、`GeneratorSelector`、`ComponentFlow`、`InterfaceMatrix`、`LaunchArchitecture` 完整；`PageIndex`、`KnowledgeGraph` 暂未启用；`LaunchArchitecture` 已接入 A7，待 S5 复用）；附件目录：7 个模块已在 `docs/public/<模块>/` 预留并映射到 `dist/<模块>/`；部署文件 0/4；README 0/1。
+交付物进度：正式页面 14/41（`H1`、`A1`–`A7`、`I1`–`I6` 已发布；其余 27 页研究要点合并至 `process/RESEARCH.md`，不生成占位 md）；交互组件完整度 10/23（`HomeLanding`、`ArchLayers`、`RepoLayers`、`GeneratorSelector`、`ComponentFlow`、`InterfaceMatrix`、`LaunchArchitecture`、`InstallDecision`、`InstallFlow`、`DataLayoutTree` 完整；`PageIndex`、`KnowledgeGraph` 暂未启用；`LaunchArchitecture` 已接入 A7，待 S5 复用；`InstallDecision` 已接入 I1/I4；`InstallFlow` 已接入 I2/I3/I4；`DataLayoutTree` 已接入 I1/I5）；附件目录：7 个模块已在 `docs/public/<模块>/` 预留并映射到 `dist/<模块>/`；部署文件 0/4；README 0/1。
 
 ---
 
@@ -141,13 +141,13 @@
 |---|---|---|---|---|---|
 | I1 | 安装总览与选型 | `/installation/` | 平台与硬件、Universe/Core/Index、Docker/源码/Debian 决策、`~/autoware_data` 概览 | 2A 完成 | `[x]` |
 | I2 | Docker 安装 | `/installation/docker` | 镜像与 tag、前置、Ansible `install_docker`、quick start、demo/devel/basic Compose、devcontainer | 2A 完成 | `[x]` |
-| I3 | 源码安装 | `/installation/source` | 前置、clone+tag、`install_dev_env`、`vcs`/`rosdep`/`colcon`、ccache、常见坑 | 2A 完成 | `[ ]` |
-| I4 | Autoware Core 安装 | `/installation/core` | Core 范围、何时选、Docker/源码/Debian、与 Universe 差异 | 2A 完成 | `[ ]` |
-| I5 | 地图、模型与数据准备 | `/installation/artifacts` | `~/autoware_data` 布局、Ansible tags、样例地图/bag、Hugging Face 模型、核验命令、无 CUDA | 2A 完成 | `[ ]` |
-| I6 | 附加设置、工具与部署 | `/installation/settings` | 网络/DDS/CycloneDDS/`lo`/Zenoh/多机、console、工具、Open AD Kit、验收与排障入口 | 2A 完成 | `[ ]` |
-| CI1 | `InstallDecision` | `theme/components/InstallDecision.vue` | Docker/源码/Core 路线选择器 | I1 | `[ ]` |
-| CI2 | `InstallFlow` | `theme/components/InstallFlow.vue` | 分步命令流（Docker/源码/Core 复用） | I2–I4 | `[ ]` |
-| CI3 | `DataLayoutTree` | `theme/components/DataLayoutTree.vue` | `~/autoware_data` 目录树高亮 | I1、I5 | `[ ]` |
+| I3 | 源码安装 | `/installation/source` | 前置、clone+tag、`install_dev_env`、`vcs`/`rosdep`/`colcon`、ccache、常见坑 | 2A 完成 | `[x]` |
+| I4 | Autoware Core 安装 | `/installation/core` | Core 范围、何时选、Docker/源码/Debian、与 Universe 差异 | 2A 完成 | `[x]` |
+| I5 | 地图、模型与数据准备 | `/installation/artifacts` | `~/autoware_data` 布局、Ansible tags、样例地图/bag、Hugging Face 模型、核验命令、无 CUDA | 2A 完成 | `[x]` |
+| I6 | 附加设置、工具与部署 | `/installation/settings` | 网络/DDS/CycloneDDS/`lo`/Zenoh/多机、console、工具、Open AD Kit、验收与排障入口 | 2A 完成 | `[x]` |
+| CI1 | `InstallDecision` | `theme/components/InstallDecision.vue` | Docker/源码/Core 路线选择器 | I1 | `[x]` |
+| CI2 | `InstallFlow` | `theme/components/InstallFlow.vue` | 分步命令流（Docker/源码/Core 复用） | I2–I4 | `[x]` |
+| CI3 | `DataLayoutTree` | `theme/components/DataLayoutTree.vue` | `~/autoware_data` 目录树高亮 | I1、I5 | `[x]` |
 
 ### 2C 仿真（`/simulation/`，8 页 + 3 组件）
 
@@ -304,4 +304,12 @@
 | 2026-12-19 | 完成 M2-A6 接口设计：交付 `/architecture/interfaces`；覆盖三类接口边界（AD API/组件接口/局部接口）、`InterfaceMatrix` 接入、四种通信方式与 ROS/MQTT 映射、命名现状与设计约定对照、数据类型/常量/时间戳/ResponseStatus 约定、Service/Topic 行为限制与日志、跨边界调用示例（`/api/routing/set_route` → `/planning/set_lanelet_route` → `/planning/trajectory`）、规范包（AD API 1.9.1、组件接口 0.1.0）与版本兼容、常见误区；已加入侧边栏/首页发布集并更新 A1–A5 链接；构建与桌面/手机截图验证通过 |
 | 2026-12-19 | 完成 M2-A7 启动与运行架构：交付 `/architecture/launch-runtime` 并接入 `LaunchArchitecture`；覆盖三种启动配置与命令、`autoware.launch.xml` 组件开关与调试示例、Vehicle/Sensor kit/Map 装配、Localization/Perception/Planning/Control/System/API 关键启动参数与默认值、运行时初始化位姿/设目标/进入自动驾驶、`rqt_graph` 与 System Designer 节点图入口、常见误区；已加入侧边栏/首页发布集并更新 A1–A6 链接；构建与桌面/手机截图验证通过 |
 | 2026-12-19 | 完成 M2-I1 安装总览与路线选择：交付 `/installation/`；覆盖官方平台/硬件要求、Universe/Core/Index 定位、Docker/源码/Debian 三条路线对比与决策、Docker 镜像命名及 runtime/devel/CUDA/Core 变体、源码/Debian 注意事项、`~/autoware_data` 的 `maps/` 与 `ml_models/`/`data_path`/`map_path` 分工与 artifacts 准备概览、相关工具/开发者设置入口、常见误区；已加入顶部导航/侧边栏/首页发布集并更新 A1/A2/A3/A4/A6/A7 链接；构建与桌面/手机截图验证通过 |
-| 2026-12-19 | 完成 M2-I2 Docker 安装（Universe）：交付 `/installation/docker`；覆盖 GHCR 镜像与 tag 规则、CSV/CUDA 驱动版本与许可、前置与 Ansible `install_docker`（含 `--skip-tags nvidia` 与 artifacts）、runtime quick start、planning-simulator/awsim/scenario-simulator/carla Compose 示例、basic Compose 与 devcontainer 配置/CLI、工作空间 vcs/rosdep/colcon 与更新（含 1.9→2.0 模型布局变更与 livox 包迁移）、docker buildx bake 与 Open AD Kit、常见误区；已加入侧边栏/首页发布集并更新 I1/A1/A2/A3/A6/A7 链接；构建与桌面/手机截图验证通过 |
+| 2026-12-19 | 完成 M2-I2 Docker 安装（Universe）：交付 `/installation/docker`；覆盖 GHCR 镜像与 tag 规则、CUDA 驱动版本与许可、前置与 Ansible `install_docker`（含 `--skip-tags nvidia` 与 artifacts）、runtime quick start、planning-simulator/awsim/scenario-simulator/carla Compose 示例、basic Compose 与 devcontainer 配置/CLI、工作空间 vcs/rosdep/colcon 与更新（含 1.9→2.0 模型布局变更与 livox 包迁移）、docker buildx bake 与 Open AD Kit、常见误区；已加入侧边栏/首页发布集并更新 I1/A1/A2/A3/A6/A7 链接；构建与桌面/手机截图验证通过 |
+| 2026-12-19 | 完成 M2-I3 源码安装（Universe）：交付 `/installation/source`；覆盖 Ubuntu/ROS 前置与版本矩阵、Ansible `install_dev_env`（含 `--skip-tags nvidia`）、`vcs import` 与可选 repos、`rosdep` 环境、ccache、`colcon build`、网络/console 入口、更新流程与 1.9→2.0 模型/`autoware_livox_tag_filter` 迁移、常见误区；接入 `InstallFlow` 源码模式；已加入侧边栏/首页发布集并更新交叉链接；构建与桌面/手机截图验证通过 |
+| 2026-12-19 | 完成 M2-I4 Autoware Core 安装：交付 `/installation/core`；覆盖 Core 与 Universe 定位/依赖/GPU/ML 差异、Core Docker 四个镜像变体与 CUDA 无 2.0.0 release 标签、Core 源码 `--tags core`/`--base-paths src/core`、Core Debian 安装与 `apt policy` 版本核对、三路线对比与常见误区；接入 `InstallDecision`（默认 Core 目标）与 `InstallFlow` Core 模式；构建与桌面/手机截图验证通过 |
+| 2026-12-19 | 完成 M2-I5 地图、模型与数据准备：交付 `/installation/artifacts`；覆盖 `~/autoware_data` 资产布局、`artifacts` Hugging Face 固定 tag 与 17 个模型目录/变体布局/旧布局迁移、`demo_artifacts` 样例地图与 rosbag/CARLA 地图边界、核验命令、无 CUDA 运行设置与常见误区；接入 `DataLayoutTree`（16 节点 + 4 关注点视图）；构建与桌面/手机截图验证通过（修正长路径换行截断） |
+| 2026-12-19 | 完成 M2-I6 开发者附加设置、工具与部署：交付 `/installation/settings`；覆盖 DDS 内核参数、lo 多播临时/systemd、CycloneDDS XML（含 Jazzy ParticipantIndex）、Zenoh、多机与 chrony、console 环境变量、autoware_tools/仿真器/标定工具/Colcon Dashboard、Open AD Kit、Autoware Index CLI 与验收排障清单、常见误区；已加入侧边栏/首页发布集；构建与桌面/手机截图验证通过 |
+| 2026-12-19 | 完成 M2-CI1 `InstallDecision`：实现 5 个目标（首次体验/源码定制/Core 无 GPU/已有 ROS 2 用 Debian/社区扩展）的路线选择器，展示推荐路线、理由、关键命令、注意点与继续阅读链接，支持 `initialGoal` 与上一个/下一个切换、`aria-pressed`；注册主题组件并接入 I1、I4；构建与桌面/手机验证通过 |
+| 2026-12-19 | 完成 M2-CI2 `InstallFlow`：实现 Docker Universe、源码 Universe、Core 三个标签页；Core 内含 Docker/源码/Debian 子路线；分步步骤导航、命令展示与复制、注意事项、上下步按钮，支持 `initialMode`/`initialCoreRoute`；注册主题组件并接入 I2/I3/I4；构建与桌面/手机验证通过 |
+| 2026-12-19 | 完成 M2-CI3 `DataLayoutTree`：实现 `~/autoware_data` 16 节点交互目录树，展示节点用途/写入角色/读取方/启动参数/注意点与链接，提供整体布局/模型/样例与回放/启动参数 4 个关注点高亮，支持 `initialFocus`/`initialSelected`；注册主题组件并接入 I1、I5（替换 I1 静态目录树）；构建与桌面/手机验证通过 |
+| 2026-12-19 | 完成安装方向批次验收：`npm run build` 通过；构建产物 15 个页面内部链接/锚点检查 0 错误；6 个安装路由均 200；I1–I6 与 `InstallDecision`/`InstallFlow`/`DataLayoutTree` 桌面 1440px 与手机 390px 截图走查通过，组件内部代码块可横向滚动、无页面级横向溢出；清理安装页“后续 I*”与待发布链接占位 |

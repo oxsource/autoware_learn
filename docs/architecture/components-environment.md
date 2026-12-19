@@ -309,7 +309,7 @@ Perception 基于 Sensing 提供的数据识别周围环境，为 Planning 提�
 2. **Map**：启动时读取 `map_path` 下的 `lanelet2_map.osm`、`pointcloud_map.pcd` 与 `map_projector_info.yaml`，发布 `/map/vector_map`、`/map/pointcloud_map`、`/map/map_projector_info`（分块地图通过服务按需返回）。
 3. **Localization**：NDT 用拼接点云与点云地图匹配，EKF 融合 GNSS/IMU/车辆速度 → `/localization/kinematic_state`、`/localization/acceleration` 和 `map → base_link` tf。
 4. **Perception**：拼接点云、相机图像、矢量地图、自车位姿与路线 → `PredictedObjects`、障碍物点云、占用栅格地图、红绿灯状态。
-5. **Planning**：消费自车位姿与速度、矢量地图、目标/障碍物/盲区/信号灯信息，生成轨迹并交给 Control（见 组件栈（下），整理中）。
+5. **Planning**：消费自车位姿与速度、矢量地图、目标/障碍物/盲区/信号灯信息，生成轨迹并交给 Control（见 [组件栈（下）：规划、控制、车辆接口](/architecture/components-planning)）。
 
 > 复习时先沿着“话题”检查每一步是否连通，再看某个具体算法。例如 NDT 没输出，先确认 `/sensing/lidar/concatenated/pointcloud` 与 `/map/get_differential_pointcloud_map` 是否正常，而不是直接改 EKF 参数。
 
@@ -345,7 +345,7 @@ Perception 基于 Sensing 提供的数据识别周围环境，为 Planning 提�
 - [接口设计](/architecture/interfaces)
 - [启动与运行架构](/architecture/launch-runtime)
 - [安装总览与路线选择](/installation/)
-- 延伸阅读（整理中）：规划仿真主流程、建图与地图、开发与调试技巧
+- 后续将补充：规划仿真主流程、建图与地图、开发与调试技巧
 
 ## 原始文档引用
 

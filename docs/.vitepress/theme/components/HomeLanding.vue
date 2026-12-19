@@ -18,7 +18,7 @@ const categoryPaths = {
   datasets: '/datasets/'
 } as const
 
-const publishedRoutes = new Set(['/', '/architecture/', '/architecture/concepts-repos', '/architecture/architecture-v2', '/architecture/components-environment', '/architecture/components-planning', '/architecture/interfaces', '/architecture/launch-runtime', '/installation/', '/installation/docker'])
+const publishedRoutes = new Set(['/', '/architecture/', '/architecture/concepts-repos', '/architecture/architecture-v2', '/architecture/components-environment', '/architecture/components-planning', '/architecture/interfaces', '/architecture/launch-runtime', '/installation/', '/installation/docker', '/installation/source', '/installation/core', '/installation/artifacts', '/installation/settings'])
 
 const directions = computed(() =>
   directionSummaries.map((direction) => {

@@ -52,7 +52,7 @@ Autoware 2.0.0 官方支持以下组合：
   - 基于 LiDAR 的目标检测
   - 基于相机的目标检测
   - 红绿灯检测与分类
-- 如果要无 GPU 启用这些功能，需要采用专门方案（参见官方文档 *Running Autoware without CUDA*，本站教程整理中）。
+- 如果要无 GPU 启用这些功能，需要采用专门方案（参见官方文档 *Running Autoware without CUDA* 与 [无 CUDA 环境](/installation/artifacts#_5-无-cuda-环境)）。
 
 ## 2. 版本选择：Universe、Core 与 Index
 
@@ -72,16 +72,13 @@ Autoware 2.0.0 官方支持以下组合：
 | **源码** | Universe 与 Core 都可源码构建 | 需要细粒度控制安装环境、修改源码、自定义编译选项、调试 | 官方明确推荐给有经验的用户；依赖本机环境，可能出现环境相关问题；使用 Ansible `install_dev_env` + `vcs` + `rosdep` + `colcon` |
 | **Debian 包** | **仅 Core** | 已在 ROS 2 环境里，想用 apt 简单安装 Core 并与 ROS 生态其他包配合 | 从 ROS build farm 安装 `ros-<distro>-autoware-core`；版本**可能比当前发布标签固定的版本旧** |
 
-### 按目标做决策
+### 按目标做决策（交互）
 
-| 你的目标 | 建议路线 | 理由 |
-|---|---|---|
-| 第一次体验完整 Autoware / 需要 ML 感知规划 | **Docker · Universe** | 预构建镜像包含完整栈，可避免手工配依赖；CUDA 变体支持 NVIDIA GPU |
-| 要修改源码、调试节点或定制传感器/车辆 | **源码 · Universe**（或 Docker devel / devcontainer） | 需要细粒度控制与可重复构建；可配合容器开发环境降低本机依赖污染 |
-| 只使用基础能力、不需要 NVIDIA | **Core**（Docker / 源码 / Debian 均可） | Core 无 NVIDIA 依赖，但也没有完整 ML 栈与神经网络目标检测 |
-| 已搭好 ROS 2 环境，希望在 ROS 生态内快速使用 Core | **Debian · Core** | `apt install ros-<distro>-autoware-core` 最直接；但需接受版本可能滞后 |
-| 源码工作空间需要社区扩展包（如 Reference Design） | **源码 + Autoware Index** | Index 提供包注册表，用 `aw-index-cli` 或网页 Repos builder 生成 `.repos` 后导入 |
-| 需要跨平台部署与集成模式 | **Open AD Kit**（官方部署资料） | 官方将 Open AD Kit 作为容器化部署与平台集成的扩展方向 |
+点击下方目标卡片，直接查看推荐路线、关键命令与继续阅读入口：
+
+<InstallDecision />
+
+> 需要跨平台部署与集成模式可额外了解 Open AD Kit，见 [开发者附加设置、工具与部署](/installation/settings)。
 
 ### Docker 镜像命名怎么理解
 
@@ -102,32 +99,21 @@ GHCR 上的标签模式为 `<stage>-<ros_distro>[-<date>|-<version>]`，并使�
 
 ### 源码与 Debian 的关键提醒
 
-- **源码**：官方推荐有经验的用户或需要定制环境的人；本机环境差异可能导致构建问题。Core 与 Universe 各有源码安装流程（后续 I2/I3/I4 详述）。
+- **源码**：官方推荐有经验的用户或需要定制环境的人；本机环境差异可能导致构建问题。Universe 源码见 [源码安装](/installation/source)，Core 源码见 [Autoware Core 安装](/installation/core)。
 - **Debian**：ROS build farm 上的 `autoware_core` 版本可能早于 Autoware 发布标签所固定的版本。例如 Autoware 2.0.0 固定 `autoware_core` 1.10.0；可用 `apt policy ros-jazzy-autoware-core` 查看实际可装版本。若需要与发布标签完全一致的 Core 版本，应使用源码或 Core Docker。
 
 ## 4. 数据与模型目录：`~/autoware_data` 概览
 
-Autoware 的地图与 AI 模型默认放在用户主目录下的 `autoware_data`：
+Autoware 的地图与 AI 模型默认放在用户主目录下的 `autoware_data`；点击目录节点查看用途、写入角色与启动参数：
 
-```text
-~/autoware_data/
-├── maps/                    # 地图目录；具体页面/启动由 map_path 指定
-│   ├── sample-map-planning/ # 规划仿真样例地图
-│   └── sample-map-rosbag/   # Rosbag 回放样例地图
-└── ml_models/               # AI 模型（模型 artifacts）目录
-    ├── diffusion_planner/
-    │   └── v5.0/            # Autoware 2.0.0 使用的 Diffusion Planner 模型
-    ├── vad/
-    │   └── v0.1/            # tensorrt_vad 模型
-    └── ...                  # 感知模型等
-```
+<DataLayoutTree />
 
 容易混淆的两个参数：
 
 - **`map_path`** 指向地图目录（例如 `$HOME/autoware_data/maps/sample-map-planning`），由 Map 组件及启动文件读取。
 - **`data_path`** 默认是 **`$(env HOME)/autoware_data/ml_models`**，不是整个 `~/autoware_data`；它是感知、红绿灯与规划读取模型文件的目录。
 
-准备方式概览（详细步骤见后续 I5）：
+准备方式概览（详细步骤见 [地图、模型与数据准备](/installation/artifacts)）：
 
 - `artifacts` Ansible 角色下载模型文件到 `$HOME/autoware_data/ml_models`（由 `install_dev_env` 或 Docker 安装流程调用）。
 - `demo_artifacts` 可下载样例地图与样例 rosbag，用于规划仿真/回放验证。
@@ -135,11 +121,11 @@ Autoware 的地图与 AI 模型默认放在用户主目录下的 `autoware_data`
 
 ## 5. 相关工具与开发者设置
 
-安装完基础环境后，还可能按需配置：
+安装完基础环境后，还可能按需配置（详见 [开发者附加设置、工具与部署](/installation/settings)）：
 
-- **相关工具**：取决于要做的评估，例如运行端到端仿真需要安装对应仿真器。
-- **开发者附加设置**：ROS 2 控制台输出、网络配置（DDS / CycloneDDS、Zenoh、`lo` 组播、多机通信）等。
-- 这些内容将在后续 I6 页面展开，本页只建立选型与整体坐标。
+- **相关工具**：取决于要做的评估，例如运行端到端仿真需要安装对应仿真器；还包括 `autoware_tools`、TIER IV 标定工具、Colcon Dashboard。
+- **开发者附加设置**：ROS 2 控制台输出、网络配置（DDS / CycloneDDS、Zenoh、`lo` 多播、多机通信）等。
+- **部署与社区扩展**：Open AD Kit 容器化部署模式、Autoware Index 社区包注册表。
 
 ## 常见误区与常见坑
 
@@ -166,7 +152,10 @@ Autoware 的地图与 AI 模型默认放在用户主目录下的 `autoware_data`
 - [启动与运行架构](/architecture/launch-runtime)
 - 本页：安装总览与路线选择
 - [Docker 安装（Universe）](/installation/docker)
-- 延伸阅读（整理中）：源码安装、Autoware Core 安装、地图模型与数据准备、开发者附加设置与工具
+- [源码安装（Universe）](/installation/source)
+- [Autoware Core 安装](/installation/core)
+- [地图、模型与数据准备](/installation/artifacts)
+- [开发者附加设置、工具与部署](/installation/settings)
 
 ## 原始文档引用
 

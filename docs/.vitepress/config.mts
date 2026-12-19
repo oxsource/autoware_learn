@@ -55,7 +55,11 @@ export default defineConfig({
           text: '二、安装',
           items: [
             { text: '安装总览与路线选择', link: '/installation/' },
-            { text: 'Docker 安装（Universe）', link: '/installation/docker' }
+            { text: 'Docker 安装（Universe）', link: '/installation/docker' },
+            { text: '源码安装（Universe）', link: '/installation/source' },
+            { text: 'Autoware Core 安装', link: '/installation/core' },
+            { text: '地图、模型与数据准备', link: '/installation/artifacts' },
+            { text: '开发者附加设置、工具与部署', link: '/installation/settings' }
           ]
         }
       ]

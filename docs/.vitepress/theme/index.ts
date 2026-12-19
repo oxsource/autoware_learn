@@ -9,6 +9,9 @@ import GeneratorSelector from './components/GeneratorSelector.vue'
 import ComponentFlow from './components/ComponentFlow.vue'
 import InterfaceMatrix from './components/InterfaceMatrix.vue'
 import LaunchArchitecture from './components/LaunchArchitecture.vue'
+import InstallDecision from './components/InstallDecision.vue'
+import InstallFlow from './components/InstallFlow.vue'
+import DataLayoutTree from './components/DataLayoutTree.vue'
 
 export default {
   extends: DefaultTheme,
@@ -20,5 +23,8 @@ export default {
     app.component('ComponentFlow', ComponentFlow)
     app.component('InterfaceMatrix', InterfaceMatrix)
     app.component('LaunchArchitecture', LaunchArchitecture)
+    app.component('InstallDecision', InstallDecision)
+    app.component('InstallFlow', InstallFlow)
+    app.component('DataLayoutTree', DataLayoutTree)
   }
 } satisfies Theme

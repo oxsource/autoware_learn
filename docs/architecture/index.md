@@ -55,7 +55,7 @@ description: Autoware 2.0.0 的分层全景：microautonomy、Core/Universe/Inde
 | 接口 | 三类接口（AD API / 组件 / 局部）与四种通信方式 | [接口设计](/architecture/interfaces) |
 | 启动装配 | `autoware_launch` 提供 planning、logging、e2e 三类启动配置 | [启动与运行架构](/architecture/launch-runtime) |
 | 版本与平台 | 主线 Autoware 2.0.0；支持 Ubuntu 22.04 + Humble 与 24.04 + Jazzy | [安装总览](/installation/) |
-| 数据目录 | 地图、模型等默认位于 `~/autoware_data`（如 `maps`、`ml_models`） | 数据准备 |
+| 数据目录 | 地图、模型等默认位于 `~/autoware_data`（如 `maps`、`ml_models`） | [数据准备](/installation/artifacts) |
 | 验证入口 | 先跑规划仿真，再进入场景、Rosbag 回放、AWSIM 或场景评测 | 仿真总览 |
 | 参考设计 | Deployment Profile + Reference Software Stack，按 TRL 等四问选择 | 参考设计总览 |
 
@@ -68,7 +68,7 @@ description: Autoware 2.0.0 的分层全景：microautonomy、Core/Universe/Inde
 | 关键 AD 组件 | 定位、障碍物检测、路径规划、车辆控制等算法，可按需求选择与替换 | [架构设计](/architecture/) 与 组件栈 |
 | 硬件集成 | 传感器、车辆、线控与算力平台的参考实现和集成指南 | 实车集成 与 参考设计 |
 | 仿真支持 | 与仿真平台配合，在实车部署前验证算法与场景 | 仿真 |
-| 工具链 | 传感器标定、建图、数据制作、诊断与场景测试等开发工具 | 开发者设置与工具 与 开发调试 |
+| 工具链 | 传感器标定、建图、数据制作、诊断与场景测试等开发工具 | [开发者设置与工具](/installation/settings) |
 
 > 学习提醒：Autoware 不是单个可执行程序，而是一套由许多组件、消息接口、启动配置与工具组成的系统。先理解“系统如何拆分和连接”，再进入具体命令与参数，效率会高很多。
 
@@ -95,9 +95,9 @@ Autoware 的软件生态按层组织，在质量保障与社区创新之间取�
 
 | 层 | 角色 | 维护与质量 | 依赖关系 | 了解更多 |
 |---|---|---|---|---|
-| **Autoware Core** | 强测试、高可靠的基础包集合，提供基础自动驾驶能力 | 由 Autoware Foundation 维护，遵循更严格的测试、覆盖率与静态分析要求 | 不依赖 Universe | Autoware Core 安装 |
-| **Autoware Universe** | 更广泛的社区包集合，包含完整栈与前沿算法 | 由 AWF 与社区共同维护，包有各自的开发与质量实践 | 依赖 Core | [Docker 安装](/installation/docker)、源码安装 |
-| **Autoware Index** | 社区 ROS 2 包注册表 | 包位于各自独立仓库，通过索引发现 | 可作为源码工作空间的扩展 | 开发者设置与工具 |
+| **Autoware Core** | 强测试、高可靠的基础包集合，提供基础自动驾驶能力 | 由 Autoware Foundation 维护，遵循更严格的测试、覆盖率与静态分析要求 | 不依赖 Universe | [Autoware Core 安装](/installation/core) |
+| **Autoware Universe** | 更广泛的社区包集合，包含完整栈与前沿算法 | 由 AWF 与社区共同维护，包有各自的开发与质量实践 | 依赖 Core | [Docker 安装](/installation/docker)、[源码安装](/installation/source) |
+| **Autoware Index** | 社区 ROS 2 包注册表 | 包位于各自独立仓库，通过索引发现 | 可作为源码工作空间的扩展 | [开发者设置与工具](/installation/settings#autoware-index-社区扩展包) |
 
 交互查看三层嵌套、2.0.0 固定版本与依赖方向（默认展开 Universe）：
 
@@ -175,7 +175,7 @@ Sensing ──► Map / Localization / Perception ──► Planning ──► C
 
 | 你的目标 | 先读 | 再读 | 对应路线 |
 |---|---|---|---|
-| 第一次跑起来 | [安装总览](/installation/) → [Docker 安装](/installation/docker) → 数据准备 | 规划仿真主流程 → 基础场景 → Rosbag 回放 → AWSIM | 快速跑通 |
+| 第一次跑起来 | [安装总览](/installation/) → [Docker 安装](/installation/docker) → [数据准备](/installation/artifacts) | 规划仿真主流程 → 基础场景 → Rosbag 回放 → AWSIM | 快速跑通 |
 | 理解系统设计 | 本页 → [核心概念与仓库模型](/architecture/concepts-repos) → [接口设计](/architecture/interfaces) | [架构 2.0](/architecture/architecture-v2) → [组件栈（上）](/architecture/components-environment) → [组件栈（下）](/architecture/components-planning) → [启动与运行架构](/architecture/launch-runtime) | 架构理解 |
 | 部署到实车 | 教程总览 → 实车集成总体流程 | 车辆/传感模型与标定 → 车辆接口 → 建图与地图 → 启动调参与评测 | 实车集成 |
 | 用数据与模型 | 数据集总览 → 数据集详解与下载 | 模型训练与部署 → 数据匿名化 → 场景评测 | 数据与模型 |
@@ -204,7 +204,7 @@ Sensing ──► Map / Localization / Perception ──► Planning ──► C
 - [组件栈（下）：规划、控制、车辆接口](/architecture/components-planning)
 - [接口设计](/architecture/interfaces)
 - [启动与运行架构](/architecture/launch-runtime)
-- 其它页面与知识图谱正在整理中，完成后会补充对应链接。
+- 安装方向：[安装总览](/installation/) · [源码安装](/installation/source) · [Core 安装](/installation/core) · [数据准备](/installation/artifacts) · [开发者设置与工具](/installation/settings)
 
 ## 原始文档引用
 

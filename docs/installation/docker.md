@@ -68,7 +68,7 @@ docker pull ghcr.io/autowarefoundation/autoware:universe-jazzy-2.0.0
 | Ubuntu 24.04 + ROS 2 Jazzy | CUDA 13.0 | **580 或更新** |
 | Ubuntu 22.04 + ROS 2 Humble | CUDA 12.8 | **570 或更新** |
 
-GPU 加速是以下功能的必要条件：目标检测、红绿灯检测/分类等。无 GPU 时需要参考官方的 *Running Autoware without CUDA* 方案（教程整理中）。
+GPU 加速是以下功能的必要条件：目标检测、红绿灯检测/分类等。无 GPU 时需要参考官方 *Running Autoware without CUDA* 方案，见 [无 CUDA 环境](/installation/artifacts#_5-无-cuda-环境)。
 
 ## 2. 前置条件与 Ansible 安装
 
@@ -101,6 +101,10 @@ ansible-playbook autoware.dev_env.install_dev_env --tags artifacts --ask-become-
 
 ## 3. Runtime Quick Start：直接运行 Autoware
 
+先切换步骤查看 Docker 路线的完整命令流（组件也会在源码与 Core 页面复用）：
+
+<InstallFlow initial-mode="docker" />
+
 runtime 镜像启动后会打开 Bash shell；入口脚本会自动 source：
 
 - `/opt/ros/<distro>/setup.bash`
@@ -110,7 +114,7 @@ runtime 镜像启动后会打开 Bash shell；入口脚本会自动 source：
 
 - 地图卷与模型卷通常对应宿主机的 `~/autoware_data/maps` 与 `~/autoware_data/ml_models`（见 [安装总览](/installation/)）。
 - 默认使用容器内 CycloneDDS 配置；如果 ROS 2 节点需要跨主机通信，需按多机 DDS 文档覆盖默认配置。
-- 容器内可继续按教程运行规划仿真或 Rosbag 回放（具体页面整理中）。
+- 容器内可继续运行规划仿真或 Rosbag 回放；运行前按 [地图、模型与数据准备](/installation/artifacts) 确认模型与样例地图齐全。
 
 ## 4. 预配置示例 Compose 场景
 
@@ -297,7 +301,10 @@ Open AD Kit 提供面向不同平台与场景的容器化部署模式与集成�
 - [启动与运行架构](/architecture/launch-runtime)
 - [安装总览与路线选择](/installation/)
 - 本页：Docker 安装（Universe）
-- 延伸阅读（整理中）：源码安装、Autoware Core 安装、地图模型与数据准备、开发者附加设置与工具、规划仿真主流程、Rosbag 回放仿真
+- [源码安装（Universe）](/installation/source)
+- [Autoware Core 安装](/installation/core)
+- [地图、模型与数据准备](/installation/artifacts)
+- [开发者附加设置、工具与部署](/installation/settings)
 
 ## 原始文档引用
 

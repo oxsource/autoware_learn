@@ -253,7 +253,7 @@ Generator–Selector 迁移本身的进度也可以从发布状态看出：
 - [组件栈（下）：规划、控制、车辆接口](/architecture/components-planning)
 - [接口设计](/architecture/interfaces)
 - [启动与运行架构](/architecture/launch-runtime)
-- 延伸阅读（整理中）：规划仿真主流程、实车集成与地图、模型训练与部署
+- 后续将补充：规划仿真主流程、实车集成与地图、模型训练与部署
 
 ## 原始文档引用
 

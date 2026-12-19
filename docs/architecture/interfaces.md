@@ -192,7 +192,9 @@ Control 组件
 - [启动与运行架构](/architecture/launch-runtime)
 - [安装总览与路线选择](/installation/)
 - [Docker 安装（Universe）](/installation/docker)
-- 延伸阅读（整理中）：源码安装
+- [源码安装（Universe）](/installation/source)
+- [Autoware Core 安装](/installation/core)
+- [开发者附加设置、工具与部署](/installation/settings)
 
 ## 原始文档引用
 
