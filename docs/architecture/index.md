@@ -99,6 +99,10 @@ Autoware 的软件生态按层组织，在质量保障与社区创新之间取�
 | **Autoware Universe** | 更广泛的社区包集合，包含完整栈与前沿算法 | 由 AWF 与社区共同维护，包有各自的开发与质量实践 | 依赖 Core | Docker 安装、源码安装 |
 | **Autoware Index** | 社区 ROS 2 包注册表 | 包位于各自独立仓库，通过索引发现 | 可作为源码工作空间的扩展 | 开发者设置与工具 |
 
+交互查看三层嵌套、2.0.0 固定版本与依赖方向（默认展开 Universe）：
+
+<RepoLayers initial="universe" />
+
 几个最容易混淆的点：
 
 - **依赖方向是单向的**：Universe 依赖 Core；Core 永远不会依赖 Universe。

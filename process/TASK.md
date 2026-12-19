@@ -39,9 +39,9 @@
 ### 当前状态
 
 - **当前阶段**：M2 内容与组件（进行中）
-- **当前任务**：`CA2` `RepoLayers`（下一步立即执行）
-- **下一步顺序**：`CA2` → `CA3` → `CA4` → `CA5` → `CA6`
-- **已完成里程碑**：M0（基线冻结）、M1（地基可预览，4 个基础组件 + 41 路由占位，验收记录见第 8 节）；M2 已完成 `H1`、`A1`、`A2`、`A3`、`A4`、`A5`、`CA1`
+- **当前任务**：`CA3` `GeneratorSelector`（下一步立即执行）
+- **下一步顺序**：`CA3` → `CA4` → `CA5` → `CA6`
+- **已完成里程碑**：M0（基线冻结）、M1（地基可预览，4 个基础组件 + 41 路由占位，验收记录见第 8 节）；M2 已完成 `H1`、`A1`、`A2`、`A3`、`A4`、`A5`、`CA1`、`CA2`
 - **目录策略**：正式页面在 `docs/`（当前仅首页与 `/architecture/`）；研究单文件 `process/RESEARCH.md`；过程文档 `process/`；附件 `docs/public/<模块>/` → `dist/<模块>/`
 - **已冻结基线**：`autoware-documentation` `main` @ `61389adf4fdea0545d77d3b02f668a39f91d351c`（2026-12-17 提交，2026-12-18 快照）/ Autoware 2.0.0
 - **必需口径速记**：
@@ -67,11 +67,11 @@
 |---|---:|---:|---:|---:|---|
 | M0 方案冻结与基线 | 4 | 4 | 0 | 0 | `[x]` 已完成 |
 | M1 地基可预览 | 16 | 16 | 0 | 0 | `[x]` 已完成 |
-| M2 内容与组件 | 67 | 7 | 0 | 60 | `[~]` 进行中 |
+| M2 内容与组件 | 67 | 8 | 0 | 59 | `[~]` 进行中 |
 | M3 部署与最终验收 | 10 | 0 | 0 | 10 | `[ ]` 待办 |
-| **合计** | **97** | **27** | **0** | **70** | — |
+| **合计** | **97** | **28** | **0** | **69** | — |
 
-交付物进度：正式页面 6/41（`H1`、`A1`、`A2`、`A3`、`A4`、`A5` 已发布；其余 35 页研究要点合并至 `process/RESEARCH.md`，不生成占位 md）；交互组件完整度 2/23（`HomeLanding`、`ArchLayers` 完整；`PageIndex`、`KnowledgeGraph` 暂未启用）；附件目录：7 个模块已在 `docs/public/<模块>/` 预留并映射到 `dist/<模块>/`；部署文件 0/4；README 0/1。
+交付物进度：正式页面 6/41（`H1`、`A1`、`A2`、`A3`、`A4`、`A5` 已发布；其余 35 页研究要点合并至 `process/RESEARCH.md`，不生成占位 md）；交互组件完整度 3/23（`HomeLanding`、`ArchLayers`、`RepoLayers` 完整；`PageIndex`、`KnowledgeGraph` 暂未启用）；附件目录：7 个模块已在 `docs/public/<模块>/` 预留并映射到 `dist/<模块>/`；部署文件 0/4；README 0/1。
 
 ---
 
@@ -129,7 +129,7 @@
 | A6 | 接口设计 | `/architecture/interfaces` | 三类接口、四种通信方式与 ROS 映射、命名/数据结构约定、版本兼容 | M1-16 | `[ ]` |
 | A7 | 启动与运行架构 | `/architecture/launch-runtime` | `autoware_launch` 三配置、sensor kit/vehicle launch、地图目录、节点图入口 | M1-16 | `[ ]` |
 | CA1 | `ArchLayers` 完整 | `theme/components/ArchLayers.vue` | 七栈交互分层与 2.0 标注完善，A1/A4/A5 复用 | M1-16 | `[x]` |
-| CA2 | `RepoLayers` | `theme/components/RepoLayers.vue` | Core/Universe/Index 嵌套层与仓库依赖图 | M1-16 | `[ ]` |
+| CA2 | `RepoLayers` | `theme/components/RepoLayers.vue` | Core/Universe/Index 嵌套层与仓库依赖图 | M1-16 | `[x]` |
 | CA3 | `GeneratorSelector` | `theme/components/GeneratorSelector.vue` | Generator → Candidate → Selector → Trajectory，可切 `rule_based`/`diffusion_planner` | M1-16 | `[ ]` |
 | CA4 | `ComponentFlow` | `theme/components/ComponentFlow.vue` | 七栈可点击链路，与 A4/A5/S1 联动 | M1-16 | `[ ]` |
 | CA5 | `InterfaceMatrix` | `theme/components/InterfaceMatrix.vue` | 三类接口 × 四种通信方式矩阵与命名约定 | M1-16 | `[ ]` |
@@ -296,3 +296,4 @@
 | 2026-12-19 | 完成 M2-A4 组件栈（上）：交付 `/architecture/components-environment`；覆盖前四栈数据流图示、Sensing 输入类型/预处理链/传感器套件、Map `map_path` 目录与 loader 节点/地图规格/投影字段、Localization 传感器组合/推荐架构/默认 NDT+gyro_odom/接口与 TF、Perception 四能力/输入输出/2.0.0 参考实现/新增检测器步骤、默认数据流串联与常见误区；已加入侧边栏/首页发布集并更新 A1/A2/A3 链接；构建与桌面/手机截图验证通过 |
 | 2026-12-19 | 完成 M2-A5 组件栈（下）：交付 `/architecture/components-planning`；覆盖下半栈命令链图示、Planning 高层组成/输入输出/参考节点与预设/AD API 路线/安全功能、Control 部件/Control 消息字段/启动与车辆适配/能力限制、Vehicle Interface Type 1/2 与命令/状态话题/频率假设、Operation mode/Control mode/命令门/MRM/AEB 区分与状态行为、默认闭环与常见误区；已加入侧边栏/首页发布集并更新 A1/A2/A3/A4 链接；构建与桌面/手机截图验证通过 |
 | 2026-12-19 | 完成 M2-CA1 `ArchLayers` 完整版：七栈数据对齐 2.0.0 实际输入/输出/关键接口与已发布页面链接；新增环境/决策分组、I/O 面板、`initial` 属性、方向键/Home/End 键盘导航、ARIA tablist/tabpanel；补充 Architecture 2.0 与七栈关系流程及 A3 链接；在 A1/A4/A5 与首页复用；构建与桌面/手机截图验证通过 |
+| 2026-12-19 | 完成 M2-CA2 `RepoLayers`：Core/Universe/Index 三层交错 tablist 与详情面板（职责、依赖/使用、关键仓库或条目、注意事项）、Index 生成流程、2.0.0 元仓库/`vcs import`/固定版本（core 1.10.0、universe 0.53.1、launch 0.53.0）与 `.repos` 文件族依赖图；支持 `initial` 属性、方向键/Home/End 与 ARIA；替换 A2 静态仓库图并在 A1、A2 复用；注册主题组件；构建与桌面/手机截图验证通过 |

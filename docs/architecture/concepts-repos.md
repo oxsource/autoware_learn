@@ -82,29 +82,9 @@ description: Microautonomy、组件接口与 AD API、Core / Universe / Index �
 
 ## 4. Core / Universe / Index 仓库模型
 
-下面是一张嵌套关系示意：外层是 Index 注册表，中间是 Universe，内层是 Core；依赖只向内指向 Core。
+下面用交互图查看三层嵌套、2.0.0 固定版本与依赖方向（默认展开 Universe）：
 
-<div class="repo-model" role="img" aria-label="Autoware 仓库模型：Autoware Index 位于最外层，Autoware Universe 位于中间并依赖 Core，Autoware Core 位于最内层且不依赖 Universe">
-  <div class="repo-layer repo-layer--index">
-    <div class="repo-layer-head">
-      <strong>Autoware Index</strong>
-      <span>社区 ROS 2 包注册表 · 包在各自独立仓库</span>
-    </div>
-    <div class="repo-layer repo-layer--universe">
-      <div class="repo-layer-head">
-        <strong>Autoware Universe</strong>
-        <span>社区与前沿包 · 依赖 Core</span>
-      </div>
-      <div class="repo-layer repo-layer--core">
-        <div class="repo-layer-head">
-          <strong>Autoware Core</strong>
-          <span>AWF 维护的质量基线 · 不依赖 Universe</span>
-        </div>
-      </div>
-    </div>
-  </div>
-  <p class="repo-dep-note"><strong>依赖方向</strong>：Universe → Core；Core 永不反向依赖 Universe</p>
-</div>
+<RepoLayers initial="universe" />
 
 | 层次 | 是什么 | 质量与维护 | 依赖与使用 |
 |---|---|---|---|

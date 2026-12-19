@@ -4,11 +4,13 @@ import './custom.css'
 
 import HomeLanding from './components/HomeLanding.vue'
 import ArchLayers from './components/ArchLayers.vue'
+import RepoLayers from './components/RepoLayers.vue'
 
 export default {
   extends: DefaultTheme,
   enhanceApp({ app }) {
     app.component('HomeLanding', HomeLanding)
     app.component('ArchLayers', ArchLayers)
+    app.component('RepoLayers', RepoLayers)
   }
 } satisfies Theme
