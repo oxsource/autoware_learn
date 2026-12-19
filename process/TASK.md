@@ -38,10 +38,10 @@
 
 ### 当前状态
 
-- **当前阶段**：M2 内容与组件（已完成，验收 V1–V4 通过）→ M3 部署与最终验收（待开始）
-- **当前任务**：`M3-01` GitHub Pages 部署 workflow（下一步立即执行）
-- **下一步顺序**：`M3-01` → `M3-02` → `M3-03` → `M3-04` → `M3-05` → `M3-06` → `M3-07` → `M3-08` → `M3-09` → `M3-10`（本批已完成 `V1`–`V4`；接着执行 `M3-01`–`M3-04`，随后剩余 6 个 M3 收尾任务待继续）
-- **已完成里程碑**：M0（基线冻结）、M1（地基可预览，4 个基础组件 + 41 路由占位，验收记录见第 8 节）、M2（内容与组件完成并验收通过：`H1`、`A1`–`A7`、`CA1`–`CA6`、`I1`–`I6`、`CI1`–`CI3`、`S1`–`S8`、`CS1`–`CS3`、`T1`–`T8`、`CT1`–`CT2`、`R1`–`R3`、`D1`–`D3`、`CR1`–`CR4`、`K1`、`K2`–`K5`、`CK1`–`CK4`、`V1`–`V4`）
+- **当前阶段**：M2 内容与组件（已完成，验收 V1–V4 通过）→ M3 部署与最终验收（进行中，部署四项已完成）
+- **当前任务**：`M3-05` 使用说明 `README.md`（下一步立即执行）
+- **下一步顺序**：`M3-05` → `M3-06` → `M3-07` → `M3-08` → `M3-09` → `M3-10`（本批已完成 `V1`–`V4` 与 `M3-01`–`M3-04`；剩余 6 个 M3 收尾任务待继续）
+- **已完成里程碑**：M0（基线冻结）、M1（地基可预览，4 个基础组件 + 41 路由占位，验收记录见第 8 节）、M2（内容与组件完成并验收通过：`H1`、`A1`–`A7`、`CA1`–`CA6`、`I1`–`I6`、`CI1`–`CI3`、`S1`–`S8`、`CS1`–`CS3`、`T1`–`T8`、`CT1`–`CT2`、`R1`–`R3`、`D1`–`D3`、`CR1`–`CR4`、`K1`、`K2`–`K5`、`CK1`–`CK4`、`V1`–`V4`）；M3 部分完成 `M3-01`–`M3-04`
 - **目录策略**：正式页面在 `docs/`（41/41 全部发布：首页、架构设计 7 页 A1–A7、安装 6 页 I1–I6、仿真 8 页 S1–S8、教程 8 页 T1–T8、参考设计 3 页 R1–R3、数据集 3 页 D1–D3 与知识索引 5 页 K1–K5）；研究单文件 `process/RESEARCH.md`；过程文档 `process/`；附件 `docs/public/<模块>/` → `dist/<模块>/`
 - **已冻结基线**：`autoware-documentation` `main` @ `61389adf4fdea0545d77d3b02f668a39f91d351c`（2026-12-17 提交，2026-12-18 快照）/ Autoware 2.0.0
 - **必需口径速记**：
@@ -68,10 +68,10 @@
 | M0 方案冻结与基线 | 4 | 4 | 0 | 0 | `[x]` 已完成 |
 | M1 地基可预览 | 16 | 16 | 0 | 0 | `[x]` 已完成 |
 | M2 内容与组件 | 67 | 67 | 0 | 0 | `[x]` 已完成 |
-| M3 部署与最终验收 | 10 | 0 | 0 | 10 | `[ ]` 待办 |
-| **合计** | **97** | **87** | **0** | **10** | — |
+| M3 部署与最终验收 | 10 | 4 | 0 | 6 | `[~]` 进行中 |
+| **合计** | **97** | **91** | **0** | **6** | — |
 
-交付物进度：正式页面 41/41 全部发布（`H1`、`A1`–`A7`、`I1`–`I6`、`S1`–`S8`、`T1`–`T8`、`R1`–`R3`、`D1`–`D3`、`K1`–`K5`；无占位 md）；交互组件完整度 23/23（`KnowledgeGraph` 完成 CK1：方向/优先级筛选、搜索含 keyPoints、邻接高亮与前置/后续详情、拖拽/缩放/重置、空结果提示、待发布禁用与发布集统一；`GlossaryTable` 完成 CK2：8 组筛选/搜索/重置/跳转；`OfficialIndex` 完成 CK3：方向/优先级/关键词筛选 + 本站页面映射；`PageIndex` 完成 CK4：全部 41 页按方向/关键词索引并接入 K1）；附件目录：7 个模块已在 `docs/public/<模块>/` 预留并映射到 `dist/<模块>/`；部署文件 0/4；README 0/1。
+交付物进度：正式页面 41/41 全部发布（`H1`、`A1`–`A7`、`I1`–`I6`、`S1`–`S8`、`T1`–`T8`、`R1`–`R3`、`D1`–`D3`、`K1`–`K5`；无占位 md）；交互组件完整度 23/23（`KnowledgeGraph` 完成 CK1：方向/优先级筛选、搜索含 keyPoints、邻接高亮与前置/后续详情、拖拽/缩放/重置、空结果提示、待发布禁用与发布集统一；`GlossaryTable` 完成 CK2：8 组筛选/搜索/重置/跳转；`OfficialIndex` 完成 CK3：方向/优先级/关键词筛选 + 本站页面映射；`PageIndex` 完成 CK4：全部 41 页按方向/关键词索引并接入 K1）；附件目录：7 个模块已在 `docs/public/<模块>/` 预留并映射到 `dist/<模块>/`；部署文件 4/4（GitHub Pages `build.yml` + `deploy.yml`、`deploy/nginx.conf`、`deploy/Dockerfile`、`deploy/README.md` 全部完成）；README 0/1。
 
 ---
 
@@ -226,10 +226,10 @@
 
 | ID | 任务 | 产出 / 文件 | 验收要点 | 依赖 | 状态 |
 |---|---|---|---|---|---|
-| M3-01 | GitHub Pages 部署 workflow | `.github/workflows/deploy.yml` | 构建并部署 Pages；按参考项目方式配置触发条件 | M2 完成 | `[ ]` |
-| M3-02 | Nginx 配置 | `deploy/nginx.conf` | 静态托管、子路径、缓存与 SPA 路由可用 | M2 完成 | `[ ]` |
-| M3-03 | Docker 镜像 | `deploy/Dockerfile` | 可构建并运行静态站点 | M3-02 | `[ ]` |
-| M3-04 | 部署说明 | `deploy/README.md` | 说明 GitHub Pages / Nginx / Docker / `BASE_PATH` 用法 | M3-01～M3-03 | `[ ]` |
+| M3-01 | GitHub Pages 部署 workflow | `.github/workflows/deploy.yml` + `.github/workflows/build.yml` | 构建并部署 Pages；按参考项目方式配置触发条件（`v*` tag / `workflow_dispatch` 构建，`workflow_run` 成功后部署；可按仓库变量覆盖 `BASE_PATH`） | M2 完成 | `[x]` |
+| M3-02 | Nginx 配置 | `deploy/nginx.conf` | 静态托管、子路径、缓存与 clean URL/404 可用；`try_files` 支持根路径与 `/autoware-learn/` 子路径 | M2 完成 | `[x]` |
+| M3-03 | Docker 镜像 | `deploy/Dockerfile` | Node 22 构建 + Nginx 托管静态站点；支持根路径与 `BASE_PATH` 子路径构建，带健康检查 | M3-02 | `[x]` |
+| M3-04 | 部署说明 | `deploy/README.md` | 说明 GitHub Pages / Nginx / Docker / `BASE_PATH` 用法（含子路径步骤与验证清单） | M3-01～M3-03 | `[x]` |
 | M3-05 | 使用说明 | `README.md` | 启动、构建、目录、部署、来源与定位声明完整 | M2 完成 | `[ ]` |
 | M3-06 | 子路径构建验证 | `BASE_PATH=/autoware-learn/` 构建 | 子路径下路由与静态资源正常加载 | M3-01～M3-03 | `[ ]` |
 | M3-07 | 全站最终构建/路由检查 | 检查记录 | 41 路由 200、每页有 H1、无控制台错误、内部与图谱动态链接 0 死链 | M3-05 | `[ ]` |
@@ -246,6 +246,8 @@
 | 编号 | 日期 | 事项 | 决策 / 处理 | 状态 |
 |---|---|---|---|---|
 | D-001 | 2026-12-18 | `PLAN.md` 中 S5 提到 `LaunchProfiles`，但 4.3 组件清单未列 | S5 已发布：不新增独立 `LaunchProfiles` 组件，采用静态“三类 launch + 常用参数”速查表并链接 `LaunchArchitecture` 与 A7；后续如需图形化 Profile 展示，可扩展 `LaunchArchitecture` 或另增组件并同步 PLAN 4.3 | 已关闭 |
+| D-002 | 2026-12-19 | M3-01 任务表只列 `deploy.yml`，参考项目采用“标签构建 + workflow_run 部署”双 workflow | 按参考项目拆为 `.github/workflows/build.yml`（`v*` tag / `workflow_dispatch` 构建并上传 `site-dist`）与 `deploy.yml`（`workflow_run` 成功后下载并部署），避免 `github-pages` 环境保护规则拒绝 tag ref；构建 workflow 同时支持仓库变量 `BASE_PATH` 覆盖 | 已关闭 |
+| D-003 | 2026-12-19 | M3-03 子路径 Docker 镜像需要与 `BASE_PATH` 匹配的静态目录布局 | `deploy/Dockerfile` 按 `BASE_PATH` 自动把子路径构建的 dist 放到镜像内 `/usr/share/nginx/html/<prefix>/`，同时把 `404.html` 放到站点根，健康检查路径使用 `BASE_PATH`；同一份 `deploy/nginx.conf` 无需修改即可服务根路径与子路径镜像 | 已关闭 |
 
 ---
 
@@ -289,6 +291,14 @@
 - V3 走查修复：① 全局 `.vp-doc table` 改为 `display:block; overflow-x:auto; max-width:100%`，消除 `/tutorials/integration/launch-tuning` 1280px 宽表导致 1349px 页面溢出；② `DatasetCatalog` 为 `.dc-columns .dc-section` 与 `.dc-download` 增加 `min-width:0`/自动换行，消除 `/datasets/catalog` 在窄屏的命令/下载栅格撑宽（983px→485px 视口内）。
 - V3 截图抽查：首页 1440 亮/暗、launch-tuning 宽表 1280、datasets/catalog 1280 亮/暗、catalog 390/360、knowledge 390（列表）与 1440 暗色，构图/表格滚动/代码换行/卡片堆叠正常；截图存 `/tmp/opencode/aw_shots/v3_*`。
 - V4：本记录、TASK 进度与状态、PLAN M2 执行状态同步并提交。
+
+### M3 部署与最终验收（2026-12-19，进行中，M3-01–M3-04 完成）
+
+- M3-01 GitHub Pages：新增 `build.yml`（`v*` tag 与 `workflow_dispatch` 触发，Node 22 + `npm ci`，自动计算 `/repo/` 或 `/` base path，支持仓库变量 `BASE_PATH` 覆盖；上传 `site-dist` 1 天）与 `deploy.yml`（`workflow_run` 成功后下载同次构建产物，经 `configure-pages` / `upload-pages-artifact` / `deploy-pages` 部署）；YAML 经 Ruby YAML 解析器语法校验通过。
+- M3-02 Nginx：`deploy/nginx.conf` 提供静态托管、gzip、安全响应头、`try_files` clean URL、`/assets/` 正则长期缓存（根路径与 `/autoware-learn/` 子路径均可匹配）、图片/字体缓存与自定义 404；README 给出根路径与子路径部署步骤。当前环境无 `nginx` 可执行文件，未运行 `nginx -t`。
+- M3-03 Docker：`deploy/Dockerfile` 为 Node 22-alpine 构建 + nginx:1.27-alpine 运行；支持根路径与 `--build-arg BASE_PATH=/autoware-learn/` 子路径（构建阶段自动摆放目录、复制 404、健康检查使用 `BASE_PATH`）；新增 `.dockerignore` 排除宿主 `node_modules`、构建产物、缓存、`.git` 与 `process/`，避免本地构建时覆盖容器内依赖。本机无 `docker`/`podman`，未能实际构建镜像；已用脚本验证子路径目录摆放逻辑与 Dockerfile 指令检查。
+- M3-04 部署说明：`deploy/README.md` 完成，覆盖构建产物与 `BASE_PATH`、GitHub Pages 首次配置/base 规则/变量覆盖、Nginx 根路径与子路径、Docker 根路径与子路径、部署后验证清单、回滚与更新。
+- 批次说明：部署资产已验证但未进行实际 GitHub Actions 触发与容器构建（依赖远端/本机 Docker）；相关限制已记录，M3-06 子路径构建验证与 M3-07 全站最终构建/路由检查待后续执行。
 
 ## 9. 变更日志
 
@@ -371,3 +381,7 @@
 | 2026-12-19 | 完成 M2 验收 V2 命令与版本核对：安装/仿真/教程/数据集 25 页 146 个 shell 代码块、465 条命令对照官方 md 源码与外部 README，差异 0；Humble/Jazzy 与 2.0.0 差异标注清晰 |
 | 2026-12-19 | 完成 M2 验收 V3 双端、暗色与组件走查：修复 `.vp-doc` 全宽表格滚动（launch-tuning 1280 溢出）与 DatasetCatalog 手机栅格撑宽（catalog 窄屏溢出）；492 次页面视口检查 0 溢出/0 截断；首页亮暗切换、知识图谱桌面与手机列表视图通过；截图存 `/tmp/opencode/aw_shots/v3_*` |
 | 2026-12-19 | 完成 M2 验收 V4 进度同步：TASK/PLAN 更新 M2 完成与 87/97 进度；下一批前 4 项 V1–V4 完成，接着执行 M3-01–M3-04 部署任务 |
+| 2026-12-19 | 完成 M3-01 GitHub Pages 部署 workflow：新增 `build.yml`（`v*` tag / `workflow_dispatch` 构建，自动计算 Pages 基路径并支持仓库变量 `BASE_PATH` 覆盖，上传 `site-dist`）与 `deploy.yml`（`workflow_run` 成功后用官方 Pages actions 部署）；YAML 语法校验通过；记录 D-002 |
+| 2026-12-19 | 完成 M3-02 Nginx 配置：新增 `deploy/nginx.conf`，覆盖根路径/子路径静态托管、clean URL `try_files`、`/assets/` 与图片缓存、gzip/安全头与自定义 404；`deploy/README.md` 同步部署步骤 |
+| 2026-12-19 | 完成 M3-03 Docker 镜像：新增 `deploy/Dockerfile`（Node 22 构建 + Nginx 1.27 运行，多阶段、健康检查）与 `.dockerignore`；支持根路径与 `BASE_PATH` 子路径构建（自动摆放子路径目录与 404）；本机无 Docker/Nginx，已记录验证限制；记录 D-003 |
+| 2026-12-19 | 完成 M3-04 部署说明：新增 `deploy/README.md`，覆盖 GitHub Pages（含自定义域名/变量覆盖）、Nginx 根路径与子路径、Docker 根路径与子路径、`BASE_PATH`、验证清单与回滚更新；M3-01–M3-04 完成，M3 进度 4/10、总进度 91/97，下一任务 M3-05 README |
