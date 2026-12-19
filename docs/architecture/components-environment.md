@@ -34,32 +34,9 @@ description: Autoware 架构 1.0 前四个组件：Sensing 输入与预处理、
 
 ## 1. 前四栈在系统中的位置
 
-<div class="env-flow" role="img" aria-label="前四栈数据流：Sensing 把预处理后的传感器数据送给 Map、Localization 与 Perception，三者共同为 Planning 提供地图、自车位姿与感知结果">
-  <div class="env-flow-node env-flow-source">
-    <strong>Sensing</strong>
-    <span>原始传感器 → 标准化话题与预处理</span>
-  </div>
-  <div class="env-flow-arrows" aria-hidden="true">→</div>
-  <div class="env-flow-core">
-    <div class="env-flow-node">
-      <strong>Map</strong>
-      <span>Lanelet2 · PCD · 投影信息</span>
-    </div>
-    <div class="env-flow-node">
-      <strong>Localization</strong>
-      <span>位姿 · 速度 · 加速度</span>
-    </div>
-    <div class="env-flow-node">
-      <strong>Perception</strong>
-      <span>目标 · 障碍物 · 占用栅格 · 信号灯</span>
-    </div>
-  </div>
-  <div class="env-flow-arrows" aria-hidden="true">→</div>
-  <div class="env-flow-node env-flow-sink">
-    <strong>Planning</strong>
-    <span>消费地图、自车状态与环境信息</span>
-  </div>
-</div>
+七栈默认配置下的数据流如下（默认展开 Sensing，可点击任一栈查看输入、输出与职责）：
+
+<ComponentFlow initial="sensing" />
 
 | 组件 | 一句话职责 | 主要输出 | 下游使用者 |
 |---|---|---|---|

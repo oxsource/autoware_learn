@@ -35,26 +35,9 @@ description: Autoware 架构 1.0 后三个组件：Planning 分层与模块、Co
 
 ## 1. 下半栈全景
 
-<div class="cmd-chain" role="img" aria-label="下半栈数据流：Planning 输出规划轨迹与灯语命令给 Control，Control 经轨迹跟随器与车辆命令门生成通用控制命令给 Vehicle Interface，车辆接口通过线控驱动车辆并把状态反馈回 Autoware。">
-  <div class="cmd-stage">
-    <strong>Planning</strong>
-    <span>Mission → Behavior → Motion → Validation</span>
-    <div class="cmd-stage-out"><code>/planning/trajectory</code> + 转向灯/危险灯命令</div>
-  </div>
-  <div class="cmd-arrow" aria-hidden="true">→</div>
-  <div class="cmd-stage">
-    <strong>Control</strong>
-    <span>轨迹跟随 → 档位决策 → 车辆命令门（← 外部操作员 / MRM）</span>
-    <div class="cmd-stage-out"><code>/control/command/control_cmd</code> + 档位/灯语/控制模式</div>
-  </div>
-  <div class="cmd-arrow" aria-hidden="true">→</div>
-  <div class="cmd-stage">
-    <strong>Vehicle Interface</strong>
-    <span>通用命令 → 线控适配（Type 2 经 raw converter）</span>
-    <div class="cmd-stage-out"><code>/vehicle/status/*</code> 反馈给定位与控制</div>
-  </div>
-</div>
-<p class="cmd-feedback">反馈回路：车辆状态 → Sensing / Localization / Control → 继续闭环</p>
+七栈默认配置下的数据流如下（默认展开 Planning，可点击任一栈查看输入、输出与职责）：
+
+<ComponentFlow initial="planning" />
 
 | 组件 | 一句话职责 | 关键输入 | 关键输出 |
 |---|---|---|---|
