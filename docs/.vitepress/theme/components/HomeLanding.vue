@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { withBase } from 'vitepress'
-import { categoryMap, pages } from '../../data/topology'
+import { categoryMap, edges, pages } from '../../data/topology'
 import {
   directionSummaries,
   learningRoutes,
@@ -181,6 +181,46 @@ const facts = [
           </ul>
           <span class="module-cta">进入{{ direction.title }} <span aria-hidden="true">→</span></span>
         </a>
+      </div>
+
+      <div class="kg-entry">
+        <div class="kg-entry-copy">
+          <span class="kicker">知识图谱入口</span>
+          <h3>把 {{ pages.length }} 个页面连成一张可探索的图</h3>
+          <p>
+            节点按方向着色、连线表示前置依赖；支持筛选、搜索、拖拽、缩放与点击跳转。
+            手机端自动切换为列表视图，配合 4 条学习路线按目标渐进。
+          </p>
+          <div class="kg-entry-actions">
+            <a class="btn btn-primary" :href="withBase('/knowledge/')">
+              打开知识图谱 <span aria-hidden="true">→</span>
+            </a>
+            <a class="btn btn-ghost" :href="withBase('/knowledge/roadmap')">
+              查看 4 条学习路线
+            </a>
+            <a class="btn btn-ghost" :href="withBase('/knowledge/official-index')">
+              官方文档全景索引
+            </a>
+          </div>
+        </div>
+        <div class="kg-entry-stats">
+          <div>
+            <strong>{{ pages.length }}</strong>
+            <span>页面节点</span>
+          </div>
+          <div>
+            <strong>{{ edges.length }}</strong>
+            <span>依赖边</span>
+          </div>
+          <div>
+            <strong>7</strong>
+            <span>分组</span>
+          </div>
+          <div>
+            <strong>4</strong>
+            <span>学习路线</span>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -858,6 +898,84 @@ const facts = [
   color: var(--mod-color);
 }
 
+/* knowledge graph entry */
+.kg-entry {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+  gap: 20px;
+  align-items: center;
+  margin-top: 14px;
+  padding: 20px 22px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 16px;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(0, 200, 255, 0.14), transparent 55%),
+    linear-gradient(120deg, rgba(63, 46, 227, 0.08), transparent 62%),
+    var(--vp-c-bg-soft);
+  min-width: 0;
+}
+
+.kg-entry-copy {
+  min-width: 0;
+}
+
+.kg-entry-copy h3 {
+  margin: 7px 0 0;
+  font-size: 20px;
+  font-weight: 760;
+  color: var(--vp-c-text-1);
+}
+
+.kg-entry-copy p {
+  margin: 8px 0 0;
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: var(--vp-c-text-2);
+}
+
+.kg-entry-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.kg-entry-actions .btn {
+  min-height: 38px;
+  padding: 0 14px;
+  font-size: 12.5px;
+}
+
+.kg-entry-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  min-width: 0;
+}
+
+.kg-entry-stats > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 12px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 11px;
+  background: var(--vp-c-bg);
+  min-width: 0;
+}
+
+.kg-entry-stats strong {
+  font-size: 19px;
+  line-height: 1.2;
+  font-weight: 800;
+  color: var(--vp-c-brand-1);
+}
+
+.kg-entry-stats span {
+  font-size: 10.5px;
+  color: var(--vp-c-text-3);
+}
+
 /* path */
 .path {
   display: grid;
@@ -1219,6 +1337,10 @@ const facts = [
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  .kg-entry {
+    grid-template-columns: 1fr;
+  }
+
   .fact-panel {
     grid-template-columns: 1fr;
   }
@@ -1231,6 +1353,15 @@ const facts = [
 
   .container {
     padding: 0 16px;
+  }
+
+  .kg-entry {
+    grid-template-columns: 1fr;
+    padding: 18px;
+  }
+
+  .kg-entry-actions .btn {
+    flex: 1 1 100%;
   }
 
   .section {
