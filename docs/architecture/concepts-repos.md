@@ -280,7 +280,8 @@ Autoware 使用语义化版本（SemVer），近期大约每 2–3 个月发布�
 - [组件栈（上）：传感、地图、定位、感知](/architecture/components-environment)
 - [组件栈（下）：规划、控制、车辆接口](/architecture/components-planning)
 - [接口设计](/architecture/interfaces)
-- 延伸阅读（整理中）：启动与运行架构、安装总览、源码安装、Docker 安装
+- [启动与运行架构](/architecture/launch-runtime)
+- 延伸阅读（整理中）：安装总览、源码安装、Docker 安装
 
 ## 原始文档引用
 

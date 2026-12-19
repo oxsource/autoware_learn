@@ -3,7 +3,7 @@
 > 本文件是学习手册的研究/整理草稿，统一汇总散落的研究要点，**不随站点构建进入 `dist/`**。
 > - 官方文档基线：`autoware-documentation` `main` @ `61389adf4fdea0545d77d3b02f668a39f91d351c`（2026-12-17 提交，2026-12-18 快照）
 > - 主线版本：Autoware 2.0.0（Core 1.10.0 / Universe 0.53.1）
-> - 正式页面：`docs/` 仅保留已完成并发布的页面（目前为首页 `/` 及架构设计 A1–A6：`/architecture/`、`/architecture/concepts-repos`、`/architecture/architecture-v2`、`/architecture/components-environment`、`/architecture/components-planning`、`/architecture/interfaces`）
+> - 正式页面：`docs/` 仅保留已完成并发布的页面（目前为首页 `/` 及架构设计 A1–A7（7/7）：`/architecture/`、`/architecture/concepts-repos`、`/architecture/architecture-v2`、`/architecture/components-environment`、`/architecture/components-planning`、`/architecture/interfaces`、`/architecture/launch-runtime`）
 > - 附件目录：`docs/public/<模块>/`；构建后对应 `dist/<模块>/`
 > - 研究过程文档：`process/PLAN.md`、`process/TASK.md`、本文件；均不进入 `docs/` 与 `dist/`
 
@@ -336,17 +336,31 @@ Autoware 如何拆分模块、组织仓库与定义接口：先看清全景。
 #### A7 启动与运行架构（Launch & Runtime）
 
 - 路径：`/architecture/launch-runtime`
-- 状态：研究中
-- 一句话定位：autoware_launch 如何按启动配置、车辆/传感器模型与地图装配出运行系统。
+- 状态：已发布
+- 一句话定位：autoware_launch 用 planning_simulator、logging_simulator、e2e_simulator 三种启动配置进入 autoware.launch.xml，再按 vehicle_model、sensor_model、map_path 与组件开关装配运行系统。
 - 本节精要 / 研究要点：
-  - autoware_launch 提供 planning_simulator、logging_simulator、e2e_simulator 三类启动配置
-  - 通过 vehicle_model、sensor_model、map_path 等参数装配对应车辆、传感器与地图包
-  - 数据目录示例：~/autoware_data/maps/sample-map-planning；模型与其余数据位于 ~/autoware_data
-  - 节点图可用 ros2_graph / rqt 查看；启动前务必 source 对应工作空间
+  - 三配置：planning_simulator（RViz 规划仿真，sample-map-planning）、logging_simulator（Rosbag 回放，sample-map-rosbag）、e2e_simulator（AWSIM/CARLA 等数字孪生）；最终都进入 autoware.launch.xml
+  - autoware.launch.xml：launch_vehicle/system/map/sensing/sensing_driver/localization/perception/planning/control/api 默认全 true；本身只直接启动 RViz 与共享点云容器；Vehicle 直接包含 vehicle.launch.xml，其余经 component_<name>.launch.xml，System/API 用 tier4_*_launch
+  - Vehicle：vehicle_model 选 `<vehicle_model>_launch`；vehicle.launch.xml 启动 robot_state_publisher，launch_vehicle_interface=true 时包含 vehicle_interface.launch.xml；传入传感器标定 config 与 raw_vehicle_cmd_converter 参数
+  - Sensor kit：sensor_model 选 `<sensor_model>_launch`，component_sensing 在 /sensing 命名空间包含 sensing.launch.xml；launch_sensing_driver 作为 launch_driver 控制驱动（关驱动仍跑预处理）；复用 autoware_sensor_driver_launch 与 autoware_sensing_launch；0.53.0 套件无雷达
+  - Map：map_path + pointcloud_map_file（默认 pointcloud_map.pcd）/ lanelet2_map_file（默认 lanelet2_map.osm）+ metadata + map_projector_info.yaml；5 个开关 use_pointcloud_map/use_lanelet2_map/use_map_tf_generator/use_map_hash_generator/use_map_projection 默认 true；地图节点为独立进程
+  - Localization：pose_source 默认 ndt（可选 yabloc/eagleye/artag/lidar-marker，多选下划线连接并用 arbiter）；twist_source 默认 gyro_odom（或 eagleye）；input_pointcloud 默认 /sensing/lidar/concatenated/pointcloud；gnss_enabled 默认 true；非 NDT 定位需同步调整默认诊断图
+  - Perception：无 perception_mode 参数；默认 LiDAR-only（object_recognition_lidar.launch.xml）；component_traffic_light 独立；traffic_light_recognition/use_high_accuracy_detection 默认 true；data_path 默认 $(env HOME)/autoware_data/ml_models
+  - Planning/Control/System：planning_setting rule_based/diffusion_planner；planning_module_preset/control_module_preset 默认 default；lateral_controller_mode mpc/pure_pursuit；control 两容器 control_container/control_check_container；system_run_mode online/logging_simulation/planning_simulation；system 参数路径在 tier4_system_component.launch.xml 固定不可命令行覆盖
+  - 运行：source 工作空间 → launch → GNSS 或 2D Pose Estimate 初始化位姿 → 2D Goal Pose 设目标 → AutowareStatePanel AUTO 或 AD API /api/operation_mode/change_to_autonomous
+  - 节点图：官方 node diagram 只是默认规则栈概览；实际运行用 rqt_graph；或用 autoware_system_designer 构建 autoware_sample_designs 后打开 install/systems.html
 - 前置：A1 架构总览（/architecture/）；A6 接口设计（/architecture/interfaces）
 - 官方引用：
   - https://docs.autoware.org/main/design/autoware-architecture-v1/node-diagram/
   - https://docs.autoware.org/main/tutorials/integrating-autoware/launch-autoware/
+  - https://docs.autoware.org/main/tutorials/integrating-autoware/launch-autoware/vehicle/
+  - https://docs.autoware.org/main/tutorials/integrating-autoware/launch-autoware/sensing/
+  - https://docs.autoware.org/main/tutorials/integrating-autoware/launch-autoware/map/
+  - https://docs.autoware.org/main/tutorials/integrating-autoware/launch-autoware/localization/
+  - https://docs.autoware.org/main/tutorials/integrating-autoware/launch-autoware/perception/
+  - https://docs.autoware.org/main/tutorials/integrating-autoware/launch-autoware/planning/
+  - https://docs.autoware.org/main/tutorials/integrating-autoware/launch-autoware/control/
+  - https://docs.autoware.org/main/tutorials/integrating-autoware/launch-autoware/system/
 
 ### 安装（Installation，6 页）
 
