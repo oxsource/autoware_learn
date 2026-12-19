@@ -45,7 +45,7 @@ description: Microautonomy、组件接口与 AD API、Core / Universe / Index �
 |---|---|
 | 收益 | **复用**成熟模块，只定制独有的部分；**渐进演进**，逐个模块替换升级；围绕稳定接口**协作**，第三方便于贡献可插拔组件 |
 | 代价 | 模块化会增加数据路径与计算开销，牺牲部分端到端性能；官方强调应优先保证**可预测的时延**，并借助实时性技术缓解开销 |
-| 边界 | 模块之间靠接口协作：内部是**组件接口**，对外是 **AD API**；更细的接口分类见下节与 接口设计（整理中） |
+| 边界 | 模块之间靠接口协作：内部是**组件接口**，对外是 **AD API**；更细的接口分类见下节与 [接口设计](/architecture/interfaces) |
 
 > 学习提醒：microautonomy 不是“随便换代码”。可替换的前提是接口稳定、数据约定清楚；否则换掉一个组件往往会把下游一起拖垮。
 
@@ -66,7 +66,7 @@ description: Microautonomy、组件接口与 AD API、Core / Universe / Index �
 - **命名规则目前不完全对称**：现有组件接口形如 `/<component>/<interface>`；AD API 以 `/api` 开头。设计文档提出的 `/<component>/api/<interface>` 约定目前只有 AD API 按 `/api` 形式使用，尚无组件接口采用 `/<component>/api/` 形式。
 - **AD API 不覆盖安全**（官方非目标）：应用侧仍需结合其他可靠机制保障整体安全。
 
-> 更完整的命名约定、四种通信方式与 QoS 对照见 接口设计（整理中）；本页先建立“对外 AD API、对内组件接口、组件内部才用局部接口”的边界感。
+> 更完整的命名约定、四种通信方式与 QoS 对照见[接口设计](/architecture/interfaces)；本页先建立“对外 AD API、对内组件接口、组件内部才用局部接口”的边界感。
 
 ## 3. 仓库演进：为什么会是 Core / Universe / Index
 
@@ -279,7 +279,8 @@ Autoware 使用语义化版本（SemVer），近期大约每 2–3 个月发布�
 - [架构 2.0：生成器—选择器](/architecture/architecture-v2)
 - [组件栈（上）：传感、地图、定位、感知](/architecture/components-environment)
 - [组件栈（下）：规划、控制、车辆接口](/architecture/components-planning)
-- 延伸阅读（整理中）：接口设计、启动与运行架构、安装总览、源码安装、Docker 安装
+- [接口设计](/architecture/interfaces)
+- 延伸阅读（整理中）：启动与运行架构、安装总览、源码安装、Docker 安装
 
 ## 原始文档引用
 

@@ -43,7 +43,8 @@ export default defineConfig({
             { text: '核心概念与仓库模型', link: '/architecture/concepts-repos' },
             { text: '架构 2.0：生成器—选择器', link: '/architecture/architecture-v2' },
             { text: '组件栈（上）：传感、地图、定位、感知', link: '/architecture/components-environment' },
-            { text: '组件栈（下）：规划、控制、车辆接口', link: '/architecture/components-planning' }
+            { text: '组件栈（下）：规划、控制、车辆接口', link: '/architecture/components-planning' },
+            { text: '接口设计', link: '/architecture/interfaces' }
           ]
         }
       ]

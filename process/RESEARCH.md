@@ -3,7 +3,7 @@
 > 本文件是学习手册的研究/整理草稿，统一汇总散落的研究要点，**不随站点构建进入 `dist/`**。
 > - 官方文档基线：`autoware-documentation` `main` @ `61389adf4fdea0545d77d3b02f668a39f91d351c`（2026-12-17 提交，2026-12-18 快照）
 > - 主线版本：Autoware 2.0.0（Core 1.10.0 / Universe 0.53.1）
-> - 正式页面：`docs/` 仅保留已完成并发布的页面（目前为首页 `/`、架构总览 `/architecture/`、核心概念与仓库模型 `/architecture/concepts-repos`、架构 2.0：生成器—选择器 `/architecture/architecture-v2`、组件栈（上）`/architecture/components-environment` 与组件栈（下）`/architecture/components-planning`）
+> - 正式页面：`docs/` 仅保留已完成并发布的页面（目前为首页 `/` 及架构设计 A1–A6：`/architecture/`、`/architecture/concepts-repos`、`/architecture/architecture-v2`、`/architecture/components-environment`、`/architecture/components-planning`、`/architecture/interfaces`）
 > - 附件目录：`docs/public/<模块>/`；构建后对应 `dist/<模块>/`
 > - 研究过程文档：`process/PLAN.md`、`process/TASK.md`、本文件；均不进入 `docs/` 与 `dist/`
 
@@ -312,17 +312,26 @@ Autoware 如何拆分模块、组织仓库与定义接口：先看清全景。
 #### A6 接口设计（Interface Design）
 
 - 路径：`/architecture/interfaces`
-- 状态：研究中
-- 一句话定位：三类接口划分边界，四种通信方式落到 ROS 2 的 Service 与 Topic。
+- 状态：已发布
+- 一句话定位：接口决定 Autoware 的边界：对外用 AD API，组件之间用组件接口，组件内部用局部接口；每种接口再按行为选择四种通信方式。
 - 本节精要 / 研究要点：
-  - 三类接口：AD API（应用 ↔ Autoware）、组件接口（组件之间）、局部接口（组件内部）
-  - 四种通信方式：Function Call（Service）、Notification（reliable + transient_local Topic）、Reliable Stream、Realtime Stream
-  - 命名约定：组件接口采用 `/<component>/<interface>`；AD API 采用 `/api/...`（规范建议 `/<component>/api/...`）
-  - 功能调用使用统一 ResponseStatus；数据结构约定避免跨接口共享内部类型
+  - 三类接口：AD API 面向外部应用（长期稳定）；组件接口连接内部组件（中期稳定）；局部接口留在组件内部（随实现调整）；AD API 实现本身也是组件；组件接口是规范不含实现
+  - 四种通信方式：Function Call（Service / HTTP）、Notification（reliable + transient_local Topic / MQTT QoS=2, retain）、Reliable Stream（reliable + volatile / MQTT QoS=2）、Realtime Stream（best_effort + volatile / MQTT QoS=0）
+  - 命名：当前组件接口 `/<component>/<interface>`、AD API 以 `/api` 开头；设计文档约定 `/<component>/api/<interface>`（AD API 省略组件名）；目前只有 AD API 遵循，尚无组件接口使用 `/<component>/api/`；`api` 命名空间仅限 AD API/组件接口
+  - 数据约定：不在 AD API 之间共享类型除非显然相同；不在 AD API 中使用实现相关类型/组件接口类型；ROS 2 常量代替枚举；不使用默认值表示未赋值；明确时间戳与 Header；Function Call 使用统一 ResponseStatus（字段 status）
+  - 行为限制：Service 写明响应时间/前后置条件/执行顺序/并发；Topic 写明延迟范围/频率范围/默认频率；Topic 可 rosbag 记录，Service 用 logger/包装记录
+  - 规范与版本：`autoware_adapi_specs` 与 `autoware_component_interface_specs`（manifest JSON）；Autoware 2.0.0 的 AD API 接口版本 1.9.1；组件接口当前均 0.1.0（0.x 仍可变）；AD API 未知版本在主版本相同（不含主版本 0）时视为可用；AD API 不覆盖安全
+  - 跨边界示例：FMS/HMI → `/api/routing/set_route`（AD API Function Call）→ `autoware_default_adapi` → `/planning/set_lanelet_route`（组件接口 Service）→ `/planning/trajectory`（可靠流）→ Control
+  - 当前组件接口清单所有 Topic 使用 reliable；Realtime Stream 的 best_effort 仅为通信方式选项，具体以规范为准
 - 前置：A1 架构总览（/architecture/）；A2 核心概念与仓库模型（/architecture/concepts-repos）
 - 官方引用：
   - https://docs.autoware.org/main/design/autoware-architecture-v1/interfaces/
   - https://docs.autoware.org/main/design/autoware-architecture-v1/interfaces/components/
+  - https://docs.autoware.org/main/design/autoware-architecture-v1/interfaces/ad-api/
+  - https://docs.autoware.org/main/design/autoware-architecture-v1/interfaces/ad-api/list/
+  - https://docs.autoware.org/main/design/autoware-architecture-v1/interfaces/components/vehicle-interface/
+  - https://github.com/autowarefoundation/autoware_core/tree/1.10.0/common/autoware_component_interface_specs
+  - https://github.com/autowarefoundation/autoware_core/tree/1.10.0/api/autoware_adapi_specs
 
 #### A7 启动与运行架构（Launch & Runtime）
 

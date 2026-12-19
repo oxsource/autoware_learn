@@ -45,7 +45,7 @@ description: Autoware 架构 1.0 前四个组件：Sensing 输入与预处理、
 | **Localization** | 估计自车位姿、速度与加速度 | `/localization/kinematic_state`、`/localization/acceleration`、`map → base_link` tf | Planning、Control、Perception |
 | **Perception** | 识别动态目标、障碍物、盲区与红绿灯 | `PredictedObjects`、障碍物点云、`OccupancyGrid`、红绿灯状态 | Planning（部分信息也给 AD API 与评估工具） |
 
-> 前四栈的共同目标：把“车在哪里、周围有什么、哪里能走、红灯还是绿灯”变成 Planning 可以直接消费的 ROS 2 消息。各组件之间的接口细节见 接口设计（整理中）。
+> 前四栈的共同目标：把“车在哪里、周围有什么、哪里能走、红灯还是绿灯”变成 Planning 可以直接消费的 ROS 2 消息。各组件之间的接口细节见[接口设计](/architecture/interfaces)。
 
 点击下方任一栈，查看默认配置下的输入、输出与职责（默认展开 Sensing）：
 
@@ -342,7 +342,8 @@ Perception 基于 Sensing 提供的数据识别周围环境，为 Planning 提�
 - [架构 2.0：生成器—选择器](/architecture/architecture-v2)
 - 本页：组件栈（上）：传感、地图、定位、感知
 - [组件栈（下）：规划、控制、车辆接口](/architecture/components-planning)
-- 延伸阅读（整理中）：接口设计、启动与运行架构、安装总览、规划仿真主流程、建图与地图、开发与调试技巧
+- [接口设计](/architecture/interfaces)
+- 延伸阅读（整理中）：启动与运行架构、安装总览、规划仿真主流程、建图与地图、开发与调试技巧
 
 ## 原始文档引用
 

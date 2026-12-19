@@ -39,9 +39,9 @@
 ### 当前状态
 
 - **当前阶段**：M2 内容与组件（进行中）
-- **当前任务**：`A6` 接口设计（下一步立即执行）
-- **下一步顺序**：`A6` → `A7` → 2B 安装（`I1` 起）
-- **已完成里程碑**：M0（基线冻结）、M1（地基可预览，4 个基础组件 + 41 路由占位，验收记录见第 8 节）；M2 已完成 `H1`、`A1`、`A2`、`A3`、`A4`、`A5`、`CA1`、`CA2`、`CA3`、`CA4`、`CA5`、`CA6`
+- **当前任务**：`A7` 启动与运行架构（下一步立即执行）
+- **下一步顺序**：`A7` → 2B 安装（`I1` 起）
+- **已完成里程碑**：M0（基线冻结）、M1（地基可预览，4 个基础组件 + 41 路由占位，验收记录见第 8 节）；M2 已完成 `H1`、`A1`、`A2`、`A3`、`A4`、`A5`、`A6`、`CA1`、`CA2`、`CA3`、`CA4`、`CA5`、`CA6`
 - **目录策略**：正式页面在 `docs/`（当前仅首页与 `/architecture/`）；研究单文件 `process/RESEARCH.md`；过程文档 `process/`；附件 `docs/public/<模块>/` → `dist/<模块>/`
 - **已冻结基线**：`autoware-documentation` `main` @ `61389adf4fdea0545d77d3b02f668a39f91d351c`（2026-12-17 提交，2026-12-18 快照）/ Autoware 2.0.0
 - **必需口径速记**：
@@ -67,11 +67,11 @@
 |---|---:|---:|---:|---:|---|
 | M0 方案冻结与基线 | 4 | 4 | 0 | 0 | `[x]` 已完成 |
 | M1 地基可预览 | 16 | 16 | 0 | 0 | `[x]` 已完成 |
-| M2 内容与组件 | 67 | 12 | 0 | 55 | `[~]` 进行中 |
+| M2 内容与组件 | 67 | 13 | 0 | 54 | `[~]` 进行中 |
 | M3 部署与最终验收 | 10 | 0 | 0 | 10 | `[ ]` 待办 |
-| **合计** | **97** | **32** | **0** | **65** | — |
+| **合计** | **97** | **33** | **0** | **64** | — |
 
-交付物进度：正式页面 6/41（`H1`、`A1`、`A2`、`A3`、`A4`、`A5` 已发布；其余 35 页研究要点合并至 `process/RESEARCH.md`，不生成占位 md）；交互组件完整度 7/23（`HomeLanding`、`ArchLayers`、`RepoLayers`、`GeneratorSelector`、`ComponentFlow`、`InterfaceMatrix`、`LaunchArchitecture` 完整；`PageIndex`、`KnowledgeGraph` 暂未启用；`InterfaceMatrix` 待 A6、`LaunchArchitecture` 待 A7/S5 页面接入）；附件目录：7 个模块已在 `docs/public/<模块>/` 预留并映射到 `dist/<模块>/`；部署文件 0/4；README 0/1。
+交付物进度：正式页面 7/41（`H1`、`A1`–`A6` 已发布；其余 34 页研究要点合并至 `process/RESEARCH.md`，不生成占位 md）；交互组件完整度 7/23（`HomeLanding`、`ArchLayers`、`RepoLayers`、`GeneratorSelector`、`ComponentFlow`、`InterfaceMatrix`、`LaunchArchitecture` 完整；`PageIndex`、`KnowledgeGraph` 暂未启用；`InterfaceMatrix` 已接入 A6，`LaunchArchitecture` 待 A7/S5 页面接入）；附件目录：7 个模块已在 `docs/public/<模块>/` 预留并映射到 `dist/<模块>/`；部署文件 0/4；README 0/1。
 
 ---
 
@@ -126,7 +126,7 @@
 | A3 | 架构 2.0：生成器—选择器 | `/architecture/architecture-v2` | 固定管线 vs generator–selector、`planning_setting`、Selector 未启用、Diffusion Planner、AI 模型 | M1-16 | `[x]` |
 | A4 | 组件栈（上） | `/architecture/components-environment` | Sensing / Map / Localization / Perception 输入输出与目录结构 | M1-16 | `[x]` |
 | A5 | 组件栈（下） | `/architecture/components-planning` | Planning / Control / Vehicle interface、MRM、command gate、operation mode | M1-16 | `[x]` |
-| A6 | 接口设计 | `/architecture/interfaces` | 三类接口、四种通信方式与 ROS 映射、命名/数据结构约定、版本兼容 | M1-16 | `[ ]` |
+| A6 | 接口设计 | `/architecture/interfaces` | 三类接口、四种通信方式与 ROS 映射、命名/数据结构约定、版本兼容 | M1-16 | `[x]` |
 | A7 | 启动与运行架构 | `/architecture/launch-runtime` | `autoware_launch` 三配置、sensor kit/vehicle launch、地图目录、节点图入口 | M1-16 | `[ ]` |
 | CA1 | `ArchLayers` 完整 | `theme/components/ArchLayers.vue` | 七栈交互分层与 2.0 标注完善，A1/A4/A5 复用 | M1-16 | `[x]` |
 | CA2 | `RepoLayers` | `theme/components/RepoLayers.vue` | Core/Universe/Index 嵌套层与仓库依赖图 | M1-16 | `[x]` |
@@ -301,3 +301,4 @@
 | 2026-12-19 | 完成 M2-CA4 `ComponentFlow`：抽取共享七栈数据 `data/stacks.ts`（ArchLayers 与 ComponentFlow 共用）；实现可点击七栈拓扑（Sensing → 并行 Map/Localization/Perception → Planning → Control → Vehicle Interface）、详情面板（概述、输入/输出、要点、页面与 A3 链接）、`initial` 属性、方向键/Home/End 与 ARIA tablist/tabpanel；替换 A4/A5 旧静态 `.env-flow`/`.cmd-chain` 图示并移除对应 CSS；注册主题组件；构建与桌面/手机截图验证通过 |
 | 2026-12-19 | 完成 M2-CA5 `InterfaceMatrix`：三类接口 × 四种通信方式可点击矩阵，展示每格示例与详情（接口边界、稳定周期、ROS 2 映射/可选实现、行为约束、命名示例）；附当前命名与设计约定的对照及符合/不符合示例；支持 `initialType`/`initialMethod` 与 `aria-pressed`；注册主题组件，使用临时预览页完成桌面/手机验证后移除预览页；待 A6 页面接入 |
 | 2026-12-19 | 完成 M2-CA6 `LaunchArchitecture`：三种启动配置（planning/logging/e2e simulator）切换及示例命令；启动装配树（启动文件 → autoware.launch.xml → Vehicle/Sensor kit/Map/Components 四分支）与参数开关、sensor kit/vehicle launch、组件 config 包和 `data_path` 说明；支持 `initialMode`/`initialBranch`、方向键/Home/End 与 `aria-pressed`；注册主题组件，使用临时预览页完成桌面/手机验证后移除预览页；待 A7/S5 页面接入 |
+| 2026-12-19 | 完成 M2-A6 接口设计：交付 `/architecture/interfaces`；覆盖三类接口边界（AD API/组件接口/局部接口）、`InterfaceMatrix` 接入、四种通信方式与 ROS/MQTT 映射、命名现状与设计约定对照、数据类型/常量/时间戳/ResponseStatus 约定、Service/Topic 行为限制与日志、跨边界调用示例（`/api/routing/set_route` → `/planning/set_lanelet_route` → `/planning/trajectory`）、规范包（AD API 1.9.1、组件接口 0.1.0）与版本兼容、常见误区；已加入侧边栏/首页发布集并更新 A1–A5 链接；构建与桌面/手机截图验证通过 |

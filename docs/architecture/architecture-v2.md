@@ -251,7 +251,8 @@ Generator–Selector 迁移本身的进度也可以从发布状态看出：
 - 本页：架构 2.0：生成器—选择器
 - [组件栈（上）：传感、地图、定位、感知](/architecture/components-environment)
 - [组件栈（下）：规划、控制、车辆接口](/architecture/components-planning)
-- 延伸阅读（整理中）：接口设计、启动与运行架构、规划仿真主流程、实车集成与地图、模型训练与部署
+- [接口设计](/architecture/interfaces)
+- 延伸阅读（整理中）：启动与运行架构、规划仿真主流程、实车集成与地图、模型训练与部署
 
 ## 原始文档引用
 
