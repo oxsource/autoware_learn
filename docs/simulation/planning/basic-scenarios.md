@@ -33,12 +33,9 @@ description: Autoware 2.0.0 规划仿真基础场景：泊车（LaneDriving → 
 
 ## 1. 场景与地图速查
 
-| 场景 | 使用地图 | 关键规划模块 | 触发条件 / 操作要点 |
-|---|---|---|---|
-| [泊车 Parking](#_2-泊车-parking) | `sample-map-planning` | `autoware_scenario_selector` + `autoware_freespace_planner`（hybrid A*） | 起点在停车场旁车道；`G` 设在停车位并指定朝向；`Auto` 后车辆进停车场停下并切换 `Parking` |
-| [靠边驶出 Pull out](#_3-2-pull-out-靠边驶出) | `sample-map-planning` | `start planner`（behavior path planner） | 初始位姿在路肩并朝车道方向；目标在车道前方；`Auto` |
-| [靠边停车 Pull over](#_3-3-pull-over-靠边停车) | `sample-map-planning` | `goal planner`（behavior path planner） | 初始位姿在路肩前的车道；目标在路肩；按需用 `R` 设置可移动粗目标 |
-| [变道 Lane change](#_4-变道-lane-change) | `nishishinjuku_autoware_map` | 行为路径规划器（按规划路径执行） | 下载/解压 Nishishinjuku 地图；初始与目标位姿放在相邻车道；`Auto` |
+点击卡片查看每个场景的操作步骤与要点；切换顶部页签可查看进阶场景：
+
+<ScenarioCards initial-group="basic" />
 
 ## 2. 泊车（Parking）
 

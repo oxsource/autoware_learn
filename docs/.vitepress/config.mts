@@ -33,7 +33,8 @@ export default defineConfig({
       { text: '首页', link: '/' },
       { text: '架构设计', link: '/architecture/', activeMatch: '^/architecture/' },
       { text: '安装', link: '/installation/', activeMatch: '^/installation/' },
-      { text: '仿真', link: '/simulation/', activeMatch: '^/simulation/' }
+      { text: '仿真', link: '/simulation/', activeMatch: '^/simulation/' },
+      { text: '教程', link: '/tutorials/', activeMatch: '^/tutorials/' }
     ],
 
     sidebar: {
@@ -76,6 +77,18 @@ export default defineConfig({
             { text: 'Rosbag 回放仿真', link: '/simulation/rosbag-replay' },
             { text: '数字孪生仿真：AWSIM', link: '/simulation/awsim' },
             { text: '场景仿真与评测（延伸）', link: '/simulation/scenario-eval' }
+          ]
+        }
+      ],
+      '/tutorials/': [
+        {
+          text: '四、教程',
+          items: [
+            { text: '教程总览与阅读地图', link: '/tutorials/' },
+            { text: '实车集成：总体流程与仓库', link: '/tutorials/integration/overview' },
+            { text: '实车集成：车辆/传感器模型与标定', link: '/tutorials/integration/vehicle-sensor' },
+            { text: '实车集成：车辆接口', link: '/tutorials/integration/vehicle-interface' },
+            { text: '实车集成：建图与地图', link: '/tutorials/integration/maps' }
           ]
         }
       ]

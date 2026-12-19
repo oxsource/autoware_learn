@@ -3,7 +3,7 @@
 > 本文件是学习手册的研究/整理草稿，统一汇总散落的研究要点，**不随站点构建进入 `dist/`**。
 > - 官方文档基线：`autoware-documentation` `main` @ `61389adf4fdea0545d77d3b02f668a39f91d351c`（2026-12-17 提交，2026-12-18 快照）
 > - 主线版本：Autoware 2.0.0（Core 1.10.0 / Universe 0.53.1）
-> - 正式页面：`docs/` 仅保留已完成并发布的页面（目前为首页 `/`、架构设计 A1–A7（7/7）、安装 I1–I6（6/6）与仿真 S1–S8（8/8）：`/simulation/` 及 `/simulation/planning/lane-driving`、`/simulation/planning/basic-scenarios`、`/simulation/planning/advanced-scenarios`、`/simulation/launch-gui`、`/simulation/rosbag-replay`、`/simulation/awsim`、`/simulation/scenario-eval`）
+> - 正式页面：`docs/` 仅保留已完成并发布的页面（目前为首页 `/`、架构设计 A1–A7（7/7）、安装 I1–I6（6/6）、仿真 S1–S8（8/8）与教程 T1–T5（5/8）：`/tutorials/` 及 `/tutorials/integration/overview`、`/tutorials/integration/vehicle-sensor`、`/tutorials/integration/vehicle-interface`、`/tutorials/integration/maps`）
 > - 附件目录：`docs/public/<模块>/`；构建后对应 `dist/<模块>/`
 > - 研究过程文档：`process/PLAN.md`、`process/TASK.md`、本文件；均不进入 `docs/` 与 `dist/`
 
@@ -679,59 +679,78 @@ Docker、源码、Core 三条路线，以及数据与模型的准备。
 #### T1 教程总览与阅读地图（Tutorials Overview）
 
 - 路径：`/tutorials/`
-- 状态：研究中
-- 一句话定位：教程三部分与实车集成 8 步全流程：知道先看哪篇、按什么顺序看。
+- 状态：已发布
+- 一句话定位：官方教程三部分与实车集成 8 步全流程阅读地图：知道先看哪篇、按什么顺序看。
 - 本节精要 / 研究要点：
-  - 教程三部分：Integrating Autoware（实车集成 8 步）、Training ML models（模型训练与部署）、Others（开发/调试/评测）
-  - 前置假设：已安装 Autoware 并跑过仿真；否则先回到安装与仿真页面
-  - 实车集成主线：建仓库 → 车辆/传感器模型 → 车辆接口 → 建图 → 启动 → 调参评测 → AWSIM → 传感器
-  - 按目标选读：实车集成按 8 步顺序；模型训练与开发调试可独立选读
+  - 官方教程三部分：Integrating Autoware（实车集成 8 步）、Training machine learning models（模型训练与部署）、Others（开发/运行调试/评测研究短文）
+  - 前置假设：已安装 Autoware 并在仿真中运行过；否则回到安装与仿真。T1 给出前置能力表（安装、数据/模型、规划仿真、launch 参数、网络）
+  - 实车集成 8 步：① 创建元仓库与描述包 ② 车辆/传感器模型与标定 ③ 车辆接口 ④ 地图 ⑤ 启动 Autoware ⑥ 调参与性能评测 ⑦ AWSIM 集成车辆 ⑧ 集成额外传感器（如相机）；本批发布 T2–T5 对应前 4 步，T6–T8 后续
+  - 按目标选读：实车集成按 8 步顺序；模型训练/开发调试评测可独立选读；先验证描述包用样例地图跑规划仿真，再做地图与线控
+  - 准备清单：计算平台、线控（Type A/B）、LiDAR/IMU/相机/GNSS、标定数据、网络/时钟、测试计划（规划仿真→自有地图→AWSIM→封闭场地）、fork 与 .repos 版本管理
+  - 坑：没跑过仿真就上实车；跳步；2.0.0 仍找独立 sample_vehicle_launch/individual_params；跳过标定/地图调参
 - 前置：S1 仿真总览与选型（/simulation/）
 - 官方引用：
   - https://docs.autoware.org/main/tutorials/
   - https://docs.autoware.org/main/tutorials/integrating-autoware/overview/
+  - https://docs.autoware.org/main/tutorials/integrating-autoware/creating-your-autoware-repositories/creating-autoware-repositories/
 
 #### T2 实车集成：总体流程与仓库（Integration: Overview & Repositories）
 
 - 路径：`/tutorials/integration/overview`
-- 状态：研究中
-- 一句话定位：实车集成第 1 步：准备硬件、创建 Autoware 元仓库并适配自己的车辆/传感器 launch。
+- 状态：已发布
+- 一句话定位：实车集成第 1 步：准备硬件，fork autoware 与 autoware_launch，创建自己的车辆/传感器描述包并加入 .repos，先在规划仿真验证。
 - 本节精要 / 研究要点：
-  - 前置硬件：满足安装要求的车载计算机 + 线控接口 + LiDAR（IMU、相机、GNSS 可选）
-  - 创建自己的 Autoware 元仓库，并准备 YOUR_VEHICLE_launch / YOUR_SENSOR_KIT_launch 等描述包
-  - Autoware 2.0.0 中 sample vehicle/sensor kit 位于 autoware_launch 仓库；复制示例后适配你的 fork
-  - 更新 repositories/autoware.repos 指向你的 fork，并先验证 planning simulator 能加载你的车辆与传感包
+  - 硬件前置：满足安装要求的车载计算机 + 线控接口 + LiDAR；IMU/相机/GNSS 可选
+  - 元仓库：fork autowarefoundation/autoware 后克隆（多车可加 `.vehicle_A` 后缀）；`.repos` 管理子仓库与版本，vcs import + colcon build；自定义包也要通过 `.repos` 或工作空间纳入管理
+  - 2.0.0 包位置：样例车辆/传感器包在 `autoware_launch` 仓库的 `vehicle/sample_vehicle_launch` 与 `sensor_kit/sample_sensor_kit_launch`；旧独立 sample_vehicle_launch/sample_sensor_kit_launch/autoware_individual_params 已归档；需 fork autoware_launch 并复制为 YOUR_VEHICLE_launch、YOUR_SENSOR_KIT_launch（含 description 与 launch 包，重命名 package.xml 与 CMakeLists project）
+  - 包名规则：`vehicle_model:=YOUR_VEHICLE` 加载 `YOUR_VEHICLE_description` 与 `YOUR_VEHICLE_launch`；`sensor_model:=YOUR_SENSOR_KIT` 加载 `YOUR_SENSOR_KIT_description` 与 `YOUR_SENSOR_KIT_launch`（即 `<value>_description`/`<value>_launch`，样例 sample_vehicle）；独立仓库需另加 `.repos`
+  - 修改 `repositories/autoware.repos` 的 `launcher/autoware_launch` url/version 指向 fork；示例 diff；`mkdir -p src; vcs import src < repositories/autoware.repos; colcon build --symlink-install --cmake-args -DCMAKE_BUILD_TYPE=Release`；可 `--packages-up-to` 只构建描述/启动包
+  - 首次验证：用 `planning_simulator.launch.xml vehicle_model:=YOUR_VEHICLE sensor_model:=YOUR_SENSOR_KIT map_path:=...`（可先用 sample-map-planning）跑 P/G/Auto
+  - 后续概览：车辆接口两职责；地图 PCD+OSM+投影；autoware.launch.xml 启动 + P/G 设置 + AutowareStatePanel AUTO 或 `/api/operation_mode/change_to_autonomous` 服务；max_vel 默认 4.17 m/s（15 km/h）；验收清单与坑（规划仿真不启动车辆接口；vehicle_id 不再选标定）
 - 前置：T1 教程总览与阅读地图（/tutorials/）
 - 官方引用：
   - https://docs.autoware.org/main/tutorials/integrating-autoware/overview/
   - https://docs.autoware.org/main/tutorials/integrating-autoware/creating-your-autoware-repositories/creating-autoware-repositories/
+  - https://docs.autoware.org/main/tutorials/integrating-autoware/launch-autoware/
 
 #### T3 实车集成：车辆/传感器模型与标定（Integration: Vehicle & Sensor Models）
 
 - 路径：`/tutorials/integration/vehicle-sensor`
-- 状态：研究中
-- 一句话定位：描述车辆几何与传感器安装位置，并完成内参、外参与多传感器标定。
+- 状态：已发布
+- 一句话定位：描述车辆几何与 3D 模型、传感器安装与内外参，按顺序完成手动初值、地面-LiDAR、LiDAR-LiDAR、相机内参、LiDAR-相机与 LiDAR-IMU 标定。
 - 本节精要 / 研究要点：
-  - 车辆模型描述尺寸与运动学参数（如轴距、轮距、车辆轮廓），用于控制与规划适配
-  - 传感器模型包含 URDF 与内参/外参；extrinsic 需要提前标定
-  - 标定类型：相机内参、外参、LiDAR-Camera、LiDAR-IMU、LiDAR-LiDAR、地面 LiDAR 标定
-  - 把标定结果写入 individual params 与 sensor description 后再启动验证
+  - 车辆包：`YOUR_VEHICLE_description`（config/mirror.param.yaml、simulator_model.param.yaml、vehicle_info.param.yaml；mesh；urdf/vehicle.xacro）与 `YOUR_VEHICLE_launch`（vehicle_interface.launch.xml）；包名规则 `<vehicle_model>_description/_launch`
+  - vehicle_info 参数：wheel_radius 0.383、wheel_width 0.235、wheel_base 2.79、wheel_tread 1.64、front/rear overhang 1.0/1.1、left/right overhang 0.128、vehicle_height 2.5、max_steer_angle 0.70（样例）；mirror 参数 min/max lateral（右为负，样例 ±1.4）用于 CropBox，无后视镜置 0；simulator_model 配置 simple planning sim 的模型/噪声/延迟/限值
+  - 传感器包：`YOUR_SENSOR_KIT_description`（config/imu_corrector.param.yaml、sensor_kit_calibration.yaml、sensors_calibration.yaml；urdf/sensor_kit.xacro、sensors.xacro）与 `YOUR_SENSOR_KIT_launch`（config/concatenate_and_time_sync_node.param.yaml、crop_box_filter_*.yaml 等；launch/camera、gnss、imu、lidar、sensing）
+  - 2.0.0 标定变化：不再使用 individual_params（仓库归档）；config_dir = `<sensor_model>_description/config`；sensors_calibration（base_link→sensor_kit_base_link/直接挂载传感器）、sensor_kit_calibration（sensor_kit_base_link→各传感器）、imu_corrector；旧包迁移步骤（复制、grep individual_params、改 launch 路径、移除依赖、重建）；多车用独立 sensor model，vehicle_id 仅用于接口/控制参数
+  - 共享 launch：autoware_sensor_driver_launch（Nebula 驱动：velodyne/robosense/hesai 等）与 autoware_sensing_launch（点云预处理/拼接）；base_link 在后轴中心地面投影，sensor_kit_base_link 通常主 LiDAR 底部；x,y,z,roll,pitch,yaw 格式
+  - LiDAR 管线：每组 pointcloud_container + 驱动 + pointcloud_preprocessor_cpu；raw_ex→before_sync；target_container 与命名空间一致；拼接 `pointcloud_concatenation_cpu.launch.xml` → `/sensing/lidar/concatenated/pointcloud`；concatenate param input_topics/offsets/noise 数量一致；generate_crop_box_params.py 从 vehicle_info/mirror 生成 CropBox 参数；可替换预处理节点
+  - 相机：驱动放 src/sensor_component/external 并加入 .repos；sample sensing 默认不 include camera.launch.xml；默认话题 `/sensing/camera/cameraN/image_rect_color` 与 `camera_info`；需要去畸变，否则 image_proc RectifyNode；加入 package.xml exec_depend 并单独 launch 验证
+  - GNSS/IMU：gnss_poser 需 NavSatFix（frame 与标定一致）+ GnssInsOrientationStamped（如 /autoware_orientation）；gnss.launch.xml 添加驱动分支与 navsatfix/orientation 参数；IMU 驱动与 imu_corrector/gyro_bias_estimator；速度转换默认 `/vehicle/status/velocity_status`，不同则改 input_vehicle_velocity_topic
+  - 标定矩阵：手动外参初值（当前 CalibrationTools 不再有旧 extrinsic_calibration_manager，tunable_static_tf_broadcaster 默认 COLCON_IGNORE；用 YAML+RViz）→ 地面-LiDAR（ground_plane_calibrator，仅 z/roll/pitch，需平地与全 LiDAR bag）→ LiDAR-LiDAR（mapping_based_calibrator 全位姿或 2D；初值/前5秒静止/去离群；AutoCore LL-Calib 可选）→ 相机内参（棋盘/圆点/AprilTag 板，需先于 LiDAR-相机）→ LiDAR-相机（交互式 interactive_camera_lidar_calibrator 或 tag PnP；需内参+初值；压缩图 use_compressed）→ LiDAR-IMU（OA-LICalib/LI-Calib，ROS1 Docker，6 轴充分运动 bag）→ Base-LiDAR/雷达-LiDAR/车辆标定（accel_brake_map_calibrator、steer_offset_estimator）
+  - 车辆构建/传感器构建 colcon --packages-up-to；标定后写回 config 重建/重启并 RViz 验证
 - 前置：T2 实车集成：总体流程与仓库（/tutorials/integration/overview）
 - 官方引用：
   - https://docs.autoware.org/main/tutorials/integrating-autoware/creating-vehicle-and-sensor-model/
-  - https://docs.autoware.org/main/tutorials/integrating-autoware/creating-vehicle-and-sensor-model/calibrating-sensors/
+  - https://docs.autoware.org/main/tutorials/integrating-autoware/creating-vehicle-and-sensor-model/creating-vehicle-model/
+  - https://docs.autoware.org/main/tutorials/integrating-autoware/creating-vehicle-and-sensor-model/creating-sensor-model/
   - https://docs.autoware.org/main/tutorials/integrating-autoware/creating-vehicle-and-sensor-model/creating-individual-params/
+  - https://docs.autoware.org/main/tutorials/integrating-autoware/creating-vehicle-and-sensor-model/calibrating-sensors/
 
 #### T4 实车集成：车辆接口（Integration: Vehicle Interface）
 
 - 路径：`/tutorials/integration/vehicle-interface`
-- 状态：研究中
-- 一句话定位：实现 vehicle_interface 包：把控制指令发给线控底盘，并把车辆状态回报给 Autoware。
+- 状态：已发布
+- 一句话定位：实现 vehicle_interface：把 Autoware 控制命令转为底盘格式并驱动车辆，把底盘状态解码为 Autoware 状态话题；含 Type A/B、Ackermann 与差速转换。
 - 本节精要 / 研究要点：
-  - vehicle_interface 包两个职责：接收 vehicle_cmd_gate 命令驱动车辆；向 Autoware 上报车辆状态
-  - 先遵循车辆接口设计规范，再按底盘类型选择 Ackermann 或差速运动学模型
-  - Ackermann 示例可参考官方 sample；差速车型参考 differential drive 定制指南
-  - 完成线控对接后，在仿真与实车验证控制模式切换和状态反馈
+  - 职责：命令转换（转向轮角/转速、速度/加速度/jerk、挡位、转向灯、双闪、紧急等）与状态回报（速度、转向、挡位、控制模式、灯光、电池等）
+  - Type A（目标转向+目标速度/加速度，线控底层闭环）vs Type B（油门/刹车、转向扭矩等广义执行命令，需要 raw_vehicle_cmd_converter + 油门/刹车图谱标定 + actuation_cmd/status）vs 混合（横/纵分开）；底层需支持挡位控制；CAN 可参考 ros2_socketcan
+  - 命令话题：control_cmd（autoware_control_msgs/Control）、gear_cmd、current_gate_mode（tier4_control_msgs/GateMode）、emergency_cmd（tier4_vehicle_msgs/VehicleEmergencyStamped）、turn_indicators_cmd、hazard_lights_cmd、actuation_cmd（Type B，tier4_vehicle_msgs/ActuationCommandStamped）
+  - 状态话题：control_mode（ControlModeReport）、gear_status（GearReport）、velocity_status（VelocityReport）、steering_status（SteeringReport）、turn_indicators_status、hazard_lights_status、battery_charge（tier4_vehicle_msgs/BatteryStatus）、actuation_status（Type B）；速度单位 m/s，sensing 的 vehicle_velocity_converter 默认读 velocity_status
+  - 实现：src/vehicle/external 下 `ros2 pkg create --build-type ament_cmake my_vehicle_interface`；src 中实现订阅/发布（骨架示例）；单位/符号/枚举转换、超时/看门狗/急停；创建接口 launch 后 include 到 YOUR_VEHICLE_launch/launch/vehicle_interface.launch.xml，tier4_vehicle_launch 传 vehicle_id/raw_vehicle_cmd_converter_param_path/initial_engage_state
+  - 构建 `colcon build --packages-select my_vehicle_interface YOUR_VEHICLE_launch YOUR_VEHICLE_description`；autoware.launch.xml 默认 launch_vehicle_interface=true；planning_simulator 默认不启动车辆接口（simple planning simulator 代替车辆，只用车辆描述）
+  - Ackermann：Control 字段 lateral.steering_tire_angle（逆时针为正）、steering_tire_rotation_rate/is_defined...；longitudinal velocity/acceleration/jerk/is_defined...；差速公式 ω=v·tanδ/L、v_l=v−lω/2、v_r=v+lω/2（官方 C++ 片段）；差速伪 wheel_base 建议等于 wheel_tread，过小驶出路径/过大过于保守；已知运动模型不兼容（freespace 泊车可能前进/后退而非原地旋转）
+  - 验证：话题 echo/hz 与单位枚举 → 控制模式/挡位 → 灯光/紧急 → 静态小转向/轻油门刹车方向与幅度 → 低速封闭场地闭环 → simulator_compatibility_test（gear/velocity/steering/turn/hazard，S7）
 - 前置：T2 实车集成：总体流程与仓库（/tutorials/integration/overview）
 - 官方引用：
   - https://docs.autoware.org/main/tutorials/integrating-autoware/creating-vehicle-interface-package/vehicle-interface/
@@ -742,20 +761,26 @@ Docker、源码、Core 三条路线，以及数据与模型的准备。
 #### T5 实车集成：建图与地图（Integration: Maps）
 
 - 路径：`/tutorials/integration/maps`
-- 状态：研究中
-- 一句话定位：准备点云地图、Lanelet2 矢量地图与投影信息：制作流程、工具与 SLAM 方案选择。
+- 状态：已发布
+- 一句话定位：制作并验证 map_path 所需点云地图、Lanelet2 矢量地图与投影信息：SLAM/预处理、Vector Map Builder 与 Lanelet2 元素、UTM→MGRS、SLAM 方案比较。
 - 本节精要 / 研究要点：
-  - Autoware 需要点云地图（PCD）、矢量地图（Lanelet2 .osm）与投影信息
-  - 点云地图可用 SLAM 工具制作；矢量地图可用 Vector Map Builder 或 Lanelet2 工具编辑
-  - Lanelet2 元素含 lane、lanelet、regulatory element，以及停止线、人行横道、红绿灯、检测区域、减速带等
-  - SLAM 方案按场景比较（如 FAST-LIO、LIO-SAM、SC 系列）；UTM→MGRS 转换与点云预处理是常见步骤
+  - 文件：lanelet2_map.osm、pointcloud_map.pcd（单文件或分片目录）、map_projector_info.yaml；分片另需 pointcloud_map_metadata.yaml；map_path 指向目录；projector_type 支持 Local/MGRS/LocalCartesianUTM/LocalCartesian/TransverseMercator；缺文件回退从 Lanelet2 读 MGRS 但弃用；非默认文件名用 lanelet2_map_file/pointcloud_map_file；autoware_tools 0.8.0 含 bag2lanelet、pointcloud_divider、projection_converter
+  - 点云建图：MMS vs 开源 LiDAR SLAM；SLAM 选型看回环、图优化、GNSS/IMU、LiDAR 型号与 ROS 版本；常见方案 lidar_slam_ros2（ROS2，可输出 Autoware map bundle）、LIO-SAM、hdl_graph_slam、FAST-LIO-LC/FAST_LIO_SLAM、LeGO-LOAM(-BOR)、SC 系列、DLIO、KISS-ICP/GenZ-ICP/Kinematic-ICP（无回环）等
+  - 官方对比：VLP-16+Applanix LVX（真值约 0.06m）；hdl_graph_slam 平均误差 x11.903/y3.888/z13.905m；lidarslam_ros2 x8.950/y2.819/z16.496m；仅单数据集、未用 IMU、仅位置误差、手工矩阵对齐，不是通用排名；自动回环失败可用 interactive_slam
+  - 预处理：降采样到约 0.1–0.2m；CloudCompare snap：SOR 去离群 + Subsample Space 0.2m（按规模调整）；PCD 约 >2GB 用 pointcloud_divider（默认 20m×20m、leaf 0.2m）输出 `pointcloud_map.pcd/` 与 metadata；用绝对路径且输出目录会被清空；dynamic_object_removal 社区包 README 用旧包名 lidar_centerpoint（2.0.0 为 autoware_lidar_centerpoint）可能过时
+  - 矢量地图：Vector Map Builder 推荐（浏览器需账号；Import PCD → Create Lanelet2Maps 填 MGRS 网格如 35T+PF → 建/连 lanelet、设限速、加 regulatory → Export）；MapToolbox（Unity）可选；JOSM 不推荐；bag2lanelet 从自车位姿 rosbag 快速生成单车道简单地图
+  - Lanelet2 元素：lanelet/lane/linestring（路由/限速）、stop line（停止线行为，Abstraction > Stop Line）、crosswalk（人行横道）、traffic light（红绿灯）、speed bump（减速带）、detection area（检测区域）
+  - 投影：非必须 MGRS；pc_utm_to_mgrs_converter 需 ros-$ROS_DISTRO-pcl-conversions、geographiclib-tools、`sudo geographiclib-get-geoids egm2008-1`；源码硬编码 `zone=35/northup=true`（其他区/南半球需改源码重建）；配置 Northing/Easting/EllipsoidHeight 与 input/output PCD；输出 ASCII 仅 X/Y/Z 无 intensity；写 `map_projector_info.yaml`：projector_type MGRS、vertical_datum EGM2008、mgrs_grid 如 35TPF（转换器不打印 grid，需在线换算），Lanelet2 必须用相同 MGRS grid；Vector Map Builder 原始 PCD 高程用 WGS84 则 vertical_datum WGS84
+  - 服务商：MAP IV（SLAM，点云+矢量）、AISAN（MMS，点云+矢量）、TomTom（MMS，矢量 AutoStream 格式，非 Lanelet2，有早期 AutoStreamForAutoware 转换器）
+  - 验证：planning_simulator.launch.xml map_path:=$HOME/... vehicle_model/sensor_model/vehicle_id；P/G 检查点云与 lanelet 对齐、路径、停止线/人行横道/红绿灯标记；3D 数据与投影一致性排障
 - 前置：T2 实车集成：总体流程与仓库（/tutorials/integration/overview）
 - 官方引用：
   - https://docs.autoware.org/main/tutorials/integrating-autoware/creating-maps/
   - https://docs.autoware.org/main/tutorials/integrating-autoware/creating-maps/creating-vector-map/
+  - https://docs.autoware.org/main/tutorials/integrating-autoware/creating-maps/open-source-slam/
   - https://docs.autoware.org/main/tutorials/integrating-autoware/creating-maps/open-source-slam/slam-comparison/
-  - https://docs.autoware.org/main/tutorials/integrating-autoware/creating-maps/converting-utm-to-mgrs-map/
   - https://docs.autoware.org/main/tutorials/integrating-autoware/creating-maps/pointcloud-map-pre-processing/
+  - https://docs.autoware.org/main/tutorials/integrating-autoware/creating-maps/converting-utm-to-mgrs-map/
 
 #### T6 实车集成：启动、调参与评测（Integration: Launch, Tune & Evaluate）
 

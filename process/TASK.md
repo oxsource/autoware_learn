@@ -39,10 +39,10 @@
 ### 当前状态
 
 - **当前阶段**：M2 内容与组件（进行中）
-- **当前任务**：`CS1` `SimCompare`（下一步立即执行）
-- **下一步顺序**：`CS1` → `CS2` → `CS3` → `T1` → `T2` → `T3` → `T4` → `T5`（下一批 8 个任务：仿真组件 3 个 + 教程前 5 页，完成后统一汇报）
-- **已完成里程碑**：M0（基线冻结）、M1（地基可预览，4 个基础组件 + 41 路由占位，验收记录见第 8 节）；M2 已完成 `H1`、`A1`–`A7`、`CA1`–`CA6`、`I1`–`I6`、`CI1`–`CI3`、`S1`–`S8`
-- **目录策略**：正式页面在 `docs/`（当前为首页、架构设计 7 页 A1–A7、安装 6 页 I1–I6 与仿真 8 页 S1–S8）；研究单文件 `process/RESEARCH.md`；过程文档 `process/`；附件 `docs/public/<模块>/` → `dist/<模块>/`
+- **当前任务**：`T6` 实车集成：启动、调参与评测（下一步立即执行）
+- **下一步顺序**：`T6` → `T7` → `T8` → `CT1` → `CT2` → `R1` → `R2` → `R3`（下一批 8 个任务：教程剩余 3 页 + 教程组件 2 个 + 参考设计 3 页，完成后统一汇报）
+- **已完成里程碑**：M0（基线冻结）、M1（地基可预览，4 个基础组件 + 41 路由占位，验收记录见第 8 节）；M2 已完成 `H1`、`A1`–`A7`、`CA1`–`CA6`、`I1`–`I6`、`CI1`–`CI3`、`S1`–`S8`、`CS1`–`CS3`、`T1`–`T5`
+- **目录策略**：正式页面在 `docs/`（当前为首页、架构设计 7 页 A1–A7、安装 6 页 I1–I6、仿真 8 页 S1–S8 与教程 5 页 T1–T5）；研究单文件 `process/RESEARCH.md`；过程文档 `process/`；附件 `docs/public/<模块>/` → `dist/<模块>/`
 - **已冻结基线**：`autoware-documentation` `main` @ `61389adf4fdea0545d77d3b02f668a39f91d351c`（2026-12-17 提交，2026-12-18 快照）/ Autoware 2.0.0
 - **必需口径速记**：
   - 规模：41 页 = 首页 1 + 架构 7 + 安装 6 + 仿真 8 + 教程 8 + 参考设计 3 + 数据集 3 + 知识索引 5
@@ -67,11 +67,11 @@
 |---|---:|---:|---:|---:|---|
 | M0 方案冻结与基线 | 4 | 4 | 0 | 0 | `[x]` 已完成 |
 | M1 地基可预览 | 16 | 16 | 0 | 0 | `[x]` 已完成 |
-| M2 内容与组件 | 67 | 31 | 0 | 36 | `[~]` 进行中 |
+| M2 内容与组件 | 67 | 39 | 0 | 28 | `[~]` 进行中 |
 | M3 部署与最终验收 | 10 | 0 | 0 | 10 | `[ ]` 待办 |
-| **合计** | **97** | **51** | **0** | **46** | — |
+| **合计** | **97** | **59** | **0** | **38** | — |
 
-交付物进度：正式页面 22/41（`H1`、`A1`–`A7`、`I1`–`I6`、`S1`–`S8` 已发布；其余 19 页研究要点合并至 `process/RESEARCH.md`，不生成占位 md）；交互组件完整度 10/23（`HomeLanding`、`ArchLayers`、`RepoLayers`、`GeneratorSelector`、`ComponentFlow`、`InterfaceMatrix`、`LaunchArchitecture`、`InstallDecision`、`InstallFlow`、`DataLayoutTree` 完整；`PageIndex`、`KnowledgeGraph` 暂未启用；`LaunchArchitecture` 已接入 A7，待 S5 复用；`InstallDecision` 已接入 I1/I4；`InstallFlow` 已接入 I2/I3/I4；`DataLayoutTree` 已接入 I1/I5；仿真页 `SimCompare`/`SimWorkflow`/`ScenarioCards` 待 CS1–CS3 接入，S1–S8 当前以静态对比表与流程/链示意图呈现）；附件目录：7 个模块已在 `docs/public/<模块>/` 预留并映射到 `dist/<模块>/`；部署文件 0/4；README 0/1。
+交付物进度：正式页面 27/41（`H1`、`A1`–`A7`、`I1`–`I6`、`S1`–`S8`、`T1`–`T5` 已发布；其余 14 页研究要点合并至 `process/RESEARCH.md`，不生成占位 md）；交互组件完整度 13/23（`HomeLanding`、`ArchLayers`、`RepoLayers`、`GeneratorSelector`、`ComponentFlow`、`InterfaceMatrix`、`LaunchArchitecture`、`InstallDecision`、`InstallFlow`、`DataLayoutTree`、`SimCompare`、`SimWorkflow`、`ScenarioCards` 完整；`PageIndex`、`KnowledgeGraph` 暂未启用；`LaunchArchitecture` 已接入 A7，`InstallDecision` 已接入 I1/I4，`InstallFlow` 已接入 I2/I3/I4，`DataLayoutTree` 已接入 I1/I5，`SimCompare` 已接入 S1/S8，`SimWorkflow` 已接入 S2/S6，`ScenarioCards` 已接入 S3/S4；教程页 `TutorialPipeline`/`MapCreationFlow` 待 CT1–CT2 接入，T1–T5 当前以静态表格/流程示意呈现）；附件目录：7 个模块已在 `docs/public/<模块>/` 预留并映射到 `dist/<模块>/`；部署文件 0/4；README 0/1。
 
 ---
 
@@ -161,9 +161,9 @@
 | S6 | Rosbag 回放仿真 | `/simulation/rosbag-replay` | 地图/bag 准备、`logging_simulator.launch.xml`、`ros2 bag play -r 0.2`、RViz、时间戳警告、样例限制 | S2 | `[x]` |
 | S7 | 数字孪生仿真：AWSIM | `/simulation/awsim` | AWSIM 定位、Quick Start Demo/URP、Shinjuku-Map、`e2e_simulator.launch.xml`、`awsim_sensor_kit`、Docker Compose 提示 | S1 | `[x]` |
 | S8 | 场景仿真与评测（延伸） | `/simulation/scenario-eval` | `scenario_simulator_v2`、scenario/random test、`driving_log_replayer_v2`、Evaluation 入口、边界说明 | S1 | `[x]` |
-| CS1 | `SimCompare` | `theme/components/SimCompare.vue` | 仿真类型对比矩阵（测什么/模拟什么/前置/入口） | S1 | `[ ]` |
-| CS2 | `SimWorkflow` | `theme/components/SimWorkflow.vue` | 规划仿真/回放四步流程可复用 | S2、S6 | `[ ]` |
-| CS3 | `ScenarioCards` | `theme/components/ScenarioCards.vue` | 基础/进阶场景卡片与快捷键表 | S3、S4 | `[ ]` |
+| CS1 | `SimCompare` | `theme/components/SimCompare.vue` | 仿真类型对比矩阵（测什么/模拟什么/前置/入口） | S1 | `[x]` |
+| CS2 | `SimWorkflow` | `theme/components/SimWorkflow.vue` | 规划仿真/回放四步流程可复用 | S2、S6 | `[x]` |
+| CS3 | `ScenarioCards` | `theme/components/ScenarioCards.vue` | 基础/进阶场景卡片与快捷键表 | S3、S4 | `[x]` |
 
 > 备注：S5 的 `LaunchProfiles` 未列入 PLAN 4.3 组件表，按「偏差与决策记录」处理（独立组件或复用 `LaunchArchitecture`）。
 
@@ -171,11 +171,11 @@
 
 | ID | 任务 | 路径 / 文件 | 产出要点 | 依赖 | 状态 |
 |---|---|---|---|---|---|
-| T1 | 教程总览与阅读地图 | `/tutorials/` | 官方三部分、前置假设、8 步全流程与阅读顺序 | 2C 完成 | `[ ]` |
-| T2 | 实车集成：总体流程与仓库 | `/tutorials/integration/overview` | 硬件前置、元仓库（vehicle/sensor）、8 步总览、适配 launch、验收清单 | 2C 完成 | `[ ]` |
-| T3 | 实车集成：车辆/传感器模型与标定 | `/tutorials/integration/vehicle-sensor` | 车辆尺寸参数、sensor kit、individual params、标定类型矩阵、相机集成 | T2 | `[ ]` |
-| T4 | 实车集成：车辆接口 | `/tutorials/integration/vehicle-interface` | `vehicle_interface` 包、架构、Ackermann、差速定制、线控对接验证 | T2 | `[ ]` |
-| T5 | 实车集成：建图与地图 | `/tutorials/integration/maps` | 地图文件构成、点云与 Lanelet2 制作、SLAM 对比、UTM/MGRS、地图服务商 | T2 | `[ ]` |
+| T1 | 教程总览与阅读地图 | `/tutorials/` | 官方三部分、前置假设、8 步全流程与阅读顺序 | 2C 完成 | `[x]` |
+| T2 | 实车集成：总体流程与仓库 | `/tutorials/integration/overview` | 硬件前置、元仓库（vehicle/sensor）、8 步总览、适配 launch、验收清单 | 2C 完成 | `[x]` |
+| T3 | 实车集成：车辆/传感器模型与标定 | `/tutorials/integration/vehicle-sensor` | 车辆尺寸参数、sensor kit、individual params、标定类型矩阵、相机集成 | T2 | `[x]` |
+| T4 | 实车集成：车辆接口 | `/tutorials/integration/vehicle-interface` | `vehicle_interface` 包、架构、Ackermann、差速定制、线控对接验证 | T2 | `[x]` |
+| T5 | 实车集成：建图与地图 | `/tutorials/integration/maps` | 地图文件构成、点云与 Lanelet2 制作、SLAM 对比、UTM/MGRS、地图服务商 | T2 | `[x]` |
 | T6 | 实车集成：启动、调参与评测 | `/tutorials/integration/launch-tuning` | 各模块 launch、定位/感知/规划调参、性能评测、AWSIM 集成、启动延迟 | T3–T5 | `[ ]` |
 | T7 | 模型训练与部署 | `/tutorials/ml-models` | 红绿灯分类、CenterPoint 3D、YOLOX 细检测、数据集格式、ONNX 转换与部署 | 2C 完成 | `[ ]` |
 | T8 | 开发与调试技巧 | `/tutorials/dev-debug` | 自定义消息、colcon/ccache、clang-tidy、依赖分析、调试工具、无 CUDA、分片点云、新节点评测 | 2C 完成 | `[ ]` |
@@ -322,3 +322,12 @@
 | 2026-12-19 | 完成 M2-S7 数字孪生仿真：AWSIM：交付 `/simulation/awsim`；覆盖 AWSIM 定位/全栈测试矩阵、Quick Start Demo、URP 轻量版（推荐）vs HDRP、Shinjuku-Map、先 AWSIM 后 `e2e_simulator.launch.xml` + `awsim_sensor_kit`、Docker Compose（宿主机 AWSIM）与兼容性测试 `simulator_compatibility_test`、常见误区；构建与桌面/手机截图验证通过 |
 | 2026-12-19 | 完成 M2-S8 场景仿真与评测（延伸）：交付 `/simulation/scenario-eval`；覆盖 scenario/random test 与 Driving Log Replayer v2 选型、`scenario_simulator_v2` 22.0.0 构建与官方命令、DLR v2 原理/依赖/构建/样例 localization 评测/dlr2 批量运行、evaluator 包与 Evaluation/城市定位评估版本警告、边界与常见误区；构建与桌面/手机截图验证通过 |
 | 2026-12-19 | 完成仿真方向批次验收：`npm run build` 通过；构建产物 23 个页面内部链接/锚点检查 0 错误；8 个仿真路由 200；S1–S8 桌面 1440px 与手机 390px 截图走查通过；导航/侧边栏/首页发布集与架构/安装交叉链接已更新；同步 D-001 决策记录 |
+| 2026-12-19 | 完成 M2-CS1 `SimCompare`：实现四类仿真（规划/Rosbag/数字孪生/场景）可点击对比组件，展示官方测试组件矩阵（5 类勾选）、模拟内容、前置注意、入口与命令、继续阅读链接及上一个/下一个切换，支持 `initialType`/`aria-pressed`；注册主题组件并接入 S1（替换静态对比表）、S8；构建与桌面/手机验证通过 |
+| 2026-12-19 | 完成 M2-CS2 `SimWorkflow`：实现规划仿真四步（启动/P/G/Auto 或服务调用）与 Rosbag 回放四步（准备/启动 logging/播放/RViz 视角）切换、步骤详情、命令复制、上下步导航，支持 `initialMode`/`aria-pressed`；注册主题组件并接入 S2、S6（替换静态流程图）；构建与桌面/手机验证通过 |
+| 2026-12-19 | 完成 M2-CS3 `ScenarioCards`：实现基础场景（泊车/靠边驶出/靠边停车/变道）与进阶场景（假对象/避障/红绿灯/人行横道）卡片、步骤与要点面板、换道命令展示与 RViz 快捷键表，支持 `initialGroup`/`initialScenario`/`aria-pressed`；注册主题组件并接入 S3、S4（替换静态表格）；构建与桌面/手机验证通过 |
+| 2026-12-19 | 完成 M2-T1 教程总览与阅读地图：交付 `/tutorials/`；覆盖官方三部分（实车集成/模型训练/开发调试评测）、前置假设、实车集成 8 步流程图与步骤表、按目标选读路径、实车准备清单与常见误区；已加入顶部导航/教程侧边栏/首页发布集并更新架构交叉链接；构建与桌面/手机验证通过 |
+| 2026-12-19 | 完成 M2-T2 实车集成：总体流程与仓库：交付 `/tutorials/integration/overview`；覆盖硬件前置、fork autoware 元仓库与 autoware_launch、2.0.0 样例包位置、YOUR_VEHICLE/YOUR_SENSOR_KIT 描述包与包名规则、修改 autoware.repos、vcs/colcon、规划仿真验证、车辆接口/地图/启动/接管/调参概览与验收清单；构建与桌面/手机验证通过 |
+| 2026-12-19 | 完成 M2-T3 实车集成：车辆/传感器模型与标定：交付 `/tutorials/integration/vehicle-sensor`；覆盖车辆描述包与 vehicle_info/mirror/simulator 参数、3D 模型/xacro、传感器描述包与标定文件（2.0.0 不再使用 individual_params）、传感器 launch（LiDAR 容器/驱动/预处理/拼接、相机话题与去畸变、GNSS/IMU）、标定类型矩阵与顺序、常见误区；构建与桌面/手机验证通过 |
+| 2026-12-19 | 完成 M2-T4 实车集成：车辆接口：交付 `/tutorials/integration/vehicle-interface`；覆盖 Type A/Type B/混合、控制命令与车辆状态话题表、创建接口包与节点骨架、launch include 链、autoware.launch 与 planning simulator 差异、Ackermann 与 Control 字段、差速转换公式与伪 wheel_base、线控验证流程与常见误区；构建与桌面/手机验证通过 |
+| 2026-12-19 | 完成 M2-T5 实车集成：建图与地图：交付 `/tutorials/integration/maps`；覆盖 map_path 文件与投影类型/fallback、MMS vs SLAM 与开源 SLAM 速览及官方对比限制、点云降采样与 pointcloud_divider 分片、Vector Map Builder/MapToolbox/bag2lanelet 与 Lanelet2 元素、UTM→MGRS 转换（硬编码 35 区/EGM2008/字段限制）、地图服务商、规划仿真验证与常见误区；构建与桌面/手机验证通过 |
+| 2026-12-19 | 完成教程/组件批次验收：`npm run build` 通过；构建产物 28 个页面内部链接/锚点检查 0 错误；5 个教程路由与相关仿真路由均 200；SimCompare/SimWorkflow/ScenarioCards 与 T1–T5 桌面 1440px、手机 390px 截图走查通过；导航/侧边栏/首页发布集与架构交叉链接已更新 |

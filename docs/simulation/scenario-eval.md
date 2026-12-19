@@ -36,6 +36,12 @@ description: Autoware 2.0.0 场景仿真与评测：scenario_simulator_v2 构建
 
 ## 1. 三类场景/评测工具怎么选
 
+先看场景仿真在 Autoware 四类仿真中的位置（可切换到其他类型对比）：
+
+<SimCompare initial-type="scenario" />
+
+在场景/评测内部，再按输入与目标区分三类工具：
+
 | 工具 | 输入 | 做什么 | 适合 |
 |---|---|---|---|
 | **Scenario test**（`scenario_simulator_v2`） | OpenSCENARIO `.yaml` 场景文件 | 由场景描述 NPC/红绿灯/通过失败条件，运行 Autoware 并自动判定 | 固定场景回归测试、验证某交通场景行为 |

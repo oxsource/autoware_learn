@@ -63,22 +63,9 @@ cd ~/autoware_data/ml_models && ls -C -w 30
 
 ## 2. 四步主流程
 
-```text
-① 启动 planning_simulator.launch.xml
-        │   RViz 打开，加载 sample-map-planning
-        ▼
-② P 键 / 2D Pose Estimate：在地图上按住左键拖拽设置初始位姿
-        │   箭头方向必须与所在车道方向一致
-        ▼
-③ G 键 / 2D Goal Pose：按住左键拖拽设置目标位姿
-        │   规划器出现从起点到目标的路径
-        ▼
-④ 点击 AutowareStatePanel 的 Auto 按钮
-   （或 ros2 service call /api/operation_mode/change_to_autonomous）
-        │
-        ▼
-车辆沿规划路径行驶，AutowareStatePanel 状态推进到 Arrived
-```
+切换步骤查看每一步的命令、说明与注意点：
+
+<SimWorkflow initial-mode="planning" />
 
 ### 第 1 步：启动 Autoware
 

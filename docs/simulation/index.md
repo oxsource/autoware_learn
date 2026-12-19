@@ -34,12 +34,9 @@ description: Autoware 2.0.0 四类仿真对比：规划仿真、Rosbag 回放、
 
 ## 1. 四类仿真对比
 
-| 仿真类型 | 测什么（官方矩阵） | 模拟 / 回放什么 | 典型入口 | 详细页面 |
-|---|---|---|---|---|
-| **数字孪生仿真** | Sensing、Perception、Localization、Planning、Control（全栈） | 传感器（LiDAR、相机、GNSS/INS 等）、车辆动力学、NPC 与其他道路使用者 | AWSIM、CARLA 等仿真器 + `e2e_simulator.launch.xml` | [数字孪生：AWSIM](/simulation/awsim) |
-| **规划仿真** | Planning、Control | 感知输出（假车/假人、红绿灯）、定位输出（任意摆车）、地图输出（Lanelet2 有效性） | RViz 交互 + `planning_simulator.launch.xml` | [车道行驶主流程](/simulation/planning/lane-driving)、[基础场景](/simulation/planning/basic-scenarios)、[进阶场景](/simulation/planning/advanced-scenarios) |
-| **Rosbag 回放仿真** | Sensing、Perception、Localization | 回放真实录制：样例 bag 含左/右/顶 LiDAR、GNSS/INS、车辆状态；自己的 bag 可测更多组件 | `logging_simulator.launch.xml` + `ros2 bag play` | [Rosbag 回放仿真](/simulation/rosbag-replay) |
-| **场景仿真** | Planning、Control | 按 OpenSCENARIO 模拟其他道路使用者与红绿灯、感知/定位输出，并判定场景成功/失败条件 | `scenario_test_runner`、`random_test_runner`；延伸可用 `driving_log_replayer_v2` | [场景仿真与评测](/simulation/scenario-eval) |
+点击仿真类型切换对比矩阵：查看官方测试组件、模拟/回放内容、前置注意与启动入口。默认先看规划仿真，方便第一次跑通。
+
+<SimCompare initial-type="planning" />
 
 > 官方说明：不同仿真模拟车辆与世界的不同部分，因此测试不同组件。**按你想验证的组件选仿真**，不要只看哪个仿真器画面更真实。
 

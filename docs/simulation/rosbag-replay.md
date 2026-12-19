@@ -67,18 +67,9 @@ ansible-playbook autoware.dev_env.install_dev_env --tags artifacts --ask-become-
 
 ## 2. 回放四步
 
-```text
-① 准备：sample-map-rosbag + sample-rosbag + ml_models
-        │
-        ▼
-② 终端 A：source 工作空间 → 启动 logging_simulator.launch.xml
-        │   启动初期可能有报错/警告，先等待初始化
-        ▼
-③ 终端 B：source 工作空间 → ros2 bag play .../sample-rosbag/ -r 0.2
-        │   时间戳不匹配警告属正常；bag 播放后系统开始初始化
-        ▼
-④ RViz：Target Frame 改为 base_link，按需切换 Third Person Follower
-```
+切换步骤查看回放流程、命令与注意点：
+
+<SimWorkflow initial-mode="rosbag" />
 
 ### 第 1 步：启动 Autoware（终端 A）
 

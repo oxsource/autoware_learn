@@ -35,15 +35,9 @@ description: Autoware 2.0.0 规划仿真进阶场景：放置假车/假人（交
 
 ## 0. RViz 快捷键与假对象基础
 
-| 操作 | 按键 / 界面 |
-|---|---|
-| 设置初始位姿 | `P`（`2D Pose Estimate`） |
-| 设置目标位姿 | `G`（`2D Goal Pose`） |
-| 设置可移动的粗目标 | `R`（`2D Rough Goal Pose`） |
-| 添加交互式假车/假人 | `Shift + 右键` |
-| 删除交互式假车/假人 | `Alt + 右键`（点在对象上） |
-| 移动交互式假车/假人 | 在对象上按住右键拖拽到新位置 |
-| 清空全部假对象 | 点击工具栏 `Delete All Objects`，再点三维视图空白处完成 |
+先交互查看进阶场景卡片与 RViz 通用快捷键（组件也可切到基础场景页签）：
+
+<ScenarioCards initial-group="advanced" />
 
 ### 放置普通假对象
 

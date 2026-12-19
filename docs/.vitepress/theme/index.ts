@@ -12,6 +12,9 @@ import LaunchArchitecture from './components/LaunchArchitecture.vue'
 import InstallDecision from './components/InstallDecision.vue'
 import InstallFlow from './components/InstallFlow.vue'
 import DataLayoutTree from './components/DataLayoutTree.vue'
+import SimCompare from './components/SimCompare.vue'
+import SimWorkflow from './components/SimWorkflow.vue'
+import ScenarioCards from './components/ScenarioCards.vue'
 
 export default {
   extends: DefaultTheme,
@@ -26,5 +29,8 @@ export default {
     app.component('InstallDecision', InstallDecision)
     app.component('InstallFlow', InstallFlow)
     app.component('DataLayoutTree', DataLayoutTree)
+    app.component('SimCompare', SimCompare)
+    app.component('SimWorkflow', SimWorkflow)
+    app.component('ScenarioCards', ScenarioCards)
   }
 } satisfies Theme
