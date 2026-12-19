@@ -96,7 +96,7 @@ Autoware 的软件生态按层组织，在质量保障与社区创新之间取�
 | 层 | 角色 | 维护与质量 | 依赖关系 | 了解更多 |
 |---|---|---|---|---|
 | **Autoware Core** | 强测试、高可靠的基础包集合，提供基础自动驾驶能力 | 由 Autoware Foundation 维护，遵循更严格的测试、覆盖率与静态分析要求 | 不依赖 Universe | Autoware Core 安装 |
-| **Autoware Universe** | 更广泛的社区包集合，包含完整栈与前沿算法 | 由 AWF 与社区共同维护，包有各自的开发与质量实践 | 依赖 Core | Docker 安装、源码安装 |
+| **Autoware Universe** | 更广泛的社区包集合，包含完整栈与前沿算法 | 由 AWF 与社区共同维护，包有各自的开发与质量实践 | 依赖 Core | [Docker 安装](/installation/docker)、源码安装 |
 | **Autoware Index** | 社区 ROS 2 包注册表 | 包位于各自独立仓库，通过索引发现 | 可作为源码工作空间的扩展 | 开发者设置与工具 |
 
 交互查看三层嵌套、2.0.0 固定版本与依赖方向（默认展开 Universe）：
@@ -175,7 +175,7 @@ Sensing ──► Map / Localization / Perception ──► Planning ──► C
 
 | 你的目标 | 先读 | 再读 | 对应路线 |
 |---|---|---|---|
-| 第一次跑起来 | [安装总览](/installation/) → Docker 安装 → 数据准备 | 规划仿真主流程 → 基础场景 → Rosbag 回放 → AWSIM | 快速跑通 |
+| 第一次跑起来 | [安装总览](/installation/) → [Docker 安装](/installation/docker) → 数据准备 | 规划仿真主流程 → 基础场景 → Rosbag 回放 → AWSIM | 快速跑通 |
 | 理解系统设计 | 本页 → [核心概念与仓库模型](/architecture/concepts-repos) → [接口设计](/architecture/interfaces) | [架构 2.0](/architecture/architecture-v2) → [组件栈（上）](/architecture/components-environment) → [组件栈（下）](/architecture/components-planning) → [启动与运行架构](/architecture/launch-runtime) | 架构理解 |
 | 部署到实车 | 教程总览 → 实车集成总体流程 | 车辆/传感模型与标定 → 车辆接口 → 建图与地图 → 启动调参与评测 | 实车集成 |
 | 用数据与模型 | 数据集总览 → 数据集详解与下载 | 模型训练与部署 → 数据匿名化 → 场景评测 | 数据与模型 |

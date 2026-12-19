@@ -233,7 +233,8 @@ ros2 launch autoware_launch autoware.launch.xml \
 - [接口设计](/architecture/interfaces)
 - 本页：启动与运行架构
 - [安装总览与路线选择](/installation/)
-- 延伸阅读（整理中）：源码安装、Docker 安装、规划仿真主流程、CLI 与 Launch GUI
+- [Docker 安装（Universe）](/installation/docker)
+- 延伸阅读（整理中）：源码安装、规划仿真主流程、CLI 与 Launch GUI
 
 ## 原始文档引用
 

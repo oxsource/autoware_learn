@@ -53,7 +53,10 @@ export default defineConfig({
       '/installation/': [
         {
           text: '二、安装',
-          items: [{ text: '安装总览与路线选择', link: '/installation/' }]
+          items: [
+            { text: '安装总览与路线选择', link: '/installation/' },
+            { text: 'Docker 安装（Universe）', link: '/installation/docker' }
+          ]
         }
       ]
     },

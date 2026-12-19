@@ -165,7 +165,8 @@ Autoware 的地图与 AI 模型默认放在用户主目录下的 `autoware_data`
 - [接口设计](/architecture/interfaces)
 - [启动与运行架构](/architecture/launch-runtime)
 - 本页：安装总览与路线选择
-- 延伸阅读（整理中）：Docker 安装、源码安装、Autoware Core 安装、地图模型与数据准备、开发者附加设置与工具
+- [Docker 安装（Universe）](/installation/docker)
+- 延伸阅读（整理中）：源码安装、Autoware Core 安装、地图模型与数据准备、开发者附加设置与工具
 
 ## 原始文档引用
 

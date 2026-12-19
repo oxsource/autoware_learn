@@ -3,7 +3,7 @@
 > 本文件是学习手册的研究/整理草稿，统一汇总散落的研究要点，**不随站点构建进入 `dist/`**。
 > - 官方文档基线：`autoware-documentation` `main` @ `61389adf4fdea0545d77d3b02f668a39f91d351c`（2026-12-17 提交，2026-12-18 快照）
 > - 主线版本：Autoware 2.0.0（Core 1.10.0 / Universe 0.53.1）
-> - 正式页面：`docs/` 仅保留已完成并发布的页面（目前为首页 `/`、架构设计 A1–A7（7/7）与安装 I1：`/installation/`）
+> - 正式页面：`docs/` 仅保留已完成并发布的页面（目前为首页 `/`、架构设计 A1–A7（7/7）与安装 I1–I2：`/installation/`、`/installation/docker`）
 > - 附件目录：`docs/public/<模块>/`；构建后对应 `dist/<模块>/`
 > - 研究过程文档：`process/PLAN.md`、`process/TASK.md`、本文件；均不进入 `docs/` 与 `dist/`
 
@@ -395,14 +395,28 @@ Docker、源码、Core 三条路线，以及数据与模型的准备。
 #### I2 Docker 安装（Universe）（Docker Installation）
 
 - 路径：`/installation/docker`
-- 状态：研究中
-- 一句话定位：用 GHCR 预构建镜像最快跑起完整 Autoware Universe，并保留开发与部署扩展。
+- 状态：已发布
+- 一句话定位：用 GHCR 上预构建的多架构 Universe 镜像快速运行或开发完整栈：Docker/CUDA 前置、Ansible install_docker、runtime/demo/dev Compose、devcontainer 与 buildx bake。
 - 本节精要 / 研究要点：
-  - GHCR 镜像 tag 带发行版与版本，例如 ghcr.io/autowarefoundation/autoware:universe-jazzy-2.0.0
-  - 前置：Docker、NVIDIA Container Toolkit 与驱动；clone autoware 仓库并 checkout tag 2.0.0
-  - 通过 Ansible role 安装运行依赖；runtime quick start 可运行样例 demo
-  - 提供 devel / basic / demo Compose、devcontainer 与 buildx bake 等不同用法
+  - GHCR 共 15 个镜像组成构建图；主要镜像 `ghcr.io/autowarefoundation/autoware:universe-cuda-jazzy`（CUDA/cuDNN/TensorRT）与 `universe-jazzy`（无 GPU）；Ubuntu 22.04 用 humble 替换 jazzy
+  - tag 模式 `<stage>-<ros_distro>[-<date>|-<version>]`；无后缀跟踪最新，固定用版本（如 `universe-jazzy-2.0.0`）；CUDA 需接受 NVIDIA Deep Learning Container License；Jazzy CUDA13 驱动 580+/Humble CUDA12.8 驱动 570+
+  - 前置与安装：clone autoware 仓库 + checkout 2.0.0；`install-ansible.sh` + ansible-galaxy collection + `install_docker --ask-become-pass`；无 NVIDIA 加 `--skip-tags nvidia`；artifacts 用 `install_dev_env --tags artifacts`
+  - runtime：入口打开 Bash 并 source `/opt/ros/<distro>/setup.bash` 与 `/opt/autoware/setup.bash`，可直接 ros2 launch；规范 docker run 在 docker/README.md（挂载地图/模型卷、X11、GPU 等）；默认 CycloneDDS，跨主机需覆盖配置
+  - demo Compose（docker/examples/demos）：planning-simulator（默认软件渲染/dri/nvidia overlays）、awsim（host network + e2e_simulator，需 NVIDIA）、scenario-simulator（scenario_simulator_v2 + CycloneDDS 配置）、carla（CARLA 0.9.16 + carla_interface + Autoware，需 NVIDIA）
+  - basic Compose：dev-nvidia（NVIDIA 专有驱动）、dev-dri（Nouveau/Intel/AMD）、dev-cpu（无 GPU/无头）；镜像基于 universe-devel-*；挂载 ~/autoware_data 与源码；命令 xhost +local:docker、HOST_UID/GID、docker compose run；dev-dri 在 NVIDIA 专有驱动可能静默软件渲染，glxinfo -B 验证
+  - 容器内工作空间：vcs import autoware.repos / nightly / extra-packages / Index；apt upgrade、rosdep update/install、colcon build --symlink-install --cmake-args -DCMAKE_BUILD_TYPE=Release
+  - 更新：1.9.0 及更早升级 2.0.0 需重新下载模型（模型按变体目录如 lidar_centerpoint/tiny/，2.0.0 launch 只读新布局）；autoware_livox_tag_filter 移至 Index；git pull + vcs import + vcs pull + apt/rosdep；依赖移动/删除时可 rm -rf src/* 重新 import（会删本地改动）
+  - devcontainer：VS Code Dev Containers 或 CLI；三配置 core-devel（core-devel-jazzy）、universe-devel（universe-devel-jazzy）、universe-devel-cuda（universe-devel-cuda-jazzy）；挂载仓库至 /home/aw/autoware、~/autoware_data 至 /home/aw/autoware_data；initializeCommand 自动建 ~/autoware_data；CLI `devcontainer up/exec`；改配置加 --remove-existing-container
+  - buildx bake：docker/docker-bake.hcl；除 base 外需先 vcs import src；默认组 15 镜像；指定 stage、ROS_DISTRO=humble、USE_LOCKFILE=true；Open AD Kit 用于部署与集成
 - 前置：I1 安装总览与路线选择（/installation/）
+- 官方引用：
+  - https://docs.autoware.org/main/installation/autoware/docker-installation/
+  - https://docs.autoware.org/main/installation/
+  - https://docs.autoware.org/main/tutorials/others/running-autoware-without-cuda/
+  - https://github.com/autowarefoundation/autoware/blob/main/docker/README.md
+  - https://github.com/autowarefoundation/autoware/tree/main/docker/examples/demos
+  - https://github.com/autowarefoundation/autoware/tree/main/docker/examples/basic
+  - https://autowarefoundation.github.io/openadkit/
 - 官方引用：
   - https://docs.autoware.org/main/installation/autoware/docker-installation/
 

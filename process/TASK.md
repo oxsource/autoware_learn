@@ -39,9 +39,9 @@
 ### 当前状态
 
 - **当前阶段**：M2 内容与组件（进行中）
-- **当前任务**：`I2` Docker 安装（Universe）（下一步立即执行）
-- **下一步顺序**：`I2` → `I3` → `I4` → `I5` → `I6` → `CI1`–`CI3`
-- **已完成里程碑**：M0（基线冻结）、M1（地基可预览，4 个基础组件 + 41 路由占位，验收记录见第 8 节）；M2 已完成 `H1`、`A1`–`A7`、`CA1`–`CA6`、`I1`
+- **当前任务**：`I3` 源码安装（Universe）（下一步立即执行）
+- **下一步顺序**：`I3` → `I4` → `I5` → `I6` → `CI1`–`CI3`
+- **已完成里程碑**：M0（基线冻结）、M1（地基可预览，4 个基础组件 + 41 路由占位，验收记录见第 8 节）；M2 已完成 `H1`、`A1`–`A7`、`CA1`–`CA6`、`I1`、`I2`
 - **目录策略**：正式页面在 `docs/`（当前为首页与架构设计 7 页 A1–A7）；研究单文件 `process/RESEARCH.md`；过程文档 `process/`；附件 `docs/public/<模块>/` → `dist/<模块>/`
 - **已冻结基线**：`autoware-documentation` `main` @ `61389adf4fdea0545d77d3b02f668a39f91d351c`（2026-12-17 提交，2026-12-18 快照）/ Autoware 2.0.0
 - **必需口径速记**：
@@ -67,11 +67,11 @@
 |---|---:|---:|---:|---:|---|
 | M0 方案冻结与基线 | 4 | 4 | 0 | 0 | `[x]` 已完成 |
 | M1 地基可预览 | 16 | 16 | 0 | 0 | `[x]` 已完成 |
-| M2 内容与组件 | 67 | 15 | 0 | 52 | `[~]` 进行中 |
+| M2 内容与组件 | 67 | 16 | 0 | 51 | `[~]` 进行中 |
 | M3 部署与最终验收 | 10 | 0 | 0 | 10 | `[ ]` 待办 |
-| **合计** | **97** | **35** | **0** | **62** | — |
+| **合计** | **97** | **36** | **0** | **61** | — |
 
-交付物进度：正式页面 9/41（`H1`、`A1`–`A7`、`I1` 已发布；其余 32 页研究要点合并至 `process/RESEARCH.md`，不生成占位 md）；交互组件完整度 7/23（`HomeLanding`、`ArchLayers`、`RepoLayers`、`GeneratorSelector`、`ComponentFlow`、`InterfaceMatrix`、`LaunchArchitecture` 完整；`PageIndex`、`KnowledgeGraph` 暂未启用；`LaunchArchitecture` 已接入 A7，待 S5 复用）；附件目录：7 个模块已在 `docs/public/<模块>/` 预留并映射到 `dist/<模块>/`；部署文件 0/4；README 0/1。
+交付物进度：正式页面 10/41（`H1`、`A1`–`A7`、`I1`–`I2` 已发布；其余 31 页研究要点合并至 `process/RESEARCH.md`，不生成占位 md）；交互组件完整度 7/23（`HomeLanding`、`ArchLayers`、`RepoLayers`、`GeneratorSelector`、`ComponentFlow`、`InterfaceMatrix`、`LaunchArchitecture` 完整；`PageIndex`、`KnowledgeGraph` 暂未启用；`LaunchArchitecture` 已接入 A7，待 S5 复用）；附件目录：7 个模块已在 `docs/public/<模块>/` 预留并映射到 `dist/<模块>/`；部署文件 0/4；README 0/1。
 
 ---
 
@@ -140,7 +140,7 @@
 | ID | 任务 | 路径 / 文件 | 产出要点 | 依赖 | 状态 |
 |---|---|---|---|---|---|
 | I1 | 安装总览与选型 | `/installation/` | 平台与硬件、Universe/Core/Index、Docker/源码/Debian 决策、`~/autoware_data` 概览 | 2A 完成 | `[x]` |
-| I2 | Docker 安装 | `/installation/docker` | 镜像与 tag、前置、Ansible `install_docker`、quick start、demo/devel/basic Compose、devcontainer | 2A 完成 | `[ ]` |
+| I2 | Docker 安装 | `/installation/docker` | 镜像与 tag、前置、Ansible `install_docker`、quick start、demo/devel/basic Compose、devcontainer | 2A 完成 | `[x]` |
 | I3 | 源码安装 | `/installation/source` | 前置、clone+tag、`install_dev_env`、`vcs`/`rosdep`/`colcon`、ccache、常见坑 | 2A 完成 | `[ ]` |
 | I4 | Autoware Core 安装 | `/installation/core` | Core 范围、何时选、Docker/源码/Debian、与 Universe 差异 | 2A 完成 | `[ ]` |
 | I5 | 地图、模型与数据准备 | `/installation/artifacts` | `~/autoware_data` 布局、Ansible tags、样例地图/bag、Hugging Face 模型、核验命令、无 CUDA | 2A 完成 | `[ ]` |
@@ -304,3 +304,4 @@
 | 2026-12-19 | 完成 M2-A6 接口设计：交付 `/architecture/interfaces`；覆盖三类接口边界（AD API/组件接口/局部接口）、`InterfaceMatrix` 接入、四种通信方式与 ROS/MQTT 映射、命名现状与设计约定对照、数据类型/常量/时间戳/ResponseStatus 约定、Service/Topic 行为限制与日志、跨边界调用示例（`/api/routing/set_route` → `/planning/set_lanelet_route` → `/planning/trajectory`）、规范包（AD API 1.9.1、组件接口 0.1.0）与版本兼容、常见误区；已加入侧边栏/首页发布集并更新 A1–A5 链接；构建与桌面/手机截图验证通过 |
 | 2026-12-19 | 完成 M2-A7 启动与运行架构：交付 `/architecture/launch-runtime` 并接入 `LaunchArchitecture`；覆盖三种启动配置与命令、`autoware.launch.xml` 组件开关与调试示例、Vehicle/Sensor kit/Map 装配、Localization/Perception/Planning/Control/System/API 关键启动参数与默认值、运行时初始化位姿/设目标/进入自动驾驶、`rqt_graph` 与 System Designer 节点图入口、常见误区；已加入侧边栏/首页发布集并更新 A1–A6 链接；构建与桌面/手机截图验证通过 |
 | 2026-12-19 | 完成 M2-I1 安装总览与路线选择：交付 `/installation/`；覆盖官方平台/硬件要求、Universe/Core/Index 定位、Docker/源码/Debian 三条路线对比与决策、Docker 镜像命名及 runtime/devel/CUDA/Core 变体、源码/Debian 注意事项、`~/autoware_data` 的 `maps/` 与 `ml_models/`/`data_path`/`map_path` 分工与 artifacts 准备概览、相关工具/开发者设置入口、常见误区；已加入顶部导航/侧边栏/首页发布集并更新 A1/A2/A3/A4/A6/A7 链接；构建与桌面/手机截图验证通过 |
+| 2026-12-19 | 完成 M2-I2 Docker 安装（Universe）：交付 `/installation/docker`；覆盖 GHCR 镜像与 tag 规则、CSV/CUDA 驱动版本与许可、前置与 Ansible `install_docker`（含 `--skip-tags nvidia` 与 artifacts）、runtime quick start、planning-simulator/awsim/scenario-simulator/carla Compose 示例、basic Compose 与 devcontainer 配置/CLI、工作空间 vcs/rosdep/colcon 与更新（含 1.9→2.0 模型布局变更与 livox 包迁移）、docker buildx bake 与 Open AD Kit、常见误区；已加入侧边栏/首页发布集并更新 I1/A1/A2/A3/A6/A7 链接；构建与桌面/手机截图验证通过 |
