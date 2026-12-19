@@ -3,7 +3,7 @@
 > 本文件是学习手册的研究/整理草稿，统一汇总散落的研究要点，**不随站点构建进入 `dist/`**。
 > - 官方文档基线：`autoware-documentation` `main` @ `61389adf4fdea0545d77d3b02f668a39f91d351c`（2026-12-17 提交，2026-12-18 快照）
 > - 主线版本：Autoware 2.0.0（Core 1.10.0 / Universe 0.53.1）
-> - 正式页面：`docs/` 仅保留已完成并发布的页面（目前为首页 `/` 与架构总览 `/architecture/`）
+> - 正式页面：`docs/` 仅保留已完成并发布的页面（目前为首页 `/`、架构总览 `/architecture/` 与核心概念与仓库模型 `/architecture/concepts-repos`）
 > - 附件目录：`docs/public/<模块>/`；构建后对应 `dist/<模块>/`
 > - 研究过程文档：`process/PLAN.md`、`process/TASK.md`、本文件；均不进入 `docs/` 与 `dist/`
 
@@ -211,19 +211,27 @@ Autoware 如何拆分模块、组织仓库与定义接口：先看清全景。
 #### A2 核心概念与仓库模型（Concepts & Repositories）
 
 - 路径：`/architecture/concepts-repos`
-- 状态：研究中
-- 一句话定位：理解仓库模型与依赖方向，以及 .repos 文件如何把多个仓库固定到同一版本。
+- 状态：已发布
+- 一句话定位：先理解 Autoware 如何用 microautonomy 拆分能力、用三类接口划清边界，再用 Core / Universe / Index 与 `.repos` 文件族把多个仓库固定到同一个版本。
 - 本节精要 / 研究要点：
-  - Core 由 AWF 维护；Universe 依赖 Core，Core 不反向依赖 Universe
-  - Autoware Index 是社区扩展包注册表，可用 aw-index-cli 生成 .repos
-  - 关键仓库：autoware_core、autoware_universe、autoware_launch、autoware_adapi_msgs；外层 autoware 元仓库聚合引用
-  - 版本由 .repos + Git tag 固定：Autoware 2.0.0 对应 Core 1.10.0、Universe 0.53.1
+  - microautonomy 把自动驾驶拆成可替换的小能力，靠清晰接口组合；代价是数据路径开销，强调可预测的实时性
+  - 三类接口：AD API 面向外部应用，组件接口连接内部组件，局部接口留在组件内部；AD API 实现本身也是组件
+  - Core 由 AWF 维护、是质量基线；Universe 依赖 Core，Core 不反向依赖；Index 是社区扩展包注册表
+  - 关键仓库：autoware 元仓库用 `repositories/*.repos` 固定版本；2.0.0 中 core 1.10.0、universe 0.53.1、launch 0.53.0
+  - `.repos` 文件族：autoware / nightly / tools / simulator / extra-packages / autoware-index；Index 文件本地生成且被 Git 忽略
+  - 发布四步：先发子仓库 → 更新 `autoware.repos` 引用 → 系统测试与 CI → 发布 Autoware；Autoware 版本不等于 core 版本
+  - 2.0.0 尚未提供独立 CUDA 层；共享 GPU 基础包仍随 Universe 构建
 - 前置：A1 架构总览（/architecture/）
 - 官方引用：
   - https://docs.autoware.org/main/design/autoware-concepts/
+  - https://docs.autoware.org/main/design/autoware-concepts/core-package-inclusion-criteria/
+  - https://docs.autoware.org/main/design/autoware-concepts/difference-from-ai-and-auto/
   - https://docs.autoware.org/main/design/repository-structure/
   - https://docs.autoware.org/main/design/repos-files/
   - https://docs.autoware.org/main/design/versioning-and-release/
+  - https://docs.autoware.org/main/design/autoware-architecture-v1/interfaces/
+  - https://docs.autoware.org/main/installation/autoware/autoware-index/
+  - https://github.com/autowarefoundation/autoware/blob/2.0.0/repositories/autoware.repos
 
 #### A3 架构 2.0：生成器—选择器（Architecture 2.0: Generator–Selector）
 

@@ -37,7 +37,7 @@ description: Autoware 2.0.0 的分层全景：microautonomy、Core/Universe/Inde
 | 顺序 | 页面 | 为什么读 | 读完应能回答 |
 |---:|---|---|---|
 | 1 | [架构总览](/architecture/)（本页） | 建立全局坐标与术语 | 七栈是什么？架构 2.0 在 2.0.0 中落地到哪一步？ |
-| 2 | 核心概念与仓库模型 | 理解设计理念与代码组织 | microautonomy 的代价是什么？Universe 为什么依赖 Core？ |
+| 2 | [核心概念与仓库模型](/architecture/concepts-repos) | 理解设计理念与代码组织 | microautonomy 的代价是什么？Universe 为什么依赖 Core？ |
 | 3 | 接口设计 | 先建立“边界”意识 | 三类接口是什么？四种通信方式如何映射到 ROS 2？ |
 | 4 | 架构 2.0：生成器—选择器 | 看清规则规划与学习规划的关系 | `rule_based` 与 `diffusion_planner` 分别什么时候运行？ |
 | 5 | 组件栈（上） | 理解前端四个组件 | 传感、地图、定位、感知各向下游输出什么？ |
@@ -48,8 +48,8 @@ description: Autoware 2.0.0 的分层全景：microautonomy、Core/Universe/Inde
 
 | 维度 | 核心结论 | 继续阅读 |
 |---|---|---|
-| 设计理念 | microautonomy：用一组小而可替换的能力组合出不同车型与用例 | 核心概念与仓库模型 |
-| 仓库组织 | Core 是质量基线；Universe 依赖 Core；Index 是社区扩展包注册表 | 核心概念与仓库模型 |
+| 设计理念 | microautonomy：用一组小而可替换的能力组合出不同车型与用例 | [核心概念与仓库模型](/architecture/concepts-repos) |
+| 仓库组织 | Core 是质量基线；Universe 依赖 Core；Index 是社区扩展包注册表 | [核心概念与仓库模型](/architecture/concepts-repos) |
 | 架构 1.0 | 七栈分层：Sensing、Map、Localization、Perception、Planning、Control、Vehicle | 组件栈（上）、组件栈（下） |
 | 架构 2.0 | Generator 输出候选轨迹，Selector 做安全检查与排序；2.0.0 中仅单个生成器生效 | 架构 2.0 |
 | 接口 | 三类接口（AD API / 组件 / 局部）与四种通信方式 | 接口设计 |
@@ -87,7 +87,7 @@ description: Autoware 2.0.0 的分层全景：microautonomy、Core/Universe/Inde
 - **AD API**：面向外部系统（车队管理、HMI、远程操作等）的稳定接口。
 - **组件接口**：Autoware 内部组件之间的约定，例如感知向规划发送目标、规划向控制发送轨迹。
 
-更细的接口分类见 接口设计，仓库组织见 核心概念与仓库模型。
+更细的接口分类见 接口设计（整理中），仓库组织见 [核心概念与仓库模型](/architecture/concepts-repos)。
 
 ## 3. 仓库模型：Core / Universe / Index
 
@@ -121,7 +121,7 @@ Autoware 的软件生态按层组织，在质量保障与社区创新之间取�
 | `agnocast` | 兼容 `rclcpp` 的零拷贝进程间通信中间件 | 用于实时性相关场景 |
 | `autoware_system_designer` | 用 YAML 描述节点、模块与连接并生成产物 | 可用于生成启动文件、图示与参数模板 |
 
-> 版本锚点：Autoware 2.0.0 对应的核心版本为 `autoware_core` 1.10.0、`autoware_universe` 0.53.1；具体版本由 `.repos` 文件与发布标签固定。更完整的仓库关系与文件族见 核心概念与仓库模型。
+> 版本锚点：Autoware 2.0.0 对应的核心版本为 `autoware_core` 1.10.0、`autoware_universe` 0.53.1；具体版本由 `.repos` 文件与发布标签固定。更完整的仓库关系与文件族见 [核心概念与仓库模型](/architecture/concepts-repos)。
 
 ## 4. 七栈全景（交互）
 
@@ -172,7 +172,7 @@ Sensing ──► Map / Localization / Perception ──► Planning ──► C
 | 你的目标 | 先读 | 再读 | 对应路线 |
 |---|---|---|---|
 | 第一次跑起来 | 安装总览 → Docker 安装 → 数据准备 | 规划仿真主流程 → 基础场景 → Rosbag 回放 → AWSIM | 快速跑通 |
-| 理解系统设计 | 本页 → 核心概念与仓库模型 → 接口设计 | 架构 2.0 → 组件栈（上） → 组件栈（下） → 启动与运行 | 架构理解 |
+| 理解系统设计 | 本页 → [核心概念与仓库模型](/architecture/concepts-repos) → 接口设计 | 架构 2.0 → 组件栈（上） → 组件栈（下） → 启动与运行 | 架构理解 |
 | 部署到实车 | 教程总览 → 实车集成总体流程 | 车辆/传感模型与标定 → 车辆接口 → 建图与地图 → 启动调参与评测 | 实车集成 |
 | 用数据与模型 | 数据集总览 → 数据集详解与下载 | 模型训练与部署 → 数据匿名化 → 场景评测 | 数据与模型 |
 | 查漏补缺 / 查术语 | 知识图谱 → 官方文档全景索引 | 学习路线 → 术语速查表 → 命令速查卡 | 全路线辅助 |
@@ -194,6 +194,7 @@ Sensing ──► Map / Localization / Perception ──► Planning ──► C
 
 - [首页总览](/)
 - 本页：[架构总览](/architecture/)
+- [核心概念与仓库模型](/architecture/concepts-repos)
 - 其它页面与知识图谱正在整理中，完成后会补充对应链接。
 
 ## 原始文档引用

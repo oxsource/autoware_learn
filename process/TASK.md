@@ -39,9 +39,9 @@
 ### 当前状态
 
 - **当前阶段**：M2 内容与组件（进行中）
-- **当前任务**：`A2` 核心概念与仓库模型（下一步立即执行）
-- **下一步顺序**：`A2` → `A3` → `A4` → `A5` → `CA1`
-- **已完成里程碑**：M0（基线冻结）、M1（地基可预览，4 个基础组件 + 41 路由占位，验收记录见第 8 节）；M2 已完成 `H1`、`A1`
+- **当前任务**：`A3` 架构 2.0：生成器—选择器（下一步立即执行）
+- **下一步顺序**：`A3` → `A4` → `A5` → `CA1`
+- **已完成里程碑**：M0（基线冻结）、M1（地基可预览，4 个基础组件 + 41 路由占位，验收记录见第 8 节）；M2 已完成 `H1`、`A1`、`A2`
 - **目录策略**：正式页面在 `docs/`（当前仅首页与 `/architecture/`）；研究单文件 `process/RESEARCH.md`；过程文档 `process/`；附件 `docs/public/<模块>/` → `dist/<模块>/`
 - **已冻结基线**：`autoware-documentation` `main` @ `61389adf4fdea0545d77d3b02f668a39f91d351c`（2026-12-17 提交，2026-12-18 快照）/ Autoware 2.0.0
 - **必需口径速记**：
@@ -67,11 +67,11 @@
 |---|---:|---:|---:|---:|---|
 | M0 方案冻结与基线 | 4 | 4 | 0 | 0 | `[x]` 已完成 |
 | M1 地基可预览 | 16 | 16 | 0 | 0 | `[x]` 已完成 |
-| M2 内容与组件 | 67 | 2 | 0 | 65 | `[~]` 进行中 |
+| M2 内容与组件 | 67 | 3 | 0 | 64 | `[~]` 进行中 |
 | M3 部署与最终验收 | 10 | 0 | 0 | 10 | `[ ]` 待办 |
-| **合计** | **97** | **22** | **0** | **75** | — |
+| **合计** | **97** | **23** | **0** | **74** | — |
 
-交付物进度：正式页面 2/41（`H1`、`A1` 已发布；其余 39 页研究要点合并至 `process/RESEARCH.md`，不生成占位 md）；交互组件完整度 1/23（`HomeLanding` 完整；`ArchLayers` 为基础版；`PageIndex`、`KnowledgeGraph` 暂未启用）；附件目录：7 个模块已在 `docs/public/<模块>/` 预留并映射到 `dist/<模块>/`；部署文件 0/4；README 0/1。
+交付物进度：正式页面 3/41（`H1`、`A1`、`A2` 已发布；其余 38 页研究要点合并至 `process/RESEARCH.md`，不生成占位 md）；交互组件完整度 1/23（`HomeLanding` 完整；`ArchLayers` 为基础版；`PageIndex`、`KnowledgeGraph` 暂未启用）；附件目录：7 个模块已在 `docs/public/<模块>/` 预留并映射到 `dist/<模块>/`；部署文件 0/4；README 0/1。
 
 ---
 
@@ -122,7 +122,7 @@
 |---|---|---|---|---|---|
 | H1 | 首页完整内容 | `docs/index.md` + `HomeLanding` 完整 | 六方向精要总结、4 步推荐路径、事实卡、方向入口、知识图谱入口卡片（41 节点 / 55 依赖边 / 7 分组 / 4 路线） | M1-16 | `[x]` |
 | A1 | 架构总览 | `/architecture/` | 定位与能力、microautonomy、Core/Universe/Index、七栈全景、阅读地图 | M1-16 | `[x]` |
-| A2 | 核心概念与仓库模型 | `/architecture/concepts-repos` | 组件接口 vs AD API、仓库演进、关键仓库表、`.repos` 文件族、发布流程 | M1-16 | `[ ]` |
+| A2 | 核心概念与仓库模型 | `/architecture/concepts-repos` | 组件接口 vs AD API、仓库演进、关键仓库表、`.repos` 文件族、发布流程 | M1-16 | `[x]` |
 | A3 | 架构 2.0：生成器—选择器 | `/architecture/architecture-v2` | 固定管线 vs generator–selector、`planning_setting`、Selector 未启用、Diffusion Planner、AI 模型 | M1-16 | `[ ]` |
 | A4 | 组件栈（上） | `/architecture/components-environment` | Sensing / Map / Localization / Perception 输入输出与目录结构 | M1-16 | `[ ]` |
 | A5 | 组件栈（下） | `/architecture/components-planning` | Planning / Control / Vehicle interface、MRM、command gate、operation mode | M1-16 | `[ ]` |
@@ -291,3 +291,4 @@
 | 2026-12-18 | 完成 M2-H1：补齐首页知识图谱入口卡片；确认六方向入口、六方向精要、4 步路径、事实卡与导航；`npm run build` 与桌面/手机截图验证通过 |
 | 2026-12-18 | 完成 M2-A1 架构总览：补齐学习目标、本节精要、必读顺序、一页速览表、定位与能力、microautonomy、Core/Universe/Index 与关键仓库、ArchLayers 七栈交互、架构 2.0 在 2.0.0 的真实状态、全站阅读地图、常见误区与原始文档引用；桌面/手机截图验证通过 |
 | 2026-12-19 | 目录策略调整：`PLAN.md`、`TASK.md` 移入 `process/`；新增单文件研究汇总 `process/RESEARCH.md`；移除 `docs/` 下 39 个占位 md（仅保留已发布首页与 A1）；`docs/public/<模块>/` 预留附件目录并映射到 `dist/<模块>/`；站点导航与首页链接仅指向已发布页面 |
+| 2026-12-19 | 完成 M2-A2 核心概念与仓库模型：交付 `/architecture/concepts-repos`；覆盖 microautonomy、三类接口（组件接口 vs AD API）、Autoware.AI/Auto/Core-Universe 演进、Core/Universe/Index 嵌套与依赖图、Core 入选门槛、2.0.0 关键仓库固定版本、`.repos` 文件族与 Index 用法、版本与发布流程、常见误区；已加入侧边栏/首页发布集并更新 A1 链接；构建与桌面/手机截图验证通过 |

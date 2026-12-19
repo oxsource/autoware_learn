@@ -38,7 +38,10 @@ export default defineConfig({
       '/architecture/': [
         {
           text: '一、架构设计',
-          items: [{ text: '架构总览', link: '/architecture/' }]
+          items: [
+            { text: '架构总览', link: '/architecture/' },
+            { text: '核心概念与仓库模型', link: '/architecture/concepts-repos' }
+          ]
         }
       ]
     },
