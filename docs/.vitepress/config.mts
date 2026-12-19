@@ -1,18 +1,20 @@
 import { defineConfig } from 'vitepress'
 
+const base = process.env.BASE_PATH || '/'
+
 export default defineConfig({
   lang: 'zh-CN',
   title: 'Autoware 中文学习手册',
   description:
     'Autoware 中文学习手册：从学习整理的角度整合架构设计、安装、仿真、教程、参考设计与数据集六个方向的知识，仅发布已完成的正式页面。',
-  base: process.env.BASE_PATH || '/',
+  base,
   cleanUrls: true,
   appearance: true,
   lastUpdated: false,
   ignoreDeadLinks: false,
 
   head: [
-    ['link', { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }],
+    ['link', { rel: 'icon', type: 'image/svg+xml', href: `${base}favicon.svg` }],
     ['meta', { name: 'theme-color', content: '#3f2ee3' }],
     ['meta', { name: 'author', content: 'Autoware 中文学习手册' }],
     [

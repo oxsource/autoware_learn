@@ -38,10 +38,10 @@
 
 ### 当前状态
 
-- **当前阶段**：M2 内容与组件（已完成，验收 V1–V4 通过）→ M3 部署与最终验收（进行中，部署四项已完成）
-- **当前任务**：`M3-05` 使用说明 `README.md`（下一步立即执行）
-- **下一步顺序**：`M3-05` → `M3-06` → `M3-07` → `M3-08` → `M3-09` → `M3-10`（本批已完成 `V1`–`V4` 与 `M3-01`–`M3-04`；剩余 6 个 M3 收尾任务待继续）
-- **已完成里程碑**：M0（基线冻结）、M1（地基可预览，4 个基础组件 + 41 路由占位，验收记录见第 8 节）、M2（内容与组件完成并验收通过：`H1`、`A1`–`A7`、`CA1`–`CA6`、`I1`–`I6`、`CI1`–`CI3`、`S1`–`S8`、`CS1`–`CS3`、`T1`–`T8`、`CT1`–`CT2`、`R1`–`R3`、`D1`–`D3`、`CR1`–`CR4`、`K1`、`K2`–`K5`、`CK1`–`CK4`、`V1`–`V4`）；M3 部分完成 `M3-01`–`M3-04`
+- **当前阶段**：全部阶段已完成（M0 方案冻结 → M1 地基 → M2 内容与组件 → M3 部署与最终验收）
+- **当前任务**：无（97/97 全部完成，交付收尾完成）
+- **下一步顺序**：无（M0–M3 全部完成；后续按需维护内容、升级依赖或扩充页面，沿用本文件状态与验收约定）
+- **已完成里程碑**：M0（基线冻结）、M1（地基可预览，4 个基础组件 + 41 路由占位，验收记录见第 8 节）、M2（内容与组件完成并验收通过：`H1`、`A1`–`A7`、`CA1`–`CA6`、`I1`–`I6`、`CI1`–`CI3`、`S1`–`S8`、`CS1`–`CS3`、`T1`–`T8`、`CT1`–`CT2`、`R1`–`R3`、`D1`–`D3`、`CR1`–`CR4`、`K1`、`K2`–`K5`、`CK1`–`CK4`、`V1`–`V4`）、M3（部署与最终验收完成：`M3-01`–`M3-10` 全部通过）
 - **目录策略**：正式页面在 `docs/`（41/41 全部发布：首页、架构设计 7 页 A1–A7、安装 6 页 I1–I6、仿真 8 页 S1–S8、教程 8 页 T1–T8、参考设计 3 页 R1–R3、数据集 3 页 D1–D3 与知识索引 5 页 K1–K5）；研究单文件 `process/RESEARCH.md`；过程文档 `process/`；附件 `docs/public/<模块>/` → `dist/<模块>/`
 - **已冻结基线**：`autoware-documentation` `main` @ `61389adf4fdea0545d77d3b02f668a39f91d351c`（2026-12-17 提交，2026-12-18 快照）/ Autoware 2.0.0
 - **必需口径速记**：
@@ -49,7 +49,7 @@
   - 版本锚点：官方文档 `main` 分支 / Autoware 2.0.0（2026-12-18 快照）
   - 定位：学习整理站点，不取代官方文档；每页末尾保留相关原始文档引用链接
   - 双端：PC（1280/1440px）与手机（360/390px）均需阅读与操作友好
-  - 提交基线：`26e9be4`（以 `git log --oneline -3` 实际结果为准）
+  - 提交基线：以 `git log --oneline -3` 实际结果为准（M3-10 最终交付提交为最新提交）
 
 ### 上下文恢复卡（可直接粘贴到新会话）
 
@@ -68,10 +68,10 @@
 | M0 方案冻结与基线 | 4 | 4 | 0 | 0 | `[x]` 已完成 |
 | M1 地基可预览 | 16 | 16 | 0 | 0 | `[x]` 已完成 |
 | M2 内容与组件 | 67 | 67 | 0 | 0 | `[x]` 已完成 |
-| M3 部署与最终验收 | 10 | 4 | 0 | 6 | `[~]` 进行中 |
-| **合计** | **97** | **91** | **0** | **6** | — |
+| M3 部署与最终验收 | 10 | 10 | 0 | 0 | `[x]` 已完成 |
+| **合计** | **97** | **97** | **0** | **0** | — |
 
-交付物进度：正式页面 41/41 全部发布（`H1`、`A1`–`A7`、`I1`–`I6`、`S1`–`S8`、`T1`–`T8`、`R1`–`R3`、`D1`–`D3`、`K1`–`K5`；无占位 md）；交互组件完整度 23/23（`KnowledgeGraph` 完成 CK1：方向/优先级筛选、搜索含 keyPoints、邻接高亮与前置/后续详情、拖拽/缩放/重置、空结果提示、待发布禁用与发布集统一；`GlossaryTable` 完成 CK2：8 组筛选/搜索/重置/跳转；`OfficialIndex` 完成 CK3：方向/优先级/关键词筛选 + 本站页面映射；`PageIndex` 完成 CK4：全部 41 页按方向/关键词索引并接入 K1）；附件目录：7 个模块已在 `docs/public/<模块>/` 预留并映射到 `dist/<模块>/`；部署文件 4/4（GitHub Pages `build.yml` + `deploy.yml`、`deploy/nginx.conf`、`deploy/Dockerfile`、`deploy/README.md` 全部完成）；README 0/1。
+交付物进度：正式页面 41/41 全部发布（`H1`、`A1`–`A7`、`I1`–`I6`、`S1`–`S8`、`T1`–`T8`、`R1`–`R3`、`D1`–`D3`、`K1`–`K5`；无占位 md）；交互组件完整度 23/23（`KnowledgeGraph` 完成 CK1：方向/优先级筛选、搜索含 keyPoints、邻接高亮与前置/后续详情、拖拽/缩放/重置、空结果提示、待发布禁用与发布集统一；`GlossaryTable` 完成 CK2：8 组筛选/搜索/重置/跳转；`OfficialIndex` 完成 CK3：方向/优先级/关键词筛选 + 本站页面映射；`PageIndex` 完成 CK4：全部 41 页按方向/关键词索引并接入 K1）；附件目录：7 个模块已在 `docs/public/<模块>/` 预留并映射到 `dist/<模块>/`；部署文件 4/4（GitHub Pages `build.yml` + `deploy.yml`、`deploy/nginx.conf`、`deploy/Dockerfile`、`deploy/README.md` 全部完成，另含 `.dockerignore`）；README 1/1；全部 97/97 任务完成。
 
 ---
 
@@ -230,12 +230,12 @@
 | M3-02 | Nginx 配置 | `deploy/nginx.conf` | 静态托管、子路径、缓存与 clean URL/404 可用；`try_files` 支持根路径与 `/autoware-learn/` 子路径 | M2 完成 | `[x]` |
 | M3-03 | Docker 镜像 | `deploy/Dockerfile` | Node 22 构建 + Nginx 托管静态站点；支持根路径与 `BASE_PATH` 子路径构建，带健康检查 | M3-02 | `[x]` |
 | M3-04 | 部署说明 | `deploy/README.md` | 说明 GitHub Pages / Nginx / Docker / `BASE_PATH` 用法（含子路径步骤与验证清单） | M3-01～M3-03 | `[x]` |
-| M3-05 | 使用说明 | `README.md` | 启动、构建、目录、部署、来源与定位声明完整 | M2 完成 | `[ ]` |
-| M3-06 | 子路径构建验证 | `BASE_PATH=/autoware-learn/` 构建 | 子路径下路由与静态资源正常加载 | M3-01～M3-03 | `[ ]` |
-| M3-07 | 全站最终构建/路由检查 | 检查记录 | 41 路由 200、每页有 H1、无控制台错误、内部与图谱动态链接 0 死链 | M3-05 | `[ ]` |
-| M3-08 | 双端与交互最终验收 | 验收矩阵记录 | PC/手机全 41 路由无页面级横向溢出；亮/暗色；图谱桌面与触控/列表视图复测通过 | M3-07 | `[ ]` |
-| M3-09 | 官方链接与事实核对 | 核对记录 | 抽查 20+ 官方链接与 `autoware-documentation` 源码/官网路径一致；关键版本事实与 PLAN 第 0 节一致 | M3-07 | `[ ]` |
-| M3-10 | 交付收尾 | TASK/PLAN 更新与最终提交 | TASK 全部状态与进度总览同步；PLAN 各阶段执行记录更新；最终提交 | M3-01～M3-09 | `[ ]` |
+| M3-05 | 使用说明 | `README.md` | 启动、构建、目录、部署、来源与定位声明完整（含快速开始、41 页内容地图、目录、功能、部署速览、交付验证与原创/许可声明） | M2 完成 | `[x]` |
+| M3-06 | 子路径构建验证 | `BASE_PATH=/autoware-learn/` 构建 | 子路径下路由与静态资源正常加载（42 HTML、41 路由 200、资产/favicon/logo 200、SPA 导航正常；修复 favicon 未带 base 的问题） | M3-01～M3-03 | `[x]` |
+| M3-07 | 全站最终构建/路由检查 | 检查记录 | 41 路由 200、每页有 H1、无控制台错误、内部与图谱动态链接 0 死链（42 HTML、2585 链接/874 锚点 0 错误、41 路由 0 控制台错误） | M3-05 | `[x]` |
+| M3-08 | 双端与交互最终验收 | 验收矩阵记录 | PC/手机全 41 路由无页面级横向溢出；亮/暗色；图谱桌面与触控/列表视图复测通过（492 次最终视口检查 0 问题；图谱筛选/搜索/缩放/跳转/列表切换复测通过） | M3-07 | `[x]` |
+| M3-09 | 官方链接与事实核对 | 核对记录 | 抽查 20+ 官方链接与 `autoware-documentation` 源码/官网路径一致；关键版本事实与 PLAN 第 0 节一致（161 条官方 docs 链接全部匹配本地源码；28 条实测 200；关键事实核对 0 偏差） | M3-07 | `[x]` |
+| M3-10 | 交付收尾 | TASK/PLAN 更新与最终提交 | TASK 全部状态与进度总览同步；PLAN 各阶段执行记录更新；最终提交（97/97 完成） | M3-01～M3-09 | `[x]` |
 
 ---
 
@@ -292,13 +292,19 @@
 - V3 截图抽查：首页 1440 亮/暗、launch-tuning 宽表 1280、datasets/catalog 1280 亮/暗、catalog 390/360、knowledge 390（列表）与 1440 暗色，构图/表格滚动/代码换行/卡片堆叠正常；截图存 `/tmp/opencode/aw_shots/v3_*`。
 - V4：本记录、TASK 进度与状态、PLAN M2 执行状态同步并提交。
 
-### M3 部署与最终验收（2026-12-19，进行中，M3-01–M3-04 完成）
+### M3 部署与最终验收（2026-12-19，完成，M3-01–M3-10）
 
 - M3-01 GitHub Pages：新增 `build.yml`（`v*` tag 与 `workflow_dispatch` 触发，Node 22 + `npm ci`，自动计算 `/repo/` 或 `/` base path，支持仓库变量 `BASE_PATH` 覆盖；上传 `site-dist` 1 天）与 `deploy.yml`（`workflow_run` 成功后下载同次构建产物，经 `configure-pages` / `upload-pages-artifact` / `deploy-pages` 部署）；YAML 经 Ruby YAML 解析器语法校验通过。
 - M3-02 Nginx：`deploy/nginx.conf` 提供静态托管、gzip、安全响应头、`try_files` clean URL、`/assets/` 正则长期缓存（根路径与 `/autoware-learn/` 子路径均可匹配）、图片/字体缓存与自定义 404；README 给出根路径与子路径部署步骤。当前环境无 `nginx` 可执行文件，未运行 `nginx -t`。
 - M3-03 Docker：`deploy/Dockerfile` 为 Node 22-alpine 构建 + nginx:1.27-alpine 运行；支持根路径与 `--build-arg BASE_PATH=/autoware-learn/` 子路径（构建阶段自动摆放目录、复制 404、健康检查使用 `BASE_PATH`）；新增 `.dockerignore` 排除宿主 `node_modules`、构建产物、缓存、`.git` 与 `process/`，避免本地构建时覆盖容器内依赖。本机无 `docker`/`podman`，未能实际构建镜像；已用脚本验证子路径目录摆放逻辑与 Dockerfile 指令检查。
 - M3-04 部署说明：`deploy/README.md` 完成，覆盖构建产物与 `BASE_PATH`、GitHub Pages 首次配置/base 规则/变量覆盖、Nginx 根路径与子路径、Docker 根路径与子路径、部署后验证清单、回滚与更新。
-- 批次说明：部署资产已验证但未进行实际 GitHub Actions 触发与容器构建（依赖远端/本机 Docker）；相关限制已记录，M3-06 子路径构建验证与 M3-07 全站最终构建/路由检查待后续执行。
+- 阶段说明：M3-01–M3-04 部署资产已验证；受本机环境限制，未进行实际 GitHub Actions 触发、容器镜像构建与 `nginx -t`，限制已在 M3-01–M3-03 记录；M3-06 子路径构建与 M3-07 全站最终检查在后续任务中执行。
+- M3-05 使用说明：新增 `README.md`，覆盖项目定位、官方基线、快速开始（Node 22 / `npm ci` / dev/build/preview）、`BASE_PATH`、41 页内容地图、目录结构、23 个交互组件与双端/暗色能力、GitHub Pages/Nginx/Docker 部署速览、最终交付验证、来源/原创/许可与免责声明。
+- M3-06 子路径构建验证：`BASE_PATH=/autoware-learn/ npm run build` 通过，42 HTML（41 页 + 404）；子路径链接/锚点检查 2585/874 项 0 错误；用支持前缀与 clean URL 的本地静态服务器验证 41 条带前缀路由全部 200，首页引用的资产、`favicon.svg`、`logo.svg` 全部 200，根路径返回 404 符合预期；Firefox 验证首页与知识图谱（41 节点）样式加载（2 个 stylesheet）、导航与 SPA 点击跳转（`/autoware-learn/datasets/`）正常。修复 `config.mts` head 中 favicon 硬编码 `/favicon.svg`：改为 `${base}favicon.svg`，子路径下生成的 favicon 为 `/autoware-learn/favicon.svg`。
+- M3-07 全站最终构建/路由检查（根路径最终构建）：`npm run build` 通过（VitePress 1.6.4，约 2.6s）；42 HTML（41 正式页 + 404）；链接检查 2585 内部链接/874 锚点/436 外链 0 错误；41 条路由全部 HTTP 200、每页唯一 H1；Firefox 逐路由打开 41 页控制台审计（`devtools.console.stdout.content`）0 个 JavaScript/console/resource 错误（修复 favicon 后重新构建）。
+- M3-08 双端与交互最终验收：在最终根路径构建上复跑，Marionette 41 路由 × 1280/1440 × 亮/暗共 328 次 + 精确 360/390 视口 iframe 41 路由 × 亮/暗共 164 次，总计 492 次：0 页面级横向溢出、0 缺 H1、0 表/代码块截断；知识图谱桌面 41 节点、筛选「架构设计」后 7/41、关键词搜索 1/41、缩放 1→1.15 与重置、键盘 Enter 跳转首页；窄屏默认列表 41 卡片、搜索 Docker 4 卡片、图谱/列表切换与卡片跳转 `/architecture/` 正常；主题切换按钮与亮/暗样式正常。
+- M3-09 官方链接与事实核对：站点页面中 161 条唯一 `docs.autoware.org/main/...` 链接全部匹配 `/tmp/opencode/autoware-documentation/docs` 下的本地官方 md 源码（0 缺失）；抽查 28 条官方链接（覆盖各板块，含 docs、GitHub 仓库/2.0.0 tag）实测全部 HTTP 200（其中 2 条首次超时、重试后 200）；官方文档基线 HEAD=`61389adf4fdea0545d77d3b02f668a39f91d351c`（提交 2026-12-17T13:08:25+03:00）与 PLAN 一致；GitHub 标签 `2.0.0` 存在、release `published_at=2026-10-29T10:15:51Z`；`autoware.repos` 2.0.0 中 `autoware_core=1.10.0`、`autoware_universe=0.53.1`、`autoware_launch=0.53.0`，`tools.repos` 的 `autoware_tools=0.8.0`、`simulator.repos` 的 `scenario_simulator_v2=22.0.0`；平台 Ubuntu 22.04/Humble + 24.04/Jazzy、amd64/arm64、8 核/16GB/4GB GPU 可选；规划仿真默认 15 km/h 与 `max_vel`；`planning_setting` 为 `rule_based`/`diffusion_planner` 且 Selector 未启动；2.0.0 模型按变体目录布局与 Core CUDA 无 2.0.0 旧 release tag——均与官方源码一致，无需改稿。
+- M3-10 交付收尾：TASK/PLAN 更新为 97/97 完成；最终提交后工作区干净。M0–M3 全部完成。
 
 ## 9. 变更日志
 
@@ -385,3 +391,9 @@
 | 2026-12-19 | 完成 M3-02 Nginx 配置：新增 `deploy/nginx.conf`，覆盖根路径/子路径静态托管、clean URL `try_files`、`/assets/` 与图片缓存、gzip/安全头与自定义 404；`deploy/README.md` 同步部署步骤 |
 | 2026-12-19 | 完成 M3-03 Docker 镜像：新增 `deploy/Dockerfile`（Node 22 构建 + Nginx 1.27 运行，多阶段、健康检查）与 `.dockerignore`；支持根路径与 `BASE_PATH` 子路径构建（自动摆放子路径目录与 404）；本机无 Docker/Nginx，已记录验证限制；记录 D-003 |
 | 2026-12-19 | 完成 M3-04 部署说明：新增 `deploy/README.md`，覆盖 GitHub Pages（含自定义域名/变量覆盖）、Nginx 根路径与子路径、Docker 根路径与子路径、`BASE_PATH`、验证清单与回滚更新；M3-01–M3-04 完成，M3 进度 4/10、总进度 91/97，下一任务 M3-05 README |
+| 2026-12-19 | 完成 M3-05 使用说明：新增 `README.md`，含定位/基线/快速开始/内容地图/目录/功能/部署速览/交付验证/来源与许可声明 |
+| 2026-12-19 | 完成 M3-06 子路径构建验证：`BASE_PATH=/autoware-learn/` 构建通过，41 条带前缀路由与资产/favicon/logo 全 200、链接 0 错误、SPA 导航正常；修复 `config.mts` favicon 未带 `BASE_PATH` 的问题 |
+| 2026-12-19 | 完成 M3-07 全站最终构建/路由检查：根路径重建 42 HTML、2585 链接/874 锚点 0 错误、41 路由 200、每页 H1、41 页控制台审计 0 错误 |
+| 2026-12-19 | 完成 M3-08 双端与交互最终验收：最终构建复跑 492 次视口检查 0 问题；知识图谱桌面筛选/搜索/缩放/键盘跳转与窄屏列表/切换/卡片跳转复测通过；截图与检查记录见 `/tmp/opencode/m3_*` |
+| 2026-12-19 | 完成 M3-09 官方链接与事实核对：161 条官方 docs 链接全部匹配本地源码，28 条实测 200；基线、2.0.0 版本/仓库版本/硬件/15 km/h/planning_setting/模型布局等关键事实均一致 |
+| 2026-12-19 | 完成 M3-10 交付收尾：TASK/PLAN 全部同步为 97/97 完成并最终提交；M0–M3 阶段全部完成 |

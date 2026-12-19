@@ -1,6 +1,6 @@
 # Autoware 中文学习手册 · 实施方案与任务清单
 
-> 状态：**方案已确认（v2）· 实施中**（2026-12-18；目录与发布策略调整 2026-12-19；任务进度见 `process/TASK.md`，研究整理见 `process/RESEARCH.md`）
+> 状态：**方案已确认（v2）· 已完成（2026-12-19）**（2026-12-18 冻结；目录与发布策略调整 2026-12-19；M0–M3 全部完成，任务进度与验收记录见 `process/TASK.md`，研究整理见 `process/RESEARCH.md`）
 > 目标入口：
 > - <https://docs.autoware.org/main/design/>
 > - <https://docs.autoware.org/main/installation/>
@@ -32,7 +32,7 @@
   - 教程三部分：**Integrating Autoware**（实车集成 8 步：建仓库 → 车辆/传感器模型 → 车辆接口 → 建图 → 启动 → 调参 → AWSIM 集成 → 传感器集成）、**Training ML models**（红绿灯分类器 / CenterPoint 3D 检测 / YOLOX 红绿灯细检测，ONNX 部署）、**Others**（自定义消息、colcon 进阶、clang-tidy、依赖版本、调试、无 CUDA 运行、点云地图分片等）。
   - 参考设计：**Reference Design = Deployment Profile + Reference Software Stack**；决策树按技术成熟度（TRL 6 指南 vs TRL 7+ 生产）、环境、位置、车辆尺寸选型；指南含 PoV、LSA、Off-road、Racing robots（RoboRacer / GoKart）与其他示例（ITRI Bus、AutoSDV、Delivery vehicle）；另有 Meta-info / Tech-info 指标定义与参考硬件分类。
   - 数据集：**Istanbul Open Dataset**（Applanix POS LVX GNSS/INS + Hesai Pandar XT32 LiDAR，点云地图 + ROS 2 bag）、**Bus-ODD**（ISUZU 巴士：VLP16、2×VLP32C、Applanix POS LV 120、3×Lucid Vision Triton 5.4MP 相机、车辆状态，S3 约 10.9 GB）、**AutoCore.ai**（Ouster OS1-64 LiDAR 的 ROS 2 bag + pcap，约 553 MB）；匿名化工具 `autoware_rosbag2_anonymizer`（GroundingDINO + OpenCLIP + SAM 2 + YOLO）。
-- 站点工程目录 `/Users/moks/Develop/git/github/autoware_learn` 目前只有本 `PLAN.md`；评审确认后从 M1 开始逐步搭建。
+- 站点工程目录为 `/Users/moks/Develop/git/github/autoware_learn`；M0–M3 已全部完成并交付（41 个正式页面、23 个交互组件、GitHub Pages/Nginx/Docker 部署资产、使用与部署说明、最终验收记录见 `process/TASK.md`）。
 
 ---
 
@@ -372,7 +372,7 @@ autoware_learn/
 
 ### M3 部署与最终验收
 
-> 执行状态：`[~]` 进行中（2026-12-19；`M3-01`–`M3-04` 部署资产已完成：GitHub Pages 双 workflow、Nginx 配置、Dockerfile、部署说明；剩余 `M3-05`–`M3-10` 待执行；M3-01–M3-04 记录见 `TASK.md` 第 8 节）。
+> 执行状态：`[x]` 已完成（2026-12-19；`M3-01`–`M3-10` 全部完成：GitHub Pages 双 workflow、Nginx 配置、Dockerfile、部署说明、README、`BASE_PATH=/autoware-learn/` 子路径验证、全站最终构建/路由/控制台检查、492 次双端亮暗视口验收、161 条官方 docs 链接源码映射与 28 条实测、关键版本事实核对；详见 `TASK.md` 第 8 节）。
 
 - `npm run build` 通过；全站 41 个路由返回 200、每个内容页有 H1、无控制台错误；内部链接与图谱动态链接 0 死链。
 - **双端验收**：桌面端（1280/1440px）与手机端（360/390px）全站 41 个路由均能正常阅读与导航，无页面级横向溢出；亮/暗色抽查通过；表格、代码块、图示、卡片在手机端不截断、可滚动或自动堆叠；知识图谱在手机端支持触控拖拽/缩放与列表视图，桌面端拖拽/缩放/筛选/搜索/跳转复测通过。
