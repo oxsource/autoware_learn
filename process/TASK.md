@@ -1,8 +1,8 @@
 # TASK.md — Autoware 学习手册实施任务与进度
 
-> 方案与验收口径：`PLAN.md`（冲突时以 PLAN 为准，改动先登记在本文件「偏差与决策记录」）。
+> 方案与验收口径：`process/PLAN.md`（冲突时以 PLAN 为准，改动先登记在本文件「偏差与决策记录」）。
 > 用途：把实现拆成可独立完成、可验收的小任务，作为跨会话的上下文锚点；内容较多，一次只做一个任务，避免上下文失控。
-> 最近更新：2026-12-18
+> 最近更新：2026-12-19
 
 ---
 
@@ -31,6 +31,10 @@
 4. **提交粒度**：一个任务或同波次小任务一次提交；message 用 `feat:` / `docs:` / `fix:` / `chore:` 前缀；未经要求不 `amend` / `push`。
 5. **阶段门**：M0 确认完成 → M1 验收通过 → M2 全部完成（无占位）→ M3 最终验收；阶段切换时同步「进度总览」与「里程碑验收」。
 6. **变更管理**：发现与 PLAN 不一致时，先写入文末「偏差与决策记录」，再继续实现；不静默改变口径。
+7. **产物与过程隔离（2026-12-19 调整）**：
+   - 过程文档与未发布研究草稿只放 `process/`：`process/PLAN.md`、`process/TASK.md`、`process/RESEARCH.md`，不进入 `docs/` 与 `dist/`。
+   - `docs/` 只保存已完成并发布的正式页面；未完成页面**不生成占位 `.md`**，其研究要点统一记录在 `process/RESEARCH.md` 单文件中。
+   - 附件资料按模块放 `docs/public/<模块>/`（`architecture`、`installation`、`simulation`、`tutorials`、`reference-design`、`datasets`、`knowledge`），构建后出现在 `dist/<模块>/`；站点导航与页面链接只指向已发布页面。
 
 ### 当前状态
 
@@ -38,6 +42,7 @@
 - **当前任务**：`A2` 核心概念与仓库模型（下一步立即执行）
 - **下一步顺序**：`A2` → `A3` → `A4` → `A5` → `CA1`
 - **已完成里程碑**：M0（基线冻结）、M1（地基可预览，4 个基础组件 + 41 路由占位，验收记录见第 8 节）；M2 已完成 `H1`、`A1`
+- **目录策略**：正式页面在 `docs/`（当前仅首页与 `/architecture/`）；研究单文件 `process/RESEARCH.md`；过程文档 `process/`；附件 `docs/public/<模块>/` → `dist/<模块>/`
 - **已冻结基线**：`autoware-documentation` `main` @ `61389adf4fdea0545d77d3b02f668a39f91d351c`（2026-12-17 提交，2026-12-18 快照）/ Autoware 2.0.0
 - **必需口径速记**：
   - 规模：41 页 = 首页 1 + 架构 7 + 安装 6 + 仿真 8 + 教程 8 + 参考设计 3 + 数据集 3 + 知识索引 5
@@ -49,8 +54,9 @@
 ### 上下文恢复卡（可直接粘贴到新会话）
 
 ```text
-请先读 /Users/moks/Develop/git/github/autoware_learn/TASK.md 的「当前状态」与对应阶段任务表，
-再按 PLAN.md 对应小节执行下一个未完成任务。一次只做一个任务，完成后同步 TASK.md 状态、进度总览并提交。
+请先读 /Users/moks/Develop/git/github/autoware_learn/process/TASK.md 的「当前状态」与对应阶段任务表，
+再按 process/PLAN.md 对应小节执行下一个未完成任务。研究要点统一维护在 process/RESEARCH.md，
+不要向 docs/ 添加占位 md；一次只做一个任务，完成后同步 TASK.md 状态、进度总览并提交。
 ```
 
 ---
@@ -65,7 +71,7 @@
 | M3 部署与最终验收 | 10 | 0 | 0 | 10 | `[ ]` 待办 |
 | **合计** | **97** | **22** | **0** | **75** | — |
 
-交付物进度：页面完成度 2/41（`H1`、`A1` 完整；其余 39 页仍为占位）；交互组件完整度 1/23（`HomeLanding` 完整；`ArchLayers`、`PageIndex`、`KnowledgeGraph` 仍为基础版）；部署文件 0/4；README 0/1。
+交付物进度：正式页面 2/41（`H1`、`A1` 已发布；其余 39 页研究要点合并至 `process/RESEARCH.md`，不生成占位 md）；交互组件完整度 1/23（`HomeLanding` 完整；`ArchLayers` 为基础版；`PageIndex`、`KnowledgeGraph` 暂未启用）；附件目录：7 个模块已在 `docs/public/<模块>/` 预留并映射到 `dist/<模块>/`；部署文件 0/4；README 0/1。
 
 ---
 
@@ -96,7 +102,7 @@
 | M1-08 | 术语数据 | `docs/.vitepress/data/glossary.ts` | 80+ 中英术语、分组、解释（当前 133 条 / 8 组） | M1-02 | `[x]` |
 | M1-09 | 场景元数据 | `docs/.vitepress/data/scenarios.ts` | 基础/进阶场景、操作要点、快捷键、对应页面（7 个场景） | M1-05 | `[x]` |
 | M1-10 | 数据集元数据 | `docs/.vitepress/data/datasets.ts` | Istanbul / Bus-ODD / AutoCore.ai 传感器、格式、大小、下载与回放入口 | M1-05 | `[x]` |
-| M1-11 | 页面模板 + 41 路由占位 | `docs/**/*.md` 41 个页面 | 每页含一句话定位、本节精要（3–5 条）、原始文档引用占位；无 404 路由 | M1-02、M1-03、M1-05 | `[x]` |
+| M1-11 | 页面模板 + 41 路由占位 | `docs/**/*.md` 41 个页面 | 每页含一句话定位、本节精要（3–5 条）、原始文档引用占位；无 404 路由（2026-12-19 调整：占位 md 已移除，正式页面按 M2 逐个生成，研究要点合并至 `process/RESEARCH.md`） | M1-02、M1-03、M1-05 | `[x]` |
 | M1-12 | `HomeLanding` 基础 | `theme/components/HomeLanding.vue` | Hero、六方向入口卡片、事实卡、主按钮可点击；PC/手机可用 | M1-05、M1-11 | `[x]` |
 | M1-13 | `PageIndex` 基础 | `theme/components/PageIndex.vue` | 按方向/关键词筛选全部页面并跳转 | M1-05、M1-11 | `[x]` |
 | M1-14 | `KnowledgeGraph` 基础 | `theme/components/KnowledgeGraph.vue` | 节点着色、筛选、搜索、拖拽、缩放、重置、点击跳转、手机列表视图基础 | M1-05、M1-11 | `[x]` |
@@ -284,3 +290,4 @@
 | 2026-12-18 | 完成 M1：搭建 VitePress 站点、主题与数据层；建立 41 路由占位；交付 HomeLanding / ArchLayers / PageIndex / KnowledgeGraph 基础版；完成构建、路由与双端截图验收 |
 | 2026-12-18 | 完成 M2-H1：补齐首页知识图谱入口卡片；确认六方向入口、六方向精要、4 步路径、事实卡与导航；`npm run build` 与桌面/手机截图验证通过 |
 | 2026-12-18 | 完成 M2-A1 架构总览：补齐学习目标、本节精要、必读顺序、一页速览表、定位与能力、microautonomy、Core/Universe/Index 与关键仓库、ArchLayers 七栈交互、架构 2.0 在 2.0.0 的真实状态、全站阅读地图、常见误区与原始文档引用；桌面/手机截图验证通过 |
+| 2026-12-19 | 目录策略调整：`PLAN.md`、`TASK.md` 移入 `process/`；新增单文件研究汇总 `process/RESEARCH.md`；移除 `docs/` 下 39 个占位 md（仅保留已发布首页与 A1）；`docs/public/<模块>/` 预留附件目录并映射到 `dist/<模块>/`；站点导航与首页链接仅指向已发布页面 |

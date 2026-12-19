@@ -18,14 +18,18 @@ const categoryPaths = {
   datasets: '/datasets/'
 } as const
 
+const publishedRoutes = new Set(['/', '/architecture/'])
+
 const directions = computed(() =>
   directionSummaries.map((direction) => {
     const category = categoryMap[direction.id]
+    const to = categoryPaths[direction.id]
     return {
       ...direction,
       color: category.color,
       soft: category.soft,
-      to: categoryPaths[direction.id],
+      to,
+      published: publishedRoutes.has(to),
       preview: direction.points.slice(0, 3)
     }
   })
@@ -34,13 +38,14 @@ const directions = computed(() =>
 const steps = computed(() =>
   quickSteps.map((step) => ({
     ...step,
-    links: resolvePages(step.pages)
+    links: resolvePages(step.pages).filter((link) => publishedRoutes.has(link.to))
   }))
 )
 
 const routes = computed(() =>
   learningRoutes.map((route) => ({
     ...route,
+    published: publishedRoutes.has('/knowledge/roadmap'),
     stages: route.stages.map((stage) => ({
       ...stage,
       links: resolvePages(stage.pages)
@@ -88,12 +93,12 @@ const facts = [
             每页先看<strong>「本节精要」</strong>抓住主线，需要深入时回到文末的<strong>原始文档引用</strong>。
           </p>
           <div class="hero-actions">
-            <a class="btn btn-primary" :href="withBase('/simulation/planning/lane-driving')">
-              先跑通仿真
+            <a class="btn btn-primary" :href="withBase('/architecture/')">
+              从架构总览开始
               <span aria-hidden="true">→</span>
             </a>
-            <a class="btn btn-ghost" :href="withBase('/knowledge/')">
-              查看知识图谱
+            <a class="btn btn-ghost" href="#facts">
+              关于本站
             </a>
           </div>
           <div class="hero-stats">
@@ -163,11 +168,13 @@ const facts = [
         <p>总览 → 细节 → 速查；每个板块首页提供必读顺序、速览表与常见误区。</p>
       </div>
       <div class="module-grid">
-        <a
+        <component
+          :is="direction.published ? 'a' : 'div'"
           v-for="(direction, index) in directions"
           :key="direction.id"
           class="module-card"
-          :href="withBase(direction.to)"
+          :class="{ 'is-pending': !direction.published }"
+          :href="direction.published ? withBase(direction.to) : undefined"
           :style="{ '--mod-color': direction.color, '--mod-soft': direction.soft }"
         >
           <div class="module-top">
@@ -179,34 +186,41 @@ const facts = [
           <ul class="module-list">
             <li v-for="point in direction.preview" :key="point">{{ point }}</li>
           </ul>
-          <span class="module-cta">进入{{ direction.title }} <span aria-hidden="true">→</span></span>
-        </a>
+          <span class="module-cta">
+            <template v-if="direction.published">
+              进入{{ direction.title }} <span aria-hidden="true">→</span>
+            </template>
+            <template v-else>内容整理中</template>
+          </span>
+        </component>
       </div>
 
       <div class="kg-entry">
         <div class="kg-entry-copy">
-          <span class="kicker">知识图谱入口</span>
+          <span class="kicker">知识图谱（整理中）</span>
           <h3>把 {{ pages.length }} 个页面连成一张可探索的图</h3>
           <p>
-            节点按方向着色、连线表示前置依赖；支持筛选、搜索、拖拽、缩放与点击跳转。
-            手机端自动切换为列表视图，配合 4 条学习路线按目标渐进。
+            知识图谱与学习路线将在对应正式页面完成后开放：节点按方向着色、连线表示前置依赖，
+            支持筛选、搜索、拖拽、缩放与点击跳转，手机端提供列表视图。
           </p>
           <div class="kg-entry-actions">
-            <a class="btn btn-primary" :href="withBase('/knowledge/')">
-              打开知识图谱 <span aria-hidden="true">→</span>
+            <a class="btn btn-primary" :href="withBase('/architecture/')">
+              先看架构总览 <span aria-hidden="true">→</span>
             </a>
-            <a class="btn btn-ghost" :href="withBase('/knowledge/roadmap')">
-              查看 4 条学习路线
-            </a>
-            <a class="btn btn-ghost" :href="withBase('/knowledge/official-index')">
-              官方文档全景索引
+            <a
+              class="btn btn-ghost"
+              href="https://docs.autoware.org/main/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              官方文档 ↗
             </a>
           </div>
         </div>
         <div class="kg-entry-stats">
           <div>
             <strong>{{ pages.length }}</strong>
-            <span>页面节点</span>
+            <span>规划节点</span>
           </div>
           <div>
             <strong>{{ edges.length }}</strong>
@@ -250,11 +264,12 @@ const facts = [
           <div class="path-body">
             <h3>{{ step.title }}</h3>
             <p>{{ step.desc }}</p>
-            <div class="path-links">
+            <div v-if="step.links.length" class="path-links">
               <a v-for="link in step.links" :key="link.to" :href="withBase(link.to)">
                 {{ link.label }} →
               </a>
             </div>
+            <span v-else class="path-pending">对应页面整理中</span>
           </div>
         </li>
       </ol>
@@ -268,11 +283,13 @@ const facts = [
           <p>完整总结与交互图谱见「知识索引」；这里的要点均可在文末官方引用中核对。</p>
         </div>
         <div class="summary-grid">
-          <a
+          <component
+            :is="direction.published ? 'a' : 'div'"
             v-for="direction in directions"
             :key="direction.id"
             class="summary-card"
-            :href="withBase(direction.to)"
+            :class="{ 'is-pending': !direction.published }"
+            :href="direction.published ? withBase(direction.to) : undefined"
             :style="{ '--sum-color': direction.color, '--sum-soft': direction.soft }"
           >
             <div class="summary-head">
@@ -284,11 +301,14 @@ const facts = [
             <ul>
               <li v-for="point in direction.points" :key="point">{{ point }}</li>
             </ul>
-            <span class="summary-cta">进入{{ direction.title }} →</span>
-          </a>
+            <span class="summary-cta">
+              <template v-if="direction.published">进入{{ direction.title }} →</template>
+              <template v-else>内容整理中</template>
+            </span>
+          </component>
         </div>
         <div class="section-link">
-          <a :href="withBase('/knowledge/')">查看知识图谱与完整六方向精要 →</a>
+          <a :href="withBase('/architecture/')">查看架构总览与七栈全景 →</a>
         </div>
       </div>
     </section>
@@ -300,11 +320,13 @@ const facts = [
         <p>每条路线都有阶段目标、必读页面与过关检查点，不必从头到尾线性阅读。</p>
       </div>
       <div class="route-grid">
-        <a
+        <component
+          :is="route.published ? 'a' : 'div'"
           v-for="(route, index) in routes"
           :key="route.id"
           class="route-card"
-          :href="withBase('/knowledge/roadmap')"
+          :class="{ 'is-pending': !route.published }"
+          :href="route.published ? withBase('/knowledge/roadmap') : undefined"
         >
           <div class="route-top">
             <span class="route-no">{{ String(index + 1).padStart(2, '0') }}</span>
@@ -316,12 +338,14 @@ const facts = [
           <ol class="route-stages">
             <li v-for="stage in route.stages" :key="stage.title">{{ stage.title }}</li>
           </ol>
-          <span class="route-cta">查看完整路线与检查点 →</span>
-        </a>
+          <span class="route-cta">
+            {{ route.published ? '查看完整路线与检查点 →' : '路线页面整理中' }}
+          </span>
+        </component>
       </div>
     </section>
 
-    <section class="section container">
+    <section id="facts" class="section container">
       <div class="fact-panel">
         <div class="fact-copy">
           <span class="kicker">学习整理，不取代官方文档</span>
@@ -333,11 +357,16 @@ const facts = [
             <strong>原始文档引用链接</strong>，方便核对与继续深入。
           </p>
           <div class="fact-actions">
-            <a class="btn btn-primary" :href="withBase('/knowledge/roadmap')">
-              查看学习路线
+            <a class="btn btn-primary" :href="withBase('/architecture/')">
+              从架构总览开始
             </a>
-            <a class="btn btn-ghost" :href="withBase('/knowledge/official-index')">
-              官方文档全景索引
+            <a
+              class="btn btn-ghost"
+              href="https://docs.autoware.org/main/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              查看官方文档 ↗
             </a>
           </div>
         </div>
@@ -827,6 +856,19 @@ const facts = [
   box-shadow: 0 20px 36px -28px var(--mod-color);
 }
 
+.module-card.is-pending,
+.summary-card.is-pending,
+.route-card.is-pending {
+  cursor: default;
+}
+
+.module-card.is-pending:hover,
+.summary-card.is-pending:hover,
+.route-card.is-pending:hover {
+  transform: none;
+  box-shadow: none;
+}
+
 .module-top {
   display: flex;
   align-items: center;
@@ -1045,6 +1087,13 @@ const facts = [
 
 .path-links a:hover {
   text-decoration: underline;
+}
+
+.path-pending {
+  display: inline-block;
+  margin-top: 9px;
+  font-size: 11.5px;
+  color: var(--vp-c-text-3);
 }
 
 /* summaries */

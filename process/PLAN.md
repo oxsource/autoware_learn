@@ -1,6 +1,6 @@
 # Autoware 中文学习手册 · 实施方案与任务清单
 
-> 状态：**方案已确认（v2）· 实施中**（2026-12-18；任务进度见 `TASK.md`）
+> 状态：**方案已确认（v2）· 实施中**（2026-12-18；目录与发布策略调整 2026-12-19；任务进度见 `process/TASK.md`，研究整理见 `process/RESEARCH.md`）
 > 目标入口：
 > - <https://docs.autoware.org/main/design/>
 > - <https://docs.autoware.org/main/installation/>
@@ -244,59 +244,25 @@
 
 ```text
 autoware_learn/
-├── PLAN.md                              # 本方案
+├── process/                             # 过程与调研文档（不进入构建 / dist）
+│   ├── PLAN.md                          # 本方案
+│   ├── TASK.md                          # 任务与进度跟踪
+│   └── RESEARCH.md                      # 研究结果单一汇总文件（未发布要点）
 ├── README.md                            # 使用说明、目录、来源与部署
 ├── package.json                         # dev / build / preview
 ├── .gitignore
-├── docs/
-│   ├── index.md                         # 首页
-│   ├── public/                          # favicon.svg / logo.svg
-│   ├── architecture/                    # 一、架构设计（7）
-│   │   ├── index.md
-│   │   ├── concepts-repos.md
-│   │   ├── architecture-v2.md
-│   │   ├── components-environment.md
-│   │   ├── components-planning.md
-│   │   ├── interfaces.md
-│   │   └── launch-runtime.md
-│   ├── installation/                    # 二、安装（6）
-│   │   ├── index.md
-│   │   ├── docker.md
-│   │   ├── source.md
-│   │   ├── core.md
-│   │   ├── artifacts.md
-│   │   └── settings.md
-│   ├── simulation/                      # 三、仿真（8）
-│   │   ├── index.md
-│   │   ├── planning/{lane-driving,basic-scenarios,advanced-scenarios}.md
-│   │   ├── launch-gui.md
-│   │   ├── rosbag-replay.md
-│   │   ├── awsim.md
-│   │   └── scenario-eval.md
-│   ├── tutorials/                       # 四、教程（8）
-│   │   ├── index.md
-│   │   ├── integration/
-│   │   │   ├── overview.md
-│   │   │   ├── vehicle-sensor.md
-│   │   │   ├── vehicle-interface.md
-│   │   │   ├── maps.md
-│   │   │   └── launch-tuning.md
-│   │   ├── ml-models.md
-│   │   └── dev-debug.md
-│   ├── reference-design/                # 五、参考设计（3）
-│   │   ├── index.md
-│   │   ├── guidelines.md
-│   │   └── metrics-hardware.md
-│   ├── datasets/                        # 六、数据集（3）
-│   │   ├── index.md
-│   │   ├── catalog.md
-│   │   └── anonymization.md
-│   ├── knowledge/                       # 七、知识索引（5）
-│   │   ├── index.md
-│   │   ├── roadmap.md
-│   │   ├── official-index.md
-│   │   ├── glossary.md
-│   │   └── cheatsheet.md
+├── docs/                                # 只放已完成并发布的正式页面
+│   ├── index.md                         # 首页（已发布）
+│   ├── public/                          # favicon.svg / logo.svg；<模块>/ 附件目录 -> dist/<模块>/
+│   ├── architecture/                    # 一、架构设计（已发布 1 / 规划 7）
+│   │   ├── index.md                     # 已发布：架构总览
+│   │   └── ...                          # 其余正式页面完成后逐个加入（不放占位 md）
+│   ├── installation/                    # 二、安装（规划 6，正式页完成后加入）
+│   ├── simulation/                      # 三、仿真（规划 8，正式页完成后加入）
+│   ├── tutorials/                       # 四、教程（规划 8，正式页完成后加入）
+│   ├── reference-design/                # 五、参考设计（规划 3，正式页完成后加入）
+│   ├── datasets/                        # 六、数据集（规划 3，正式页完成后加入）
+│   ├── knowledge/                       # 七、知识索引（规划 5，正式页完成后加入）
 │   └── .vitepress/
 │       ├── config.mts
 │       ├── data/{topology,official-index,glossary,scenarios,datasets,summary}.ts
@@ -310,12 +276,14 @@ autoware_learn/
     └── README.md
 ```
 
+> 目录与发布调整（2026-12-19）：`process/` 内的方案、任务与研究草稿不进入 `docs/` 与 `dist/`；未完成页面不再生成占位 `.md`，研究要点统一记录在 `process/RESEARCH.md` 单文件；`docs/` 只保留已完成并发布的正式页面；附件资料按模块放入 `docs/public/<模块>/`，构建后出现在 `dist/<模块>/`（当前已预留 `architecture` / `installation` / `simulation` / `tutorials` / `reference-design` / `datasets` / `knowledge`）。
+
 ---
 
 ## 5. 任务拆解
 
 > 说明：`S/M/L` 为相对工作量；并行执行前先冻结「页面模板 + 数据模型 + 命令规范 + 图示组件接口」。
-> 执行与进度跟踪见 `TASK.md`（M0–M3 分任务、状态标记与上下文恢复规则）。
+> 执行与进度跟踪见 `process/TASK.md`（M0–M3 分任务、状态标记与上下文恢复规则）；研究结果统一整理在 `process/RESEARCH.md`（单文件，不进入构建）。
 
 | ID | 任务 | 产出 | 依赖 | 规模 | 并行 |
 |---|---|---|---|---|---|
@@ -377,6 +345,7 @@ autoware_learn/
 - **版本锚点**：以 2026-12-18 文档快照（`autoware-documentation` `main` @ `61389ad4`，Autoware 2.0.0）为准；页面标明版本与核对日期，避免误用旧参数。
 - **命令规范**：每条命令注明执行目录与环境（如 `cd ~/autoware`、`source ~/autoware/install/setup.bash`、`source /opt/ros/jazzy/setup.bash`、`ROS_DISTRO`）；保留 `$HOME` 与 `~` 等易错点提示。
 - **精要标准**：每页“本节精要”不超过 5 条、每条一句话；板块首页必须有“必读顺序”与“速览表”；表格优先于长段落。
+- **过程与产物隔离**：`process/` 内的方案、任务与研究草稿不进入 `docs/` 与 `dist/`；`docs/` 只保留已完成并发布的正式页面，未完成内容不生成占位 `.md`，研究要点统一记录在 `process/RESEARCH.md`；附件放 `docs/public/<模块>/`，构建后位于 `dist/<模块>/`。
 - **定位声明**：首页、知识索引与每页页脚均声明“本站为学习整理，非官方文档；以官方文档为准”，不暗示替代官方文档。
 - **链接规范**：官方链接统一指向 `https://docs.autoware.org/main/...` 或对应 GitHub 仓库固定 tag / 官方文档站；每页文末保留本页涉及的**原始文档引用链接**（可多条）；站内链接使用 VitePress 路由。
 - **原创性与来源**：中文重写与自绘图示；不整段搬运英文，不直接复制官方截图；外部参考设计文档只做精要提炼 + 外链引用。
