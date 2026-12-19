@@ -40,7 +40,7 @@ description: Autoware 2.0.0 的分层全景：microautonomy、Core/Universe/Inde
 | 2 | [核心概念与仓库模型](/architecture/concepts-repos) | 理解设计理念与代码组织 | microautonomy 的代价是什么？Universe 为什么依赖 Core？ |
 | 3 | 接口设计 | 先建立“边界”意识 | 三类接口是什么？四种通信方式如何映射到 ROS 2？ |
 | 4 | [架构 2.0：生成器—选择器](/architecture/architecture-v2) | 看清规则规划与学习规划的关系 | `rule_based` 与 `diffusion_planner` 分别什么时候运行？ |
-| 5 | 组件栈（上） | 理解前端四个组件 | 传感、地图、定位、感知各向下游输出什么？ |
+| 5 | [组件栈（上）](/architecture/components-environment) | 理解前端四个组件 | 传感、地图、定位、感知各向下游输出什么？ |
 | 6 | 组件栈（下） | 理解规划、控制与车辆接口 | 轨迹如何变成控制指令并送到线控底盘？ |
 | 7 | 启动与运行架构 | 学会把模块装配成系统 | 三类 launch 配置如何用参数挂载车辆、传感器与地图？ |
 
@@ -50,7 +50,7 @@ description: Autoware 2.0.0 的分层全景：microautonomy、Core/Universe/Inde
 |---|---|---|
 | 设计理念 | microautonomy：用一组小而可替换的能力组合出不同车型与用例 | [核心概念与仓库模型](/architecture/concepts-repos) |
 | 仓库组织 | Core 是质量基线；Universe 依赖 Core；Index 是社区扩展包注册表 | [核心概念与仓库模型](/architecture/concepts-repos) |
-| 架构 1.0 | 七栈分层：Sensing、Map、Localization、Perception、Planning、Control、Vehicle | 组件栈（上）、组件栈（下） |
+| 架构 1.0 | 七栈分层：Sensing、Map、Localization、Perception、Planning、Control、Vehicle | [组件栈（上）](/architecture/components-environment)、组件栈（下） |
 | 架构 2.0 | Generator 输出候选轨迹，Selector 做安全检查与排序；2.0.0 中仅单个生成器生效 | 架构 2.0 |
 | 接口 | 三类接口（AD API / 组件 / 局部）与四种通信方式 | 接口设计 |
 | 启动装配 | `autoware_launch` 提供 planning、logging、e2e 三类启动配置 | 启动与运行架构 |
@@ -137,7 +137,7 @@ Sensing ──► Map / Localization / Perception ──► Planning ──► C
  传感器         地图      位姿      目标/障碍物      轨迹速度     控制指令       线控执行
 ```
 
-- 前端（Sensing、Map、Localization、Perception）负责把“世界和自车状态”变成规划可用的信息，详见 组件栈（上）。
+- 前端（Sensing、Map、Localization、Perception）负责把“世界和自车状态”变成规划可用的信息，详见 [组件栈（上）](/architecture/components-environment)。
 - 后端（Planning、Control、Vehicle Interface）负责把“目标与约束”变成车辆可执行的动作，详见 组件栈（下）。
 - 各栈的边界由**组件接口**定义；面向外部应用的入口是 **AD API**。两者不要混淆，见 接口设计。
 
@@ -172,7 +172,7 @@ Sensing ──► Map / Localization / Perception ──► Planning ──► C
 | 你的目标 | 先读 | 再读 | 对应路线 |
 |---|---|---|---|
 | 第一次跑起来 | 安装总览 → Docker 安装 → 数据准备 | 规划仿真主流程 → 基础场景 → Rosbag 回放 → AWSIM | 快速跑通 |
-| 理解系统设计 | 本页 → [核心概念与仓库模型](/architecture/concepts-repos) → 接口设计 | [架构 2.0](/architecture/architecture-v2) → 组件栈（上） → 组件栈（下） → 启动与运行 | 架构理解 |
+| 理解系统设计 | 本页 → [核心概念与仓库模型](/architecture/concepts-repos) → 接口设计 | [架构 2.0](/architecture/architecture-v2) → [组件栈（上）](/architecture/components-environment) → 组件栈（下） → 启动与运行 | 架构理解 |
 | 部署到实车 | 教程总览 → 实车集成总体流程 | 车辆/传感模型与标定 → 车辆接口 → 建图与地图 → 启动调参与评测 | 实车集成 |
 | 用数据与模型 | 数据集总览 → 数据集详解与下载 | 模型训练与部署 → 数据匿名化 → 场景评测 | 数据与模型 |
 | 查漏补缺 / 查术语 | 知识图谱 → 官方文档全景索引 | 学习路线 → 术语速查表 → 命令速查卡 | 全路线辅助 |
@@ -196,6 +196,7 @@ Sensing ──► Map / Localization / Perception ──► Planning ──► C
 - 本页：[架构总览](/architecture/)
 - [核心概念与仓库模型](/architecture/concepts-repos)
 - [架构 2.0：生成器—选择器](/architecture/architecture-v2)
+- [组件栈（上）：传感、地图、定位、感知](/architecture/components-environment)
 - 其它页面与知识图谱正在整理中，完成后会补充对应链接。
 
 ## 原始文档引用

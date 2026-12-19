@@ -3,7 +3,7 @@
 > 本文件是学习手册的研究/整理草稿，统一汇总散落的研究要点，**不随站点构建进入 `dist/`**。
 > - 官方文档基线：`autoware-documentation` `main` @ `61389adf4fdea0545d77d3b02f668a39f91d351c`（2026-12-17 提交，2026-12-18 快照）
 > - 主线版本：Autoware 2.0.0（Core 1.10.0 / Universe 0.53.1）
-> - 正式页面：`docs/` 仅保留已完成并发布的页面（目前为首页 `/`、架构总览 `/architecture/`、核心概念与仓库模型 `/architecture/concepts-repos` 与架构 2.0：生成器—选择器 `/architecture/architecture-v2`）
+> - 正式页面：`docs/` 仅保留已完成并发布的页面（目前为首页 `/`、架构总览 `/architecture/`、核心概念与仓库模型 `/architecture/concepts-repos`、架构 2.0：生成器—选择器 `/architecture/architecture-v2` 与组件栈（上）`/architecture/components-environment`）
 > - 附件目录：`docs/public/<模块>/`；构建后对应 `dist/<模块>/`
 > - 研究过程文档：`process/PLAN.md`、`process/TASK.md`、本文件；均不进入 `docs/` 与 `dist/`
 
@@ -260,19 +260,26 @@ Autoware 如何拆分模块、组织仓库与定义接口：先看清全景。
 #### A4 组件栈（上）：传感、地图、定位、感知（Components: Environment）
 
 - 路径：`/architecture/components-environment`
-- 状态：研究中
-- 一句话定位：传感、地图、定位与感知四个前端组件的输入、输出和关键数据。
+- 状态：已发布
+- 一句话定位：七栈前四个组件把真实世界变成可用数据：Sensing 统一传感器输入与预处理，Map 提供矢量/点云/投影，Localization 估计自车位姿与运动，Perception 输出目标、障碍物、占用栅格与信号灯供 Planning 使用。
 - 本节精要 / 研究要点：
-  - Sensing 接收 LiDAR、相机、雷达与 GNSS/INS 等原始数据并输出标准化消息
-  - Map 加载 Lanelet2 矢量地图、PCD 点云与投影信息，供定位与规划使用
-  - Localization 组合 GNSS/INS、LiDAR/相机匹配与 EKF 输出车辆位姿与 twist
-  - Perception 输出目标识别、障碍物分割与红绿灯状态等供规划使用
+  - Sensing：抽象厂商数据格式并做基础预处理；输出拼接点云 `/sensing/lidar/concatenated/pointcloud`、IMU、GNSS 位姿、车辆 twist、雷达目标；相机无 Sensing 预处理节点；默认无雷达/超声波
+  - Map：只读文件；`map_path` 含 lanelet2_map.osm、pointcloud_map.pcd、metadata、map_projector_info.yaml；vector_map 必需，点云地图可选；`Local` 投影不可用 GNSS 与经纬度
+  - Localization：位姿估计器 + twist/accel 估计器 + 初始化 + EKF 融合；默认 pose_source=ndt、twist_source=gyro_odom；输出 kinematic_state、acceleration、map→base_link tf；pose_source 可多选并走 arbiter
+  - Perception：目标识别 PredictedObjects、障碍物分割点云、占用栅格盲区、红绿灯状态；另有 TrackedObjects 供 Diffusion Planner；输入来自 sensing/map/localization/planning/external V2X
+  - 2.0.0 参考实现：Detector → Multi-object tracker（最多 12 通道）→ Prediction；红绿灯识别含地图 ROI、fine detector、分类器、遮挡预测、多相机融合与 V2X 仲裁；可新增检测器并按通道配置可信字段
+  - 默认数据流：点云预处理 → NDT + EKF → kinematic_state；感知消费点云/图像/地图/位姿 → 目标/障碍/占用/信号灯 → Planning
 - 前置：A1 架构总览（/architecture/）
 - 官方引用：
   - https://docs.autoware.org/main/design/autoware-architecture-v1/components/sensing/
   - https://docs.autoware.org/main/design/autoware-architecture-v1/components/map/
   - https://docs.autoware.org/main/design/autoware-architecture-v1/components/localization/
   - https://docs.autoware.org/main/design/autoware-architecture-v1/components/perception/
+  - https://docs.autoware.org/main/design/autoware-architecture-v1/components/perception/reference_implementation/
+  - https://docs.autoware.org/main/design/autoware-architecture-v1/interfaces/components/sensing/
+  - https://docs.autoware.org/main/design/autoware-architecture-v1/interfaces/components/map/
+  - https://docs.autoware.org/main/design/autoware-architecture-v1/interfaces/components/localization/
+  - https://docs.autoware.org/main/design/autoware-architecture-v1/interfaces/components/perception/
 
 #### A5 组件栈（下）：规划、控制、车辆接口（Components: Planning & Control）
 

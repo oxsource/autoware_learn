@@ -297,7 +297,8 @@ Autoware 使用语义化版本（SemVer），近期大约每 2–3 个月发布�
 - [架构总览](/architecture/)
 - 本页：核心概念与仓库模型
 - [架构 2.0：生成器—选择器](/architecture/architecture-v2)
-- 延伸阅读（整理中）：接口设计、组件栈（上/下）、启动与运行架构、安装总览、源码安装、Docker 安装
+- [组件栈（上）：传感、地图、定位、感知](/architecture/components-environment)
+- 延伸阅读（整理中）：接口设计、组件栈（下）、启动与运行架构、安装总览、源码安装、Docker 安装
 
 ## 原始文档引用
 
