@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, reactive, ref } from 'vue'
 import { withBase } from 'vitepress'
+import { publishedRoutes } from '../../data/published'
 import {
   categories,
   categoryMap,
@@ -17,11 +18,11 @@ interface Point {
   y: number
 }
 
-const WIDTH = 1440
-const HEIGHT = 1040
-const COL_GAP = 186
+const WIDTH = 1050
+const HEIGHT = 900
+const COL_GAP = 136
 const PAD_X = WIDTH / 2 - 3 * COL_GAP
-const NODE_W = 164
+const NODE_W = 150
 const NODE_H = 58
 const MIN_ZOOM = 0.55
 const MAX_ZOOM = 2
@@ -149,7 +150,14 @@ function edgePath(edge: PageEdge): string {
   return `M ${from.x} ${from.y} C ${from.x + dx * direction} ${from.y}, ${to.x - dx * direction} ${to.y}, ${to.x} ${to.y}`
 }
 
+function isPublished(page: PageNode): boolean {
+  return publishedRoutes.has(page.to)
+}
+
+const pendingCount = computed(() => pages.filter((page) => !isPublished(page)).length)
+
 function go(page: PageNode) {
+  if (!isPublished(page)) return
   if (typeof window !== 'undefined') {
     window.location.href = withBase(page.to)
   }
@@ -278,7 +286,7 @@ function onPointerMove(event: PointerEvent) {
 function onPointerUp() {
   if (drag.mode === 'node' && drag.id && !drag.moved) {
     const page = pageMap[drag.id]
-    if (page) go(page)
+    if (page && isPublished(page)) go(page)
   }
   drag.mode = 'none'
   drag.id = null
@@ -424,7 +432,8 @@ onBeforeUnmount(() => {
               class="kg-node"
               :class="{
                 'is-active': hoverId === page.id,
-                'is-dim': nodeDimmed(page)
+                'is-dim': nodeDimmed(page),
+                'is-pending': !isPublished(page)
               }"
               :transform="`translate(${positions[page.id].x} ${positions[page.id].y})`"
               :style="{
@@ -433,14 +442,14 @@ onBeforeUnmount(() => {
               }"
               tabindex="0"
               role="link"
-              :aria-label="`${page.pageId} ${page.label}：打开页面`"
+              :aria-label="isPublished(page) ? `${page.pageId} ${page.label}：打开页面` : `${page.pageId} ${page.label}：页面待发布`"
               @pointerdown.stop="onNodePointerDown($event, page)"
               @mouseenter="hoverId = page.id"
               @mouseleave="hoverId = null"
               @focus="hoverId = page.id"
               @blur="hoverId = null"
-              @keydown.enter.prevent="go(page)"
-              @keydown.space.prevent="go(page)"
+              @keydown.enter.prevent="isPublished(page) && go(page)"
+              @keydown.space.prevent="isPublished(page) && go(page)"
             >
               <rect
                 :x="-NODE_W / 2"
@@ -452,6 +461,15 @@ onBeforeUnmount(() => {
               />
               <text :x="-NODE_W / 2 + 10" :y="-NODE_H / 2 + 15" class="kg-node-id">
                 {{ page.pageId }}
+              </text>
+              <text
+                v-if="!isPublished(page)"
+                :x="NODE_W / 2 - 8"
+                :y="-NODE_H / 2 + 15"
+                text-anchor="end"
+                class="kg-node-pending"
+              >
+                待发布
               </text>
               <text text-anchor="middle" class="kg-node-label">
                 <tspan
@@ -486,7 +504,8 @@ onBeforeUnmount(() => {
             <strong>{{ activeNode.label }}</strong>
           </div>
           <p>{{ activeNode.summary }}</p>
-          <a :href="withBase(activeNode.to)">打开页面 →</a>
+          <a v-if="isPublished(activeNode)" :href="withBase(activeNode.to)">打开页面 →</a>
+          <span v-else class="kg-detail-pending">该页面将在后续批次发布</span>
         </template>
         <template v-else>
           <p class="kg-detail-hint">
@@ -513,19 +532,21 @@ onBeforeUnmount(() => {
           <span class="kg-group-count">{{ group.items.length }}</span>
         </header>
         <div class="kg-list-grid">
-          <a
+          <component
+            :is="isPublished(page) ? 'a' : 'div'"
             v-for="page in group.items"
             :key="page.id"
             class="kg-card"
-            :href="withBase(page.to)"
+            :class="{ 'is-pending': !isPublished(page) }"
+            :href="isPublished(page) ? withBase(page.to) : undefined"
           >
             <div class="kg-card-head">
               <span class="kg-card-id">{{ page.pageId }}</span>
               <span class="kg-card-title">{{ page.label }}</span>
-              <span class="kg-card-arrow" aria-hidden="true">→</span>
+              <span class="kg-card-arrow" aria-hidden="true">{{ isPublished(page) ? '→' : '待发布' }}</span>
             </div>
             <p>{{ page.summary }}</p>
-          </a>
+          </component>
         </div>
       </section>
     </div>
@@ -535,15 +556,6 @@ onBeforeUnmount(() => {
 <style scoped>
 .kg-wrap {
   margin: 8px 0 24px;
-}
-
-@media (min-width: 1100px) {
-  .kg-wrap {
-    width: min(calc(100vw - var(--vp-sidebar-width) - 56px), 1120px);
-    position: relative;
-    left: 50%;
-    transform: translateX(-50%);
-  }
 }
 
 .kg-toolbar {
@@ -987,5 +999,41 @@ onBeforeUnmount(() => {
   .kg-status {
     justify-content: flex-start;
   }
+}
+</style>
+
+<style scoped>
+.kg-node.is-pending {
+  cursor: default;
+  opacity: 0.72;
+}
+
+.kg-node.is-pending .kg-node-box {
+  stroke-dasharray: 5 4;
+}
+
+.kg-node-pending {
+  fill: var(--vp-c-text-3);
+  font-size: 9px;
+  font-weight: 600;
+}
+
+.kg-detail-pending {
+  display: inline-flex;
+  padding: 4px 9px;
+  border: 1px dashed var(--vp-c-divider);
+  border-radius: 999px;
+  color: var(--vp-c-text-3);
+  font-size: 12px;
+}
+
+.kg-card.is-pending {
+  cursor: default;
+  opacity: 0.72;
+}
+
+.kg-card.is-pending:hover {
+  transform: none;
+  border-color: var(--vp-c-divider);
 }
 </style>

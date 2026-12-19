@@ -39,10 +39,10 @@
 ### 当前状态
 
 - **当前阶段**：M2 内容与组件（进行中）
-- **当前任务**：`D1` 数据集总览与使用方式（下一步立即执行）
-- **下一步顺序**：`D1` → `D2` → `D3` → `CR1` → `CR2` → `CR3` → `CR4` → `K1`（下一批 8 个任务：数据集 3 页 + 参考设计组件 4 个 + 知识图谱与六方向精要，完成后统一汇报）
-- **已完成里程碑**：M0（基线冻结）、M1（地基可预览，4 个基础组件 + 41 路由占位，验收记录见第 8 节）；M2 已完成 `H1`、`A1`–`A7`、`CA1`–`CA6`、`I1`–`I6`、`CI1`–`CI3`、`S1`–`S8`、`CS1`–`CS3`、`T1`–`T8`、`CT1`–`CT2`、`R1`–`R3`
-- **目录策略**：正式页面在 `docs/`（当前为首页、架构设计 7 页 A1–A7、安装 6 页 I1–I6、仿真 8 页 S1–S8、教程 8 页 T1–T8 与参考设计 3 页 R1–R3）；研究单文件 `process/RESEARCH.md`；过程文档 `process/`；附件 `docs/public/<模块>/` → `dist/<模块>/`
+- **当前任务**：`K2` 学习路线（下一步立即执行）
+- **下一步顺序**：`K2` → `K3` → `K4` → `K5` → `CK1` → `CK2` → `CK3` → `CK4`（下一批 8 个任务：知识索引剩余 4 页 + 4 个组件，完成后进入 M2 验收）
+- **已完成里程碑**：M0（基线冻结）、M1（地基可预览，4 个基础组件 + 41 路由占位，验收记录见第 8 节）；M2 已完成 `H1`、`A1`–`A7`、`CA1`–`CA6`、`I1`–`I6`、`CI1`–`CI3`、`S1`–`S8`、`CS1`–`CS3`、`T1`–`T8`、`CT1`–`CT2`、`R1`–`R3`、`D1`–`D3`、`CR1`–`CR4`、`K1`
+- **目录策略**：正式页面在 `docs/`（当前为首页、架构设计 7 页 A1–A7、安装 6 页 I1–I6、仿真 8 页 S1–S8、教程 8 页 T1–T8、参考设计 3 页 R1–R3、数据集 3 页 D1–D3 与知识索引 1 页 K1；K2–K5 待发布）；研究单文件 `process/RESEARCH.md`；过程文档 `process/`；附件 `docs/public/<模块>/` → `dist/<模块>/`
 - **已冻结基线**：`autoware-documentation` `main` @ `61389adf4fdea0545d77d3b02f668a39f91d351c`（2026-12-17 提交，2026-12-18 快照）/ Autoware 2.0.0
 - **必需口径速记**：
   - 规模：41 页 = 首页 1 + 架构 7 + 安装 6 + 仿真 8 + 教程 8 + 参考设计 3 + 数据集 3 + 知识索引 5
@@ -67,11 +67,11 @@
 |---|---:|---:|---:|---:|---|
 | M0 方案冻结与基线 | 4 | 4 | 0 | 0 | `[x]` 已完成 |
 | M1 地基可预览 | 16 | 16 | 0 | 0 | `[x]` 已完成 |
-| M2 内容与组件 | 67 | 47 | 0 | 20 | `[~]` 进行中 |
+| M2 内容与组件 | 67 | 55 | 0 | 12 | `[~]` 进行中 |
 | M3 部署与最终验收 | 10 | 0 | 0 | 10 | `[ ]` 待办 |
-| **合计** | **97** | **67** | **0** | **30** | — |
+| **合计** | **97** | **75** | **0** | **22** | — |
 
-交付物进度：正式页面 33/41（`H1`、`A1`–`A7`、`I1`–`I6`、`S1`–`S8`、`T1`–`T8`、`R1`–`R3` 已发布；其余 8 页 D1–D3、K1–K5 研究要点合并至 `process/RESEARCH.md`，不生成占位 md）；交互组件完整度 15/23（`HomeLanding`、`ArchLayers`、`RepoLayers`、`GeneratorSelector`、`ComponentFlow`、`InterfaceMatrix`、`LaunchArchitecture`、`InstallDecision`、`InstallFlow`、`DataLayoutTree`、`SimCompare`、`SimWorkflow`、`ScenarioCards`、`TutorialPipeline`、`MapCreationFlow` 完整；`PageIndex`、`KnowledgeGraph` 暂未完整；`TutorialPipeline` 已接入 T1/T2/T6，`MapCreationFlow` 已接入 T5；R1–R3 当前以静态卡片/表格/决策树呈现，待 CR1–CR3 接入；`LaunchArchitecture` 已接入 A7，`InstallDecision` 已接入 I1/I4，`InstallFlow` 已接入 I2/I3/I4，`DataLayoutTree` 已接入 I1/I5，`SimCompare` 已接入 S1/S8，`SimWorkflow` 已接入 S2/S6，`ScenarioCards` 已接入 S3/S4）；附件目录：7 个模块已在 `docs/public/<模块>/` 预留并映射到 `dist/<模块>/`；部署文件 0/4；README 0/1。
+交付物进度：正式页面 37/41（`H1`、`A1`–`A7`、`I1`–`I6`、`S1`–`S8`、`T1`–`T8`、`R1`–`R3`、`D1`–`D3`、`K1` 已发布；其余 4 页 K2–K5 研究要点合并至 `process/RESEARCH.md`，不生成占位 md）；交互组件完整度 19/23（`HomeLanding`、`ArchLayers`、`RepoLayers`、`GeneratorSelector`、`ComponentFlow`、`InterfaceMatrix`、`LaunchArchitecture`、`InstallDecision`、`InstallFlow`、`DataLayoutTree`、`SimCompare`、`SimWorkflow`、`ScenarioCards`、`TutorialPipeline`、`MapCreationFlow`、`ReferenceDecision`、`GuidelineCards`、`MetricMatrix`、`DatasetCatalog` 完整；`ReferenceDecision`/`GuidelineCards`/`MetricMatrix` 已分别接入 R1/R2/R3，`DatasetCatalog` 已接入 D1/D2；`KnowledgeGraph` 已注册并接入 K1（已具备筛选/搜索/邻接高亮/拖拽缩放/列表视图与待发布节点禁用，CK1 再做完整验收）；`GlossaryTable`/`OfficialIndex` 待 CK2/CK3，`PageIndex` 待 CK4 完整启用）；附件目录：7 个模块已在 `docs/public/<模块>/` 预留并映射到 `dist/<模块>/`；部署文件 0/4；README 0/1。
 
 ---
 
@@ -189,19 +189,19 @@
 | R1 | 参考设计总览与选型 | `/reference-design/` | Reference Design 定义、TRL、决策树四问、生产平台示例、真实案例、速查表 | 2D 完成 | `[x]` |
 | R2 | 指南与示例平台 | `/reference-design/guidelines` | PoV、LSA、Off-road、赛车、ITRI Bus/AutoSDV/Delivery vehicle 对比卡 | R1 | `[x]` |
 | R3 | 指标与参考硬件 | `/reference-design/metrics-hardware` | Meta-info / Tech-info 指标 0–5、参考硬件分类与查阅方式 | R1 | `[x]` |
-| D1 | 数据集总览与使用方式 | `/datasets/` | 三数据集一览、格式与 topic、下载方式、回放流程、注意与来源、匿名化入口 | 2D 完成 | `[ ]` |
-| D2 | 数据集详解与下载 | `/datasets/catalog` | Istanbul 传感器/topic/报告；Bus-ODD `applanix_msgs` 与 AWS CLI；AutoCore bag+pcap | D1 | `[ ]` |
-| D3 | 数据匿名化与共享 | `/datasets/anonymization` | `autoware_rosbag2_anonymizer`、四模型、安装、prompts/配置、两种用法、排障与引用 | D1 | `[ ]` |
-| CR1 | `ReferenceDecision` | `theme/components/ReferenceDecision.vue` | 四问决策树（成熟度 → 环境 → 位置 → 尺寸 → 指南） | R1 | `[ ]` |
-| CR2 | `GuidelineCards` | `theme/components/GuidelineCards.vue` | PoV/LSA/Off-road/赛车/示例平台对比卡片 | R2 | `[ ]` |
-| CR3 | `MetricMatrix` | `theme/components/MetricMatrix.vue` | 指标 0–5 定义与参考硬件分类 | R3 | `[ ]` |
-| CR4 | `DatasetCatalog` | `theme/components/DatasetCatalog.vue` | 数据集卡片/表格与下载、回放、topic 表 | D1、D2 | `[ ]` |
+| D1 | 数据集总览与使用方式 | `/datasets/` | 三数据集一览、格式与 topic、下载方式、回放流程、注意与来源、匿名化入口 | 2D 完成 | `[x]` |
+| D2 | 数据集详解与下载 | `/datasets/catalog` | Istanbul 传感器/topic/报告；Bus-ODD `applanix_msgs` 与 AWS CLI；AutoCore bag+pcap | D1 | `[x]` |
+| D3 | 数据匿名化与共享 | `/datasets/anonymization` | `autoware_rosbag2_anonymizer`、四模型、安装、prompts/配置、两种用法、排障与引用 | D1 | `[x]` |
+| CR1 | `ReferenceDecision` | `theme/components/ReferenceDecision.vue` | 四问决策树（成熟度 → 环境 → 位置 → 尺寸 → 指南） | R1 | `[x]` |
+| CR2 | `GuidelineCards` | `theme/components/GuidelineCards.vue` | PoV/LSA/Off-road/赛车/示例平台对比卡片 | R2 | `[x]` |
+| CR3 | `MetricMatrix` | `theme/components/MetricMatrix.vue` | 指标 0–5 定义与参考硬件分类 | R3 | `[x]` |
+| CR4 | `DatasetCatalog` | `theme/components/DatasetCatalog.vue` | 数据集卡片/表格与下载、回放、topic 表 | D1、D2 | `[x]` |
 
 ### 2F 知识索引（`/knowledge/`，5 页 + 4 组件）
 
 | ID | 任务 | 路径 / 文件 | 产出要点 | 依赖 | 状态 |
 |---|---|---|---|---|---|
-| K1 | 知识图谱与六方向精要 | `/knowledge/` | 覆盖 41 页节点的交互图谱 + 六方向精要总结（每方向 3–5 条 + 必读页面） | 2E 完成、链接冻结 | `[ ]` |
+| K1 | 知识图谱与六方向精要 | `/knowledge/` | 覆盖 41 页节点的交互图谱 + 六方向精要总结（每方向 3–5 条 + 必读页面） | 2E 完成、链接冻结 | `[x]` |
 | K2 | 学习路线 | `/knowledge/roadmap` | 4 条路线（快速跑通/架构理解/实车集成/数据与模型），含目标、必读页面、过关检查点 | 2E 完成 | `[ ]` |
 | K3 | 官方文档全景索引 | `/knowledge/official-index` | 6 方向 + Home/Contributing/Community 映射、官方 URL、要点、对应页面、优先级 | 2E 完成 | `[ ]` |
 | K4 | 术语速查表 | `/knowledge/glossary` | 80+ 术语，分组筛选与跳转 | M1-08 | `[ ]` |
@@ -340,3 +340,12 @@
 | 2026-12-19 | 完成 M2-R2 参考设计指南与示例平台：交付 `/reference-design/guidelines`；覆盖 PoV/LSA/Off-road/Racing robots 对比、PoV Vision Pilot→Vision Drive、RoboRacer/GoKart 硬件与版本提醒、ITRI Bus/AutoSDV/Delivery vehicle 详情、LSA 五种配置与组件选择速查；构建与桌面/手机验证通过 |
 | 2026-12-19 | 完成 M2-R3 指标与参考硬件：交付 `/reference-design/metrics-hardware`；补齐 Meta-info 8 项与 Tech-info 6 项 0–5 定义（标注官方未定义档位与原文重叠）、参考硬件 11 类代表产品与规格摘要、查阅路径与选型核对项；构建与桌面/手机验证通过 |
 | 2026-12-19 | 完成教程/参考设计批次验收：`npm run build` 通过；构建产物 34 个页面内部链接/锚点检查 0 错误；T6–T8、R1–R3 与相关教程/仿真路由均 200；`TutorialPipeline`、`MapCreationFlow` 与 T6–T8、R1–R3 桌面 1440px/手机 390px 截图走查通过；同步教程页/架构/场景评测交叉链接与静态卡片样式 |
+| 2026-12-19 | 完成 M2-D1 数据集总览与使用方式：交付 `/datasets/`；接入 `DatasetCatalog`（默认 Istanbul）；覆盖三数据集一览、格式（ROS 2 bag/PCD/PCAP/txt/applanix_msgs）、按目标选型、单独回放与 logging simulator 接入流程、来源与许可边界、匿名化入口及常见误区；构建与桌面/手机验证通过 |
+| 2026-12-19 | 完成 M2-D2 数据集详解与下载：交付 `/datasets/catalog`；接入 `DatasetCatalog`（默认 Bus-ODD）；补齐 Istanbul 传感器/数据链接/8 topic 表与消息解释（含 twist 命名差异与 WGS84 椭球高）、Bus-ODD 传感器/applanix_msgs 构建/AWS CLI 整包与单 bag 下载（约 10.9 GB）、AutoCore OS1-64 bag+PCAP（约 553 MB）与检查清单；构建与桌面/手机验证通过 |
+| 2026-12-19 | 完成 M2-D3 数据匿名化与共享：交付 `/datasets/anonymization`；覆盖四模型（GroundingDINO/OpenCLIP/SAM 2/YOLO）、权重与 venv/mcap 安装、validation.json prompts 与五类 config 要点、统一模型与 YOLO 五步流程、validation、CUDA OOM/自定义消息等排障、分享边界与 BibTeX 引用；构建与桌面/手机验证通过 |
+| 2026-12-19 | 完成 M2-CR1 `ReferenceDecision`：实现四问决策树（成熟度→环境→位置→尺寸），支持分支跳过（TRL7+ 直达生产示例、室内/混合直达指南）、进度/轨迹、上一步/重新选择与结果卡片（生产示例、指南、硬件与下一页链接），支持 `aria-pressed`；注册主题组件并替换 R1 静态决策树；构建与桌面验证通过 |
+| 2026-12-19 | 完成 M2-CR2 `GuidelineCards`：实现 5 个指南（PoV/LSA/Off-road/RoboRacer/GoKart）与 3 个示例平台（ITRI Bus/AutoSDV/Delivery vehicle）的分类卡片与详情面板（环境/定位/关键特征/硬件/边界/链接），支持 `initialGroup`/`initialId`/`aria-pressed`；注册主题组件并接入 R2（替换静态指南卡片）；构建与桌面验证通过 |
+| 2026-12-19 | 完成 M2-CR3 `MetricMatrix`：实现指标定义与参考硬件双视图；指标含 Meta-info 8 项与 Tech-info 6 项选择、0–5 分档（标注官方未定义档位/原文重叠/同文）与方向说明；参考硬件含 11 类选择、代表产品与选型核对；支持 `initialTab`/`initialGroup`/`initialMetric`/`initialCategory`；注册主题组件并接入 R3；构建与桌面验证通过 |
+| 2026-12-19 | 完成 M2-CR4 `DatasetCatalog`：实现三数据集卡片切换、传感器/内容、下载入口、可复制命令、Istanbul topic 表、消息说明、回放/风险与三数据集对比表；支持 `initialDataset`；扩展 `data/datasets.ts`（topics/messages/commands/cautions 等）；注册主题组件并接入 D1、D2；构建与桌面验证通过 |
+| 2026-12-19 | 完成 M2-K1 知识图谱与六方向精要：交付 `/knowledge/`；接入并注册 `KnowledgeGraph`，新增共享 `data/published.ts` 发布集与待发布节点禁用（41 规划节点中 K2–K5 显示虚线待发布）、修复 1440px 下图谱溢出/遮挡并压缩几何适配内容列；六方向精要卡片（每方向 4 条 + 必读链接）、读图说明、学习路径与误区；加入知识索引导航/侧边栏/首页发布集；构建与桌面/手机列表视图验证通过 |
+| 2026-12-19 | 完成数据集与知识索引首批批次验收：`npm run build` 通过；构建产物 38 个页面内部链接/锚点检查 0 错误（含相对链接解析）；38 条路由全部 200；R1–R3、D1–D3、K1 与组件桌面 1440px/手机 390px 截图走查通过；修复 K1 粗体中文引号渲染与图谱响应式布局 |

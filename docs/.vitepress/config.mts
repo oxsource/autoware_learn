@@ -35,7 +35,9 @@ export default defineConfig({
       { text: '安装', link: '/installation/', activeMatch: '^/installation/' },
       { text: '仿真', link: '/simulation/', activeMatch: '^/simulation/' },
       { text: '教程', link: '/tutorials/', activeMatch: '^/tutorials/' },
-      { text: '参考设计', link: '/reference-design/', activeMatch: '^/reference-design/' }
+      { text: '参考设计', link: '/reference-design/', activeMatch: '^/reference-design/' },
+      { text: '数据集', link: '/datasets/', activeMatch: '^/datasets/' },
+      { text: '知识索引', link: '/knowledge/', activeMatch: '^/knowledge/' }
     ],
 
     sidebar: {
@@ -104,6 +106,22 @@ export default defineConfig({
             { text: '指南与示例平台', link: '/reference-design/guidelines' },
             { text: '指标与参考硬件', link: '/reference-design/metrics-hardware' }
           ]
+        }
+      ],
+      '/datasets/': [
+        {
+          text: '六、数据集',
+          items: [
+            { text: '数据集总览与使用方式', link: '/datasets/' },
+            { text: '数据集详解与下载', link: '/datasets/catalog' },
+            { text: '数据匿名化与共享', link: '/datasets/anonymization' }
+          ]
+        }
+      ],
+      '/knowledge/': [
+        {
+          text: '七、知识索引',
+          items: [{ text: '知识图谱与六方向精要', link: '/knowledge/' }]
         }
       ]
     },

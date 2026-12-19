@@ -33,6 +33,12 @@ description: Autoware 参考设计指标：Meta-info（开放性、车长、软�
 - 参考硬件分为：**AD 计算机、3D LiDAR、雷达、相机、热成像相机、IMU/AHRS/GNSS/INS、车辆线控（DBW）、车辆平台、远程驾驶/急停、AD Sensor Kit、完整驱动清单**。每类页面的表通常包含产品/性能/接口、`ROS 2 Driver` 链接、`Autoware Tested (Y/N)`。
 - 选型顺序：先由 [R1](/reference-design/) 与 [R2](/reference-design/guidelines) 确定场景/ODD/预算 → 用指标定义明确约束 → 查参考硬件候选与驱动 → 在目标版本（2.0.0 对应 Humble/Jazzy）验证驱动、标定与实车接口。
 
+## 交互速查：指标与参考硬件
+
+先在这里按指标查看 0–5 完整定义，或切换到参考硬件分类看每类代表产品；下面的静态表格保留完整原文定义与更详细的规格摘要，便于检索与核对。
+
+<MetricMatrix />
+
 ## 1. 如何正确使用指标
 
 | 原则 | 说明 |

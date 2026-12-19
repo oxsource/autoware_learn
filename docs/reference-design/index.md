@@ -74,47 +74,9 @@ description: Autoware 2.0.0 Reference Design：Deployment Profile + Reference So
 
 ## 3. 四问决策树
 
-> 顺序不能乱：先判断成熟度决定“看生产示例还是看指南”，再按环境、位置、尺寸继续分。最终得到的是一份**起点指南或示例**，不是强制选某款车。
+按顺序回答：成熟度 → 环境 → 位置 → 车辆尺寸。每一问点击一个选项，结果会指向生产平台示例或设计指南，并给出继续阅读入口。最终得到的是一份**起点指南或示例**，不是强制选某款车。
 
-<div class="rd-flow">
-  <div class="rd-gate" style="--rd-color:#3f2ee3">
-    <div class="rd-gate-head"><span class="rd-gate-no">1</span><strong>技术成熟度：TRL 7+ 还是 ≤ TRL 6？</strong></div>
-    <p><strong>TRL 7+（接近生产）</strong> → 看第 4 节“生产平台示例”，按场景/环境/定位/关键特征选择。</p>
-    <p><strong>TRL 6 及以下</strong> → 进入问题 2，从设计指南开始。</p>
-    <small>判据：是否已在真实/近真实运行环境完成演示并通过系统级验证，而不是只看算法在数据集上的精度。</small>
-  </div>
-  <div class="rd-gate" style="--rd-color:#0891b2">
-    <div class="rd-gate-head"><span class="rd-gate-no">2</span><strong>环境：纯室内、室内外混合，还是室外？</strong></div>
-    <p><strong>纯室内</strong> → 选 <strong>LSA</strong> 指南，或竞速机器人（RoboRacer / GoKart 方向中的室内竞速）。</p>
-    <p><strong>室内外混合</strong> → 选 <strong>LSA</strong> 指南（明确支持室内与室外用例，灵活底盘/硬件）。</p>
-    <p><strong>室外</strong> → 进入问题 3。</p>
-    <small>室内通常 GPS 拒止：LSA 室内配置使用 LiDAR SLAM + 标记（AprilTag/反光板）等定位；先确定传感器是否能获得特征/基础设施。</small>
-  </div>
-  <div class="rd-gate" style="--rd-color:#d97706">
-    <div class="rd-gate-head"><span class="rd-gate-no">3</span><strong>位置：封闭园区、公路，还是非铺装？</strong></div>
-    <p><strong>室外封闭园区</strong> → <strong>LSA</strong> 指南，或概念性的 <strong>Delivery vehicle</strong>（仅私有园区内货运）。</p>
-    <p><strong>公路</strong> → <strong>PoV</strong>（Privately Owned Vehicles）指南：高速/私家车，含 Vision Pilot（L2+/2++）到 Vision Drive（L4）路线。</p>
-    <p><strong>非铺装 / 越野</strong> → <strong>Off-road</strong> 指南（无图、AI/E2E 基础模型；许多章节仍在编写）。</p>
-    <small>若为封闭园区竞速/教育，LSA 校园配置之外还看 Racing robots：RoboRacer（室内赛道）与 GoKart（室外，树中无单独分支）。</small>
-  </div>
-  <div class="rd-gate" style="--rd-color:#7c3aed">
-    <div class="rd-gate-head"><span class="rd-gate-no">4</span><strong>尺寸：大型城市车辆还是轿车尺寸？</strong></div>
-    <p><strong>大型城市车辆</strong> → <strong>Bus</strong> 类配置（示例见 [ITRI Bus](/reference-design/guidelines) 与 Bus ODD 项目）。</p>
-    <p><strong>轿车尺寸</strong> → <strong>RoboTaxi</strong> 类城市出行配置（生产示例见 LeoTaxi；概念指南可用 PoV/LSA 按环境选择）。</p>
-    <small>尺寸主要影响道路几何可行性、传感器视场/覆盖、制动距离与乘客舒适性；大型车还需关注转弯半径与停靠空间。</small>
-  </div>
-</div>
-
-| 你的情况 | 起点 | 下一步 |
-|---|---|---|
-| TRL 7+，要参考已运营平台 | KingWayTek Micro LSV / Bus / RoboTaxi（见下表） | 对照自身 ODD、定位、预算与舒适性；再看 [R3 指标与硬件](/reference-design/metrics-hardware) |
-| TRL ≤6，想造私家车/高速方案 | PoV 指南（Vision Pilot → Vision Drive） | [R2 指南与示例平台](/reference-design/guidelines) |
-| TRL ≤6，校园接驳/园区小车/室内外低速 | LSA 指南（Campus / Indoor 等配置） | [R2 指南与示例平台](/reference-design/guidelines) |
-| TRL ≤6，非铺装/越野 | Off-road 指南 | [R2 指南与示例平台](/reference-design/guidelines) |
-| 竞速/教育小车 | RoboRacer（室内赛道）或 GoKart（室外） | [R2 指南与示例平台](/reference-design/guidelines) |
-| 私有园区货运概念 | Delivery vehicle（AW1，仅概念阶段） | [R2 指南与示例平台](/reference-design/guidelines) |
-
-> Go-Kart 是室外竞速/开发平台，四问主树中没有专门分支；按目标直接查看其平台与文档即可。
+<ReferenceDecision />
 
 ## 4. 生产平台示例（TRL 7+）
 

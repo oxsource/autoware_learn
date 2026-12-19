@@ -17,6 +17,11 @@ import SimWorkflow from './components/SimWorkflow.vue'
 import ScenarioCards from './components/ScenarioCards.vue'
 import TutorialPipeline from './components/TutorialPipeline.vue'
 import MapCreationFlow from './components/MapCreationFlow.vue'
+import ReferenceDecision from './components/ReferenceDecision.vue'
+import GuidelineCards from './components/GuidelineCards.vue'
+import MetricMatrix from './components/MetricMatrix.vue'
+import DatasetCatalog from './components/DatasetCatalog.vue'
+import KnowledgeGraph from './components/KnowledgeGraph.vue'
 
 export default {
   extends: DefaultTheme,
@@ -36,5 +41,10 @@ export default {
     app.component('ScenarioCards', ScenarioCards)
     app.component('TutorialPipeline', TutorialPipeline)
     app.component('MapCreationFlow', MapCreationFlow)
+    app.component('ReferenceDecision', ReferenceDecision)
+    app.component('GuidelineCards', GuidelineCards)
+    app.component('MetricMatrix', MetricMatrix)
+    app.component('DatasetCatalog', DatasetCatalog)
+    app.component('KnowledgeGraph', KnowledgeGraph)
   }
 } satisfies Theme

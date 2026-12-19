@@ -3,7 +3,7 @@
 > 本文件是学习手册的研究/整理草稿，统一汇总散落的研究要点，**不随站点构建进入 `dist/`**。
 > - 官方文档基线：`autoware-documentation` `main` @ `61389adf4fdea0545d77d3b02f668a39f91d351c`（2026-12-17 提交，2026-12-18 快照）
 > - 主线版本：Autoware 2.0.0（Core 1.10.0 / Universe 0.53.1）
-> - 正式页面：`docs/` 仅保留已完成并发布的页面（目前为首页 `/`、架构设计 A1–A7（7/7）、安装 I1–I6（6/6）、仿真 S1–S8（8/8）、教程 T1–T8（8/8）与参考设计 R1–R3（3/3））：教程含 `/tutorials/`、`/tutorials/integration/{overview,vehicle-sensor,vehicle-interface,maps,launch-tuning}`、`/tutorials/ml-models`、`/tutorials/dev-debug`；参考设计含 `/reference-design/`、`/reference-design/guidelines`、`/reference-design/metrics-hardware`）
+> - 正式页面：`docs/` 仅保留已完成并发布的页面（目前为首页 `/`、架构设计 A1–A7（7/7）、安装 I1–I6（6/6）、仿真 S1–S8（8/8）、教程 T1–T8（8/8）、参考设计 R1–R3（3/3）、数据集 D1–D3（3/3）与知识索引 K1（1/5，K2–K5 待发布））：数据集含 `/datasets/`、`/datasets/catalog`、`/datasets/anonymization`；知识索引当前含 `/knowledge/`；发布路由集合同步维护在 `docs/.vitepress/data/published.ts`）
 > - 附件目录：`docs/public/<模块>/`；构建后对应 `dist/<模块>/`
 > - 研究过程文档：`process/PLAN.md`、`process/TASK.md`、本文件；均不进入 `docs/` 与 `dist/`
 
@@ -906,13 +906,15 @@ Docker、源码、Core 三条路线，以及数据与模型的准备。
 #### D1 数据集总览与使用方式（Datasets Overview）
 
 - 路径：`/datasets/`
-- 状态：研究中
+- 状态：已发布
 - 一句话定位：官方合作数据集一览、格式与下载方式，以及如何在 Autoware 中回放。
 - 本节精要 / 研究要点：
   - 官方合作数据集：Istanbul Open Dataset、Bus-ODD（ISUZU）、AutoCore.ai
   - 格式：ROS 2 bag、PCD 点云、PCAP、传感器原始数据与 topic 记录
   - 下载方式：Istanbul 使用 Google Drive；Bus-ODD 使用 AWS CLI；AutoCore.ai 直接下载 S3 zip
   - 下载后可在 Autoware 中回放；共享前可用匿名化工具处理隐私信息
+  - 已明确回放边界：单独 `ros2 bag play` 与接入 `logging_simulator` 不同；数据集不保证自带 Lanelet2/点云地图或完整车辆接口；官方页面未统一声明许可证，本站不镜像
+  - 页面接入 `DatasetCatalog`（默认 Istanbul）
 - 前置：I1 安装总览与路线选择（/installation/）；S6 Rosbag 回放仿真（/simulation/rosbag-replay）
 - 官方引用：
   - https://docs.autoware.org/main/datasets/
@@ -921,13 +923,16 @@ Docker、源码、Core 三条路线，以及数据与模型的准备。
 #### D2 数据集详解与下载（Datasets Catalog & Download）
 
 - 路径：`/datasets/catalog`
-- 状态：研究中
+- 状态：已发布
 - 一句话定位：Istanbul、Bus-ODD、AutoCore.ai 的传感器配置、topic、依赖与下载命令。
 - 本节精要 / 研究要点：
   - Istanbul：Applanix POS LVX GNSS/INS + Hesai Pandar XT32；提供点云地图与 ROS 2 bag，以及 topic 列表和定位评测报告
   - Bus-ODD：VLP16、2×VLP32C、Applanix POS LV 120、3×Lucid Vision Triton 5.4MP；回放原始 Applanix 消息前需构建 applanix_msgs
   - Bus-ODD 整包约 10.9 GB；可用 aws s3 sync / ls 下载整包或单个 bag
   - AutoCore.ai：Ouster OS1-64 的 ROS 2 bag + pcap，约 553 MB
+  - Istanbul 8 topic 表与官方消息说明：imu_raw 为 ENU 9 轴、odom 是 GeographicLib::LocalCartesian 起点相对位姿非轮速、gnss/fix 高度为 WGS84 椭球高；官方 topic 表 twist 命名与说明段不一致，需 `ros2 bag info` 核对
+  - Bus-ODD S3 片段：all-sensors-bag1..6_compressed、driving_20/30_kmh；需 source applanix_ws 与 Autoware Universe；AutoCore 官方无 topic 表
+  - 页面接入 `DatasetCatalog`（默认 Bus-ODD）
 - 前置：D1 数据集总览与使用方式（/datasets/）
 - 官方引用：
   - https://docs.autoware.org/main/datasets/
@@ -935,13 +940,14 @@ Docker、源码、Core 三条路线，以及数据与模型的准备。
 #### D3 数据匿名化与共享（Data Anonymization）
 
 - 路径：`/datasets/anonymization`
-- 状态：研究中
+- 状态：已发布
 - 一句话定位：用 autoware_rosbag2_anonymizer 模糊图像中的隐私目标，再安全共享 bag。
 - 本节精要 / 研究要点：
   - autoware_rosbag2_anonymizer 组合 GroundingDINO、OpenCLIP、SAM 2、YOLO 四个模型对图像目标模糊
   - 安装：clone 仓库、下载预训练权重、创建 venv 并 pip install；如用 mcap 先安装 rosbag2 storage mcap
   - 在 validation.json 配置 prompts，在 config/ 选择 unified model 或 YOLO 流程
   - 两种用法：统一模型直接匿名化；或先创建 YOLO 数据集/训练/验证，再做匿名化
+  - 已补齐安装（5 个权重/配置、venv、mcap 依赖）、prompts JSON（should_inside）、五类 config 关键差异、Option 2 五步命令（含 split-dataset 与人工补标）、validation、CUDA OOM/处理慢/自定义消息排障、共享边界与三条 BibTeX；匿名化仅处理检测到的图像目标，不是全面脱敏
 - 前置：D1 数据集总览与使用方式（/datasets/）
 - 官方引用：
   - https://docs.autoware.org/main/datasets/data-anonymization/
@@ -966,13 +972,16 @@ Docker、源码、Core 三条路线，以及数据与模型的准备。
 #### K1 知识图谱与六方向精要（Knowledge Graph & Summaries）
 
 - 路径：`/knowledge/`
-- 状态：研究中
+- 状态：已发布
 - 一句话定位：把全部页面节点连成可筛选、可搜索、可拖拽的交互知识图谱，并给出六方向精要总结。
 - 本节精要 / 研究要点：
   - 覆盖 6 个方向与知识索引全部页面；节点按方向着色并带前置依赖边
   - 支持方向筛选、搜索高亮、拖拽、缩放、重置与点击跳转；手机端提供列表视图
   - 图谱下方按六方向汇总核心要点与必读页面
   - 图谱只表达学习关系；具体事实以各页的官方引用为准
+  - 已新增 `docs/.vitepress/data/published.ts` 发布集合并接入 KnowledgeGraph：41 个规划节点中未发布页面（K2–K5）显示虚线“待发布”、禁用跳转；列表卡片同样禁用；发布后只需更新发布集合
+  - 修复 1440px 下图谱越界被侧栏遮挡：viewBox 缩为 1050×900、COL_GAP 136、NODE_W 150 并移除超宽 CSS；K1 手机默认列表视图正常
+  - 六方向精要卡片（每方向 4 要点 + 必读页面）、读图说明、学习规划表与误区已交付；已注册 KnowledgeGraph 主题组件
 - 前置：H1 首页总览（/）
 - 官方引用：
   - https://docs.autoware.org/main/

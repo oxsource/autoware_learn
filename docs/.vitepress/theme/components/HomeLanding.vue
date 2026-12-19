@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { withBase } from 'vitepress'
+import { publishedRoutes } from '../../data/published'
 import { categoryMap, edges, pages } from '../../data/topology'
 import {
   directionSummaries,
@@ -18,7 +19,6 @@ const categoryPaths = {
   datasets: '/datasets/'
 } as const
 
-const publishedRoutes = new Set(['/', '/architecture/', '/architecture/concepts-repos', '/architecture/architecture-v2', '/architecture/components-environment', '/architecture/components-planning', '/architecture/interfaces', '/architecture/launch-runtime', '/installation/', '/installation/docker', '/installation/source', '/installation/core', '/installation/artifacts', '/installation/settings', '/simulation/', '/simulation/planning/lane-driving', '/simulation/planning/basic-scenarios', '/simulation/planning/advanced-scenarios', '/simulation/launch-gui', '/simulation/rosbag-replay', '/simulation/awsim', '/simulation/scenario-eval', '/tutorials/', '/tutorials/integration/overview', '/tutorials/integration/vehicle-sensor', '/tutorials/integration/vehicle-interface', '/tutorials/integration/maps', '/tutorials/integration/launch-tuning', '/tutorials/ml-models', '/tutorials/dev-debug', '/reference-design/', '/reference-design/guidelines', '/reference-design/metrics-hardware'])
 
 const directions = computed(() =>
   directionSummaries.map((direction) => {

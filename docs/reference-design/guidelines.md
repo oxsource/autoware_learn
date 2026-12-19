@@ -36,48 +36,7 @@ description: Autoware 参考设计指南对比：PoV（Vision Pilot → Vision D
 
 ## 1. 主指南对比
 
-<div class="rd-grid">
-  <div class="rd-card" style="--rd-color:#3f2ee3">
-    <span class="rd-pill">PoV · Privately Owned Vehicles</span>
-    <h3>私家车 / 高速公路</h3>
-    <p>TRL-6 模块化设计指南，目标是用 Autoware 构建私家车。定义传感器、ECU、执行器与软件栈选择，ODD 定义及评测测试；不强制特定车辆底盘。</p>
-    <ul>
-      <li>路线：单相机 <strong>Vision Pilot</strong>（SAE L2+/2++）→ 多传感器 → <strong>Vision Drive</strong>（L4）</li>
-      <li>关键特征：端到端机器学习管线；高速/铺装路面、GPS 可用、RTK GNSS</li>
-      <li>外部文档：<a href="https://autowarefoundation.github.io/autoware.pov-reference-design-docs/main/">PoV Reference Design Docs</a></li>
-    </ul>
-  </div>
-  <div class="rd-card" style="--rd-color:#0891b2">
-    <span class="rd-pill">LSA · Low Speed Autonomy</span>
-    <h3>室内外低速平台</h3>
-    <p>TRL-6 低速自动驾驶设计指南，面向停车场机器人、接驳车、小型车等；同时支持室内与室外用例，底盘与硬件配置灵活。</p>
-    <ul>
-      <li>覆盖 ECU/传感器/执行器、软件与中间件选择、可选自定义工作流、评测与测试</li>
-      <li>定位：室外 Campus 用 RTK GNSS；Indoor 用 LiDAR SLAM + markers；Compact 用相机 SLAM</li>
-      <li>外部文档：<a href="https://autowarefoundation.github.io/LSA-reference-design-docs/main/">LSA Reference Design Docs</a></li>
-    </ul>
-  </div>
-  <div class="rd-card" style="--rd-color:#d97706">
-    <span class="rd-pill">Off-road Autonomy</span>
-    <h3>非铺装 / 越野</h3>
-    <p>TRL-6 越野车辆设计指南，使用端到端基础模型；覆盖 ODD 定义、传感器/执行器、ECU 软件部署、评测与测试，不定义参考底盘。</p>
-    <ul>
-      <li>关键特征：无地图、AI 赋能、单一 GNSS；面向竞速/教育/研究等非铺装场景</li>
-      <li>成熟度提醒：官方说明许多章节尚未写完，使用前先核对最新页面</li>
-      <li>外部文档：<a href="https://autowarefoundation.github.io/autoware.orv-reference-design-docs/main/">Off-road Reference Design Docs</a></li>
-    </ul>
-  </div>
-  <div class="rd-card" style="--rd-color:#7c3aed">
-    <span class="rd-pill">Racing robots</span>
-    <h3>RoboRacer 与 GoKart</h3>
-    <p>面向竞速与教育的 1/10–1/3 比例小车，TRL-6。RoboRacer 面向室内赛道；GoKart 是室外卡丁车平台，四问树中没有单独分支。</p>
-    <ul>
-      <li>RoboRacer 场景：赛道无碰撞行驶；研究中可做行驶中建图 SLAM 并跑完整圈</li>
-      <li>GoKart：TopKart 底盘、线控油门/转向/制动、Ouster/Velodyne、OAK-D、RTK GNSS、Adafruit IMU</li>
-      <li>版本提醒：官方历史集成使用 ROS 2 Galactic/Foxy 与旧 Autoware 分支；2.0.0 主线是 Humble/Jazzy</li>
-    </ul>
-  </div>
-</div>
+<GuidelineCards initial-group="guide" />
 
 | 指南 | 目标用户 / 场景 | 成熟度定位 | 定位/地图倾向 | 主要产出 |
 |---|---|---|---|---|
