@@ -40,7 +40,8 @@ export default defineConfig({
           text: '一、架构设计',
           items: [
             { text: '架构总览', link: '/architecture/' },
-            { text: '核心概念与仓库模型', link: '/architecture/concepts-repos' }
+            { text: '核心概念与仓库模型', link: '/architecture/concepts-repos' },
+            { text: '架构 2.0：生成器—选择器', link: '/architecture/architecture-v2' }
           ]
         }
       ]

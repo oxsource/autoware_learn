@@ -3,7 +3,7 @@
 > 本文件是学习手册的研究/整理草稿，统一汇总散落的研究要点，**不随站点构建进入 `dist/`**。
 > - 官方文档基线：`autoware-documentation` `main` @ `61389adf4fdea0545d77d3b02f668a39f91d351c`（2026-12-17 提交，2026-12-18 快照）
 > - 主线版本：Autoware 2.0.0（Core 1.10.0 / Universe 0.53.1）
-> - 正式页面：`docs/` 仅保留已完成并发布的页面（目前为首页 `/`、架构总览 `/architecture/` 与核心概念与仓库模型 `/architecture/concepts-repos`）
+> - 正式页面：`docs/` 仅保留已完成并发布的页面（目前为首页 `/`、架构总览 `/architecture/`、核心概念与仓库模型 `/architecture/concepts-repos` 与架构 2.0：生成器—选择器 `/architecture/architecture-v2`）
 > - 附件目录：`docs/public/<模块>/`；构建后对应 `dist/<模块>/`
 > - 研究过程文档：`process/PLAN.md`、`process/TASK.md`、本文件；均不进入 `docs/` 与 `dist/`
 
@@ -236,17 +236,26 @@ Autoware 如何拆分模块、组织仓库与定义接口：先看清全景。
 #### A3 架构 2.0：生成器—选择器（Architecture 2.0: Generator–Selector）
 
 - 路径：`/architecture/architecture-v2`
-- 状态：研究中
-- 一句话定位：从固定管线走向「生成器产生候选轨迹、选择器评估挑选」的架构 2.0 数据流。
+- 状态：已发布
+- 一句话定位：架构 2.0 让 Generator 产生候选轨迹、Selector 做安全检查与排序；但 Autoware 2.0.0 中实际生效的是 `planning_setting` 二选一的单生成器，Selector 相关包尚未启动。
 - 本节精要 / 研究要点：
-  - 固定管线通过 planning_setting 选择单一生成器，例如 rule_based 或 diffusion_planner
-  - Generator 输出候选轨迹，Selector 负责评估挑选，但 Autoware 2.0.0 的 Selector 尚未运行
-  - 2.0.0 集成 Diffusion Planner、tensorrt_vad / Vision Pilot 等 AI 模型与组件
-  - 学习时先分清“已启用”与“路线图规划”，避免把 2.0 规划能力误当成现状
+  - 固定管线适合规则规划器；架构 2.0 把前半段抽象为 Generator–Selector，支持规则栈、E2E 与扩散模型共存
+  - Generator 输出 CandidateTrajectories；可复用或绕过 Autoware 组件，可并行；Selector 负责安全门 + 排序 + 适配（0.53.1 的 selector 包未启动）
+  - 2.0.0 中 `planning_setting:=rule_based`（默认）或 `diffusion_planner`；同时只运行一个生成器，启动文件为 Selector 保留占位
+  - diffusion_planner 数据流：diffusion_planner → CandidateTrajectories → trajectory_modifier（首条 → /planning/trajectory_generator/trajectory）→ planning_validator → /planning/trajectory
+  - 模型：artifacts 角色从 Hugging Face 按 tag 下载到 ~/autoware_data/ml_models；Diffusion Planner 2.0.0 用 v5.0，需要 NVIDIA GPU/TensorRT；首次启动构建 engine 较慢
+  - tensorrt_vad 在 Universe e2e/，默认不启动；Vision Pilot 在 Index 独立仓库，不在 autoware.repos
+  - 路线图：2.0.0 含 Step 1 学习型规划器；Step 2/4 未进入版本；Step 3 的 VAD 未默认启动
 - 前置：A1 架构总览（/architecture/）；A2 核心概念与仓库模型（/architecture/concepts-repos）
 - 官方引用：
   - https://docs.autoware.org/main/design/autoware-architecture-v2/
   - https://docs.autoware.org/main/design/
+  - https://docs.autoware.org/main/design/autoware-architecture-v2/roadmap/detailed-architectural-interface/
+  - https://docs.autoware.org/main/design/autoware-architecture-v2/roadmap/autonomous-driving-stack-architecture/
+  - https://docs.autoware.org/main/design/autoware-architecture-v2/roadmap/development-roadmap/
+  - https://docs.autoware.org/main/design/autoware-architecture-v2/roadmap/data-mlops-and-training/
+  - https://docs.autoware.org/main/design/autoware-architecture-v2/roadmap/assessment-safety-and-benchmarks/
+  - https://docs.autoware.org/main/design/autoware-architecture-v1/interfaces/components/planning/
 
 #### A4 组件栈（上）：传感、地图、定位、感知（Components: Environment）
 
