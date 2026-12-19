@@ -177,7 +177,7 @@ Sensing ──► Map / Localization / Perception ──► Planning ──► C
 |---|---|---|---|
 | 第一次跑起来 | [安装总览](/installation/) → [Docker 安装](/installation/docker) → [数据准备](/installation/artifacts) | [规划仿真主流程](/simulation/planning/lane-driving) → [基础场景](/simulation/planning/basic-scenarios) → [Rosbag 回放](/simulation/rosbag-replay) → [AWSIM](/simulation/awsim) | 快速跑通 |
 | 理解系统设计 | 本页 → [核心概念与仓库模型](/architecture/concepts-repos) → [接口设计](/architecture/interfaces) | [架构 2.0](/architecture/architecture-v2) → [组件栈（上）](/architecture/components-environment) → [组件栈（下）](/architecture/components-planning) → [启动与运行架构](/architecture/launch-runtime) | 架构理解 |
-| 部署到实车 | [教程总览](/tutorials/) → [整体流程与仓库](/tutorials/integration/overview) | [车辆/传感器模型与标定](/tutorials/integration/vehicle-sensor) → [车辆接口](/tutorials/integration/vehicle-interface) → [建图与地图](/tutorials/integration/maps) → 后续启动调参与评测 | 实车集成 |
+| 部署到实车 | [教程总览](/tutorials/) → [整体流程与仓库](/tutorials/integration/overview) | [车辆/传感器模型与标定](/tutorials/integration/vehicle-sensor) → [车辆接口](/tutorials/integration/vehicle-interface) → [建图与地图](/tutorials/integration/maps) → [启动、调参与评测](/tutorials/integration/launch-tuning) | 实车集成 |
 | 用数据与模型 | 数据集总览 → 数据集详解与下载 | 模型训练与部署 → 数据匿名化 → [场景评测](/simulation/scenario-eval) | 数据与模型 |
 | 查漏补缺 / 查术语 | 知识图谱 → 官方文档全景索引 | 学习路线 → 术语速查表 → 命令速查卡 | 全路线辅助 |
 

@@ -23,6 +23,7 @@ description: Autoware 2.0.0 实车建图：map_path 所需文件（lanelet2_map.
 - 用 Vector Map Builder 创建 Lanelet2 地图，添加停止线、人行横道、红绿灯、减速带、检测区域等 regulatory elements，或用 `bag2lanelet` 快速生成简单车道。
 - 判断何时需要 UTM→MGRS 转换，按步骤完成转换并写出正确的 `map_projector_info.yaml`。
 - 用 `planning_simulator.launch.xml map_path:=...` 验证自己制作的地图，并避开投影、网格、路径名与点云过大等常见坑。
+- 根据场景与资源在自建 SLAM、专业 MMS/服务商与快速验证三条路线间做选择。
 
 ## 本节精要
 
@@ -33,6 +34,12 @@ description: Autoware 2.0.0 实车建图：map_path 所需文件（lanelet2_map.
 - 矢量地图：推荐 TIER IV **Vector Map Builder**（浏览器、需账号）或 Unity 的 **MapToolbox**；JOSM 需大量手工修改，不推荐。`bag2lanelet` 可从带自车位姿的 rosbag 快速生成**单车道**简单 lanelet，适合快速试验。
 - Lanelet2 元素包括 lanelet/车道与线串，以及停止线、人行横道、红绿灯、减速带、检测区域等 regulatory elements；在规划仿真中对应到停车、通行、限速等行为/限制。
 - 投影不是必须转 MGRS：只有需要 MGRS 时才用 `pc_utm_to_mgrs_converter`；该工具**硬编码 UTM 35 区北半球**（改源码才能换区/南半球），需要 EGM2008 geoid 数据，输出为 ASCII 且只保留 X/Y/Z 字段（不含 intensity）。
+
+### 地图制作路线与流程
+
+先选制作路线，再按步骤查看产物与风险；三条路线最终都交付同一套 `map_path` 三件套。
+
+<MapCreationFlow initial-route="self" />
 
 ## 1. Autoware 读取的地图文件
 
@@ -115,7 +122,7 @@ ros2 launch autoware_pointcloud_divider pointcloud_divider.launch.xml \
 - `<INPUT_DIR>` 与 `<OUTPUT_DIR>` 使用**绝对路径**。
 - ⚠️ 工具运行前会**删除 `<OUTPUT_DIR>` 下所有文件**；不要把地图目录本身作为输出目录。
 - 输出为 `<OUTPUT_DIR>/pointcloud_map.pcd/`（分片 PCD 目录）与 `<OUTPUT_DIR>/pointcloud_map_metadata.yaml`；把两者复制到你的地图目录，与 `lanelet2_map.osm`、`map_projector_info.yaml` 放在一起。
-- 分片点云目录结构参考 [分片点云地图教程](https://docs.autoware.org/main/tutorials/others/using-divided-map/)（后续开发调试页整理）。
+- 分片点云目录结构参考 [分片点云地图教程](https://docs.autoware.org/main/tutorials/others/using-divided-map/)，操作步骤见 [T8 分片点云地图](/tutorials/dev-debug#_8-分片点云地图)。
 
 **动态物体去除（可选，注意过时）**：社区有 `dynamic_object_removal` 用 LiDAR CenterPoint 检测结果移除点云中的动态物体，但官方警告该包可能过时：其 README 使用旧包名 `lidar_centerpoint`，在 2.0.0 中包名是 `autoware_lidar_centerpoint`。使用前检查仓库最新状态。
 

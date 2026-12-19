@@ -34,7 +34,8 @@ export default defineConfig({
       { text: '架构设计', link: '/architecture/', activeMatch: '^/architecture/' },
       { text: '安装', link: '/installation/', activeMatch: '^/installation/' },
       { text: '仿真', link: '/simulation/', activeMatch: '^/simulation/' },
-      { text: '教程', link: '/tutorials/', activeMatch: '^/tutorials/' }
+      { text: '教程', link: '/tutorials/', activeMatch: '^/tutorials/' },
+      { text: '参考设计', link: '/reference-design/', activeMatch: '^/reference-design/' }
     ],
 
     sidebar: {
@@ -88,7 +89,20 @@ export default defineConfig({
             { text: '实车集成：总体流程与仓库', link: '/tutorials/integration/overview' },
             { text: '实车集成：车辆/传感器模型与标定', link: '/tutorials/integration/vehicle-sensor' },
             { text: '实车集成：车辆接口', link: '/tutorials/integration/vehicle-interface' },
-            { text: '实车集成：建图与地图', link: '/tutorials/integration/maps' }
+            { text: '实车集成：建图与地图', link: '/tutorials/integration/maps' },
+            { text: '实车集成：启动、调参与评测', link: '/tutorials/integration/launch-tuning' },
+            { text: '模型训练与部署', link: '/tutorials/ml-models' },
+            { text: '开发与调试技巧', link: '/tutorials/dev-debug' }
+          ]
+        }
+      ],
+      '/reference-design/': [
+        {
+          text: '五、参考设计',
+          items: [
+            { text: '参考设计总览与选型', link: '/reference-design/' },
+            { text: '指南与示例平台', link: '/reference-design/guidelines' },
+            { text: '指标与参考硬件', link: '/reference-design/metrics-hardware' }
           ]
         }
       ]

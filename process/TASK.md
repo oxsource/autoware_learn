@@ -39,10 +39,10 @@
 ### 当前状态
 
 - **当前阶段**：M2 内容与组件（进行中）
-- **当前任务**：`T6` 实车集成：启动、调参与评测（下一步立即执行）
-- **下一步顺序**：`T6` → `T7` → `T8` → `CT1` → `CT2` → `R1` → `R2` → `R3`（下一批 8 个任务：教程剩余 3 页 + 教程组件 2 个 + 参考设计 3 页，完成后统一汇报）
-- **已完成里程碑**：M0（基线冻结）、M1（地基可预览，4 个基础组件 + 41 路由占位，验收记录见第 8 节）；M2 已完成 `H1`、`A1`–`A7`、`CA1`–`CA6`、`I1`–`I6`、`CI1`–`CI3`、`S1`–`S8`、`CS1`–`CS3`、`T1`–`T5`
-- **目录策略**：正式页面在 `docs/`（当前为首页、架构设计 7 页 A1–A7、安装 6 页 I1–I6、仿真 8 页 S1–S8 与教程 5 页 T1–T5）；研究单文件 `process/RESEARCH.md`；过程文档 `process/`；附件 `docs/public/<模块>/` → `dist/<模块>/`
+- **当前任务**：`D1` 数据集总览与使用方式（下一步立即执行）
+- **下一步顺序**：`D1` → `D2` → `D3` → `CR1` → `CR2` → `CR3` → `CR4` → `K1`（下一批 8 个任务：数据集 3 页 + 参考设计组件 4 个 + 知识图谱与六方向精要，完成后统一汇报）
+- **已完成里程碑**：M0（基线冻结）、M1（地基可预览，4 个基础组件 + 41 路由占位，验收记录见第 8 节）；M2 已完成 `H1`、`A1`–`A7`、`CA1`–`CA6`、`I1`–`I6`、`CI1`–`CI3`、`S1`–`S8`、`CS1`–`CS3`、`T1`–`T8`、`CT1`–`CT2`、`R1`–`R3`
+- **目录策略**：正式页面在 `docs/`（当前为首页、架构设计 7 页 A1–A7、安装 6 页 I1–I6、仿真 8 页 S1–S8、教程 8 页 T1–T8 与参考设计 3 页 R1–R3）；研究单文件 `process/RESEARCH.md`；过程文档 `process/`；附件 `docs/public/<模块>/` → `dist/<模块>/`
 - **已冻结基线**：`autoware-documentation` `main` @ `61389adf4fdea0545d77d3b02f668a39f91d351c`（2026-12-17 提交，2026-12-18 快照）/ Autoware 2.0.0
 - **必需口径速记**：
   - 规模：41 页 = 首页 1 + 架构 7 + 安装 6 + 仿真 8 + 教程 8 + 参考设计 3 + 数据集 3 + 知识索引 5
@@ -67,11 +67,11 @@
 |---|---:|---:|---:|---:|---|
 | M0 方案冻结与基线 | 4 | 4 | 0 | 0 | `[x]` 已完成 |
 | M1 地基可预览 | 16 | 16 | 0 | 0 | `[x]` 已完成 |
-| M2 内容与组件 | 67 | 39 | 0 | 28 | `[~]` 进行中 |
+| M2 内容与组件 | 67 | 47 | 0 | 20 | `[~]` 进行中 |
 | M3 部署与最终验收 | 10 | 0 | 0 | 10 | `[ ]` 待办 |
-| **合计** | **97** | **59** | **0** | **38** | — |
+| **合计** | **97** | **67** | **0** | **30** | — |
 
-交付物进度：正式页面 27/41（`H1`、`A1`–`A7`、`I1`–`I6`、`S1`–`S8`、`T1`–`T5` 已发布；其余 14 页研究要点合并至 `process/RESEARCH.md`，不生成占位 md）；交互组件完整度 13/23（`HomeLanding`、`ArchLayers`、`RepoLayers`、`GeneratorSelector`、`ComponentFlow`、`InterfaceMatrix`、`LaunchArchitecture`、`InstallDecision`、`InstallFlow`、`DataLayoutTree`、`SimCompare`、`SimWorkflow`、`ScenarioCards` 完整；`PageIndex`、`KnowledgeGraph` 暂未启用；`LaunchArchitecture` 已接入 A7，`InstallDecision` 已接入 I1/I4，`InstallFlow` 已接入 I2/I3/I4，`DataLayoutTree` 已接入 I1/I5，`SimCompare` 已接入 S1/S8，`SimWorkflow` 已接入 S2/S6，`ScenarioCards` 已接入 S3/S4；教程页 `TutorialPipeline`/`MapCreationFlow` 待 CT1–CT2 接入，T1–T5 当前以静态表格/流程示意呈现）；附件目录：7 个模块已在 `docs/public/<模块>/` 预留并映射到 `dist/<模块>/`；部署文件 0/4；README 0/1。
+交付物进度：正式页面 33/41（`H1`、`A1`–`A7`、`I1`–`I6`、`S1`–`S8`、`T1`–`T8`、`R1`–`R3` 已发布；其余 8 页 D1–D3、K1–K5 研究要点合并至 `process/RESEARCH.md`，不生成占位 md）；交互组件完整度 15/23（`HomeLanding`、`ArchLayers`、`RepoLayers`、`GeneratorSelector`、`ComponentFlow`、`InterfaceMatrix`、`LaunchArchitecture`、`InstallDecision`、`InstallFlow`、`DataLayoutTree`、`SimCompare`、`SimWorkflow`、`ScenarioCards`、`TutorialPipeline`、`MapCreationFlow` 完整；`PageIndex`、`KnowledgeGraph` 暂未完整；`TutorialPipeline` 已接入 T1/T2/T6，`MapCreationFlow` 已接入 T5；R1–R3 当前以静态卡片/表格/决策树呈现，待 CR1–CR3 接入；`LaunchArchitecture` 已接入 A7，`InstallDecision` 已接入 I1/I4，`InstallFlow` 已接入 I2/I3/I4，`DataLayoutTree` 已接入 I1/I5，`SimCompare` 已接入 S1/S8，`SimWorkflow` 已接入 S2/S6，`ScenarioCards` 已接入 S3/S4）；附件目录：7 个模块已在 `docs/public/<模块>/` 预留并映射到 `dist/<模块>/`；部署文件 0/4；README 0/1。
 
 ---
 
@@ -176,19 +176,19 @@
 | T3 | 实车集成：车辆/传感器模型与标定 | `/tutorials/integration/vehicle-sensor` | 车辆尺寸参数、sensor kit、individual params、标定类型矩阵、相机集成 | T2 | `[x]` |
 | T4 | 实车集成：车辆接口 | `/tutorials/integration/vehicle-interface` | `vehicle_interface` 包、架构、Ackermann、差速定制、线控对接验证 | T2 | `[x]` |
 | T5 | 实车集成：建图与地图 | `/tutorials/integration/maps` | 地图文件构成、点云与 Lanelet2 制作、SLAM 对比、UTM/MGRS、地图服务商 | T2 | `[x]` |
-| T6 | 实车集成：启动、调参与评测 | `/tutorials/integration/launch-tuning` | 各模块 launch、定位/感知/规划调参、性能评测、AWSIM 集成、启动延迟 | T3–T5 | `[ ]` |
-| T7 | 模型训练与部署 | `/tutorials/ml-models` | 红绿灯分类、CenterPoint 3D、YOLOX 细检测、数据集格式、ONNX 转换与部署 | 2C 完成 | `[ ]` |
-| T8 | 开发与调试技巧 | `/tutorials/dev-debug` | 自定义消息、colcon/ccache、clang-tidy、依赖分析、调试工具、无 CUDA、分片点云、新节点评测 | 2C 完成 | `[ ]` |
-| CT1 | `TutorialPipeline` | `theme/components/TutorialPipeline.vue` | 8 步管线，高亮当前步骤并跳转对应页面 | T1、T2、T6 | `[ ]` |
-| CT2 | `MapCreationFlow` | `theme/components/MapCreationFlow.vue` | 点云 + 矢量 + 投影信息制作流程与方案选择 | T5 | `[ ]` |
+| T6 | 实车集成：启动、调参与评测 | `/tutorials/integration/launch-tuning` | 各模块 launch、定位/感知/规划调参、性能评测、AWSIM 集成、启动延迟 | T3–T5 | `[x]` |
+| T7 | 模型训练与部署 | `/tutorials/ml-models` | 红绿灯分类、CenterPoint 3D、YOLOX 细检测、数据集格式、ONNX 转换与部署 | 2C 完成 | `[x]` |
+| T8 | 开发与调试技巧 | `/tutorials/dev-debug` | 自定义消息、colcon/ccache、clang-tidy、依赖分析、调试工具、无 CUDA、分片点云、新节点评测 | 2C 完成 | `[x]` |
+| CT1 | `TutorialPipeline` | `theme/components/TutorialPipeline.vue` | 8 步管线，高亮当前步骤并跳转对应页面 | T1、T2、T6 | `[x]` |
+| CT2 | `MapCreationFlow` | `theme/components/MapCreationFlow.vue` | 点云 + 矢量 + 投影信息制作流程与方案选择 | T5 | `[x]` |
 
 ### 2E 参考设计与数据集（`/reference-design/` 3 页、`/datasets/` 3 页 + 4 组件）
 
 | ID | 任务 | 路径 / 文件 | 产出要点 | 依赖 | 状态 |
 |---|---|---|---|---|---|
-| R1 | 参考设计总览与选型 | `/reference-design/` | Reference Design 定义、TRL、决策树四问、生产平台示例、真实案例、速查表 | 2D 完成 | `[ ]` |
-| R2 | 指南与示例平台 | `/reference-design/guidelines` | PoV、LSA、Off-road、赛车、ITRI Bus/AutoSDV/Delivery vehicle 对比卡 | R1 | `[ ]` |
-| R3 | 指标与参考硬件 | `/reference-design/metrics-hardware` | Meta-info / Tech-info 指标 0–5、参考硬件分类与查阅方式 | R1 | `[ ]` |
+| R1 | 参考设计总览与选型 | `/reference-design/` | Reference Design 定义、TRL、决策树四问、生产平台示例、真实案例、速查表 | 2D 完成 | `[x]` |
+| R2 | 指南与示例平台 | `/reference-design/guidelines` | PoV、LSA、Off-road、赛车、ITRI Bus/AutoSDV/Delivery vehicle 对比卡 | R1 | `[x]` |
+| R3 | 指标与参考硬件 | `/reference-design/metrics-hardware` | Meta-info / Tech-info 指标 0–5、参考硬件分类与查阅方式 | R1 | `[x]` |
 | D1 | 数据集总览与使用方式 | `/datasets/` | 三数据集一览、格式与 topic、下载方式、回放流程、注意与来源、匿名化入口 | 2D 完成 | `[ ]` |
 | D2 | 数据集详解与下载 | `/datasets/catalog` | Istanbul 传感器/topic/报告；Bus-ODD `applanix_msgs` 与 AWS CLI；AutoCore bag+pcap | D1 | `[ ]` |
 | D3 | 数据匿名化与共享 | `/datasets/anonymization` | `autoware_rosbag2_anonymizer`、四模型、安装、prompts/配置、两种用法、排障与引用 | D1 | `[ ]` |
@@ -331,3 +331,12 @@
 | 2026-12-19 | 完成 M2-T4 实车集成：车辆接口：交付 `/tutorials/integration/vehicle-interface`；覆盖 Type A/Type B/混合、控制命令与车辆状态话题表、创建接口包与节点骨架、launch include 链、autoware.launch 与 planning simulator 差异、Ackermann 与 Control 字段、差速转换公式与伪 wheel_base、线控验证流程与常见误区；构建与桌面/手机验证通过 |
 | 2026-12-19 | 完成 M2-T5 实车集成：建图与地图：交付 `/tutorials/integration/maps`；覆盖 map_path 文件与投影类型/fallback、MMS vs SLAM 与开源 SLAM 速览及官方对比限制、点云降采样与 pointcloud_divider 分片、Vector Map Builder/MapToolbox/bag2lanelet 与 Lanelet2 元素、UTM→MGRS 转换（硬编码 35 区/EGM2008/字段限制）、地图服务商、规划仿真验证与常见误区；构建与桌面/手机验证通过 |
 | 2026-12-19 | 完成教程/组件批次验收：`npm run build` 通过；构建产物 28 个页面内部链接/锚点检查 0 错误；5 个教程路由与相关仿真路由均 200；SimCompare/SimWorkflow/ScenarioCards 与 T1–T5 桌面 1440px、手机 390px 截图走查通过；导航/侧边栏/首页发布集与架构交叉链接已更新 |
+| 2026-12-19 | 完成 M2-T6 实车集成：启动、调参与评测：交付 `/tutorials/integration/launch-tuning`；接入 `TutorialPipeline`（高亮 5–7 步）；覆盖 autoware.launch.xml 参数与模块启动（vehicle/system/map/sensing/localization/perception/planning/control）、YTU 定位/感知/规划调参示例与风险、控制器性能与实时性能评测、AWSIM 车辆集成、相机额外传感器与启动延迟分析；构建与桌面/手机验证通过 |
+| 2026-12-19 | 完成 M2-T7 模型训练与部署：交付 `/tutorials/ml-models`；覆盖红绿灯分类器、CenterPoint 3D 检测与 YOLOX 红绿灯细检测的上游框架/数据/导出入口、官方基线指标、`~/autoware_data/ml_models` 变体布局、备份替换与验证清单、常见误区；构建与桌面/手机验证通过 |
+| 2026-12-19 | 完成 M2-T8 开发与调试技巧：交付 `/tutorials/dev-debug`；覆盖自定义 ROS 消息、colcon 与 ccache、clang-tidy、固定依赖版本、组件依赖分析、ROS 2/rqt/rviz/ros2_graph/ros2doctor/GDB 调试、无 CUDA 运行、分片点云地图、新节点评测、时间性能指标与场景/车道线评测入口；构建与桌面/手机验证通过 |
+| 2026-12-19 | 完成 M2-CT1 `TutorialPipeline`：实现实车集成 8 步管线组件，展示每步交付物/过关检查点与教程跳转、当前步骤高亮、本页重点虚线标记、上一步/下一步与 `aria-pressed`；支持 `initialStep`/`focusSteps`；注册主题组件并接入 T1、T2、T6（替换 T1 静态流程图与步骤表）；构建与桌面/手机验证通过 |
+| 2026-12-19 | 完成 M2-CT2 `MapCreationFlow`：实现自建 SLAM、专业 MMS/服务商、快速 bag2lanelet 三条路线切换；每路线展示适用/慎选、步骤详情、关键产物、注意风险与统一三件套契约；支持 `initialRoute`/`aria-pressed`；注册主题组件并接入 T5；构建与桌面/手机验证通过 |
+| 2026-12-19 | 完成 M2-R1 参考设计总览与选型：交付 `/reference-design/`；覆盖 Reference Design 定义、Autoware Index 标记、TRL 7+/6 分流、四问决策树、生产平台与概念指南速查、TalTech/NC A&T 真实案例与选型误区；加入参考设计导航/侧边栏/首页发布集；构建与桌面/手机验证通过 |
+| 2026-12-19 | 完成 M2-R2 参考设计指南与示例平台：交付 `/reference-design/guidelines`；覆盖 PoV/LSA/Off-road/Racing robots 对比、PoV Vision Pilot→Vision Drive、RoboRacer/GoKart 硬件与版本提醒、ITRI Bus/AutoSDV/Delivery vehicle 详情、LSA 五种配置与组件选择速查；构建与桌面/手机验证通过 |
+| 2026-12-19 | 完成 M2-R3 指标与参考硬件：交付 `/reference-design/metrics-hardware`；补齐 Meta-info 8 项与 Tech-info 6 项 0–5 定义（标注官方未定义档位与原文重叠）、参考硬件 11 类代表产品与规格摘要、查阅路径与选型核对项；构建与桌面/手机验证通过 |
+| 2026-12-19 | 完成教程/参考设计批次验收：`npm run build` 通过；构建产物 34 个页面内部链接/锚点检查 0 错误；T6–T8、R1–R3 与相关教程/仿真路由均 200；`TutorialPipeline`、`MapCreationFlow` 与 T6–T8、R1–R3 桌面 1440px/手机 390px 截图走查通过；同步教程页/架构/场景评测交叉链接与静态卡片样式 |

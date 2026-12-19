@@ -33,6 +33,12 @@ description: Autoware 2.0.0 实车集成第 1 步：准备硬件、fork 元仓�
 - 修改 `repositories/autoware.repos`，把 `launcher/autoware_launch` 的 url/version 指向你的 fork；如果车辆/传感器包放在独立仓库，也一并加入 `.repos`。
 - 第一次验证不用实车、不用自己的地图：重新安装/构建后运行 `planning_simulator.launch.xml vehicle_model:=YOUR_VEHICLE sensor_model:=YOUR_SENSOR_KIT map_path:=/PATH/TO/YOUR/MAP`，确认能加载你的描述包。
 
+
+### 本页在实车集成 8 步中的位置
+
+<TutorialPipeline initial-step="1" />
+
+
 ## 1. 硬件前置条件
 
 | 项目 | 要求 |
@@ -201,7 +207,7 @@ ros2 service call /api/operation_mode/change_to_autonomous autoware_adapi_v1_msg
 
 ### 5.4 调参（第 6 步概览）
 
-需要根据车辆与运行环境调参。例如最大速度由 `autoware_planning_config` 的 `common.param.yaml` 中 `max_vel` 控制，默认 **4.17 m/s（15 km/h）**；更高速度按 [主流程的 15 km/h 小节](/simulation/planning/lane-driving) 修改并重启。定位、感知、规划调参与性能评测在后续教程页整理。
+需要根据车辆与运行环境调参。例如最大速度由 `autoware_planning_config` 的 `common.param.yaml` 中 `max_vel` 控制，默认 **4.17 m/s（15 km/h）**；更高速度按 [主流程的 15 km/h 小节](/simulation/planning/lane-driving) 修改并重启。定位、感知、规划调参与性能评测、AWSIM 集成及额外传感器见 [T6 启动、调参与评测](/tutorials/integration/launch-tuning)。
 
 ## 6. 验收清单
 
@@ -241,6 +247,10 @@ ros2 service call /api/operation_mode/change_to_autonomous autoware_adapi_v1_msg
 - [T3 实车集成：车辆/传感器模型与标定](/tutorials/integration/vehicle-sensor)
 - [T4 实车集成：车辆接口](/tutorials/integration/vehicle-interface)
 - [T5 实车集成：建图与地图](/tutorials/integration/maps)
+- [T6 实车集成：启动、调参与评测](/tutorials/integration/launch-tuning)
+- [T7 模型训练与部署](/tutorials/ml-models)
+- [T8 开发与调试技巧](/tutorials/dev-debug)
+- [启动与运行架构](/architecture/launch-runtime)
 - [规划仿真：车道行驶主流程](/simulation/planning/lane-driving)
 - [启动与运行架构](/architecture/launch-runtime)
 
@@ -252,6 +262,8 @@ ros2 service call /api/operation_mode/change_to_autonomous autoware_adapi_v1_msg
 - <https://docs.autoware.org/main/tutorials/integrating-autoware/creating-vehicle-interface-package/vehicle-interface/>
 - <https://docs.autoware.org/main/tutorials/integrating-autoware/creating-maps/>
 - <https://docs.autoware.org/main/tutorials/integrating-autoware/launch-autoware/>
+- <https://docs.autoware.org/main/tutorials/integrating-autoware/awsim-integration/>
+- <https://docs.autoware.org/main/tutorials/training-machine-learning-models/training-models/>
 - <https://github.com/autowarefoundation/autoware_launch/tree/0.53.0>
 
 > 以上链接指向官方文档或官方仓库原文；本站为学习整理，非官方文档。如与官方内容不一致，请以官方文档为准。

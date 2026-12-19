@@ -227,7 +227,7 @@ dlr2 simulation run <scenario-root>
 ### 4.3 兼容性测试与其他入口
 
 - **数字孪生仿真器兼容性测试**：`autoware_tools` 的 `simulator_compatibility_test`，验证仿真器与 Autoware 的命令/状态双向通信，见 [AWSIM：其他仿真器与兼容性测试](/simulation/awsim#_4-其他仿真器与兼容性测试)。
-- **Planning evaluation using scenarios**、**temporal performance metrics**、**评估新节点**、**控制器性能评估**、**实车实时性能评估**等教程入口，见官方 Evaluation 页的 Related pages；这些教程页面本站后续教程方向将整理。
+- **Planning evaluation using scenarios**、**temporal performance metrics**、**评估新节点**、**控制器性能评估**、**实车实时性能评估**等教程入口，见官方 Evaluation 页的 Related pages；对应整理见 [T6 性能评测](/tutorials/integration/launch-tuning#_4-性能评测) 与 [T8 开发与调试技巧](/tutorials/dev-debug#_9-评测与研究)。
 
 ## 边界与建议
 

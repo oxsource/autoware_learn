@@ -29,16 +29,16 @@ description: Autoware 2.0.0 教程总览：官方三部分（实车集成 8 步�
 - **前置假设**：官方教程假设你已经安装 Autoware，并在[仿真](/simulation/)里运行过它；如果还没做过，请先完成[安装](/installation/)与[仿真总览](/simulation/)。
 - **实车集成主线（8 步）**：创建自己的 Autoware 仓库 → 创建车辆与传感器模型（含标定）→ 创建车辆接口 → 创建地图 → 启动 Autoware → 调参与性能评测 → 在 AWSIM 中集成车辆 → 集成相机等额外传感器。
 - 实车集成按步骤顺序推进；**模型训练**与 **开发/调试/评测** 是可独立选读的专题，不要求先完成实车集成。
-- 本批已整理实车集成第 1–4 步（[T2](/tutorials/integration/overview)–[T5](/tutorials/integration/maps)）；第 5–8 步与模型训练/开发调试页面后续补充。
+- 全套教程页面均已整理：实车集成第 1–4 步见 [T2](/tutorials/integration/overview)–[T5](/tutorials/integration/maps)，第 5–8 步集中在 [T6](/tutorials/integration/launch-tuning)，模型训练与部署见 [T7](/tutorials/ml-models)，开发调试与评测见 [T8](/tutorials/dev-debug)。
 - 第一次接触时不要被“8 步”吓到：先把 T2 的仓库与描述包跑进规划仿真，再用自己的地图和线控逐步替换示例。
 
 ## 1. 官方教程三部分
 
 | 部分 | 解决什么问题 | 主要读者 | 本站状态 |
 |---|---|---|---|
-| **Integrating Autoware**（实车集成） | 从一辆新车辆到能用 Autoware 自动驾驶：仓库、模型、接口、地图、启动、调参评测、AWSIM 集成、额外传感器 | 要把 Autoware 部署到自己的车或线控平台上的开发者 | T2–T5 已发布；T6–T8 后续补充 |
-| **Training machine learning models**（模型训练与部署） | 用自有数据训练红绿灯分类器、CenterPoint 3D 检测器、YOLOX 红绿灯细检测器，并转 ONNX 部署 | 需要替换或优化 ML 感知模型的开发者 | 后续页面补充 |
-| **Others**（开发、调试、评测） | 自定义消息、colcon/ccache、clang-tidy、依赖分析、调试工具、无 CUDA 运行、分片点云、新节点评测、场景评测等单篇指南 | 所有开发者，可按主题查阅 | 后续页面补充；部分内容已在安装/仿真页覆盖 |
+| **Integrating Autoware**（实车集成） | 从一辆新车辆到能用 Autoware 自动驾驶：仓库、模型、接口、地图、启动、调参评测、AWSIM 集成、额外传感器 | 要把 Autoware 部署到自己的车或线控平台上的开发者 | T2–T6 已发布 |
+| **Training machine learning models**（模型训练与部署） | 用自有数据训练红绿灯分类器、CenterPoint 3D 检测器、YOLOX 红绿灯细检测器，并转 ONNX 部署 | 需要替换或优化 ML 感知模型的开发者 | [T7](/tutorials/ml-models) 已发布 |
+| **Others**（开发、调试、评测） | 自定义消息、colcon/ccache、clang-tidy、依赖分析、调试工具、无 CUDA 运行、分片点云、新节点评测、场景评测等单篇指南 | 所有开发者，可按主题查阅 | [T8](/tutorials/dev-debug) 已发布；部分示例也在安装/仿真页覆盖 |
 
 ## 2. 教程前置假设
 
@@ -56,53 +56,23 @@ description: Autoware 2.0.0 教程总览：官方三部分（实车集成 8 步�
 
 ## 3. 实车集成 8 步全流程
 
-```text
-① 创建自己的 Autoware 仓库（元仓库 + autoware_launch fork + 车辆/传感器描述包）
-        │
-        ▼
-② 创建车辆模型与传感器模型，完成标定（尺寸/URDF/外参/内参）
-        │
-        ▼
-③ 创建车辆接口 vehicle_interface（控制命令 → 底盘；车辆状态 → Autoware）
-        │
-        ▼
-④ 创建地图（点云 PCD + Lanelet2 矢量地图 + 投影信息）
-        │
-        ▼
-⑤ 启动 Autoware（地图、定位、感知、规划、控制、车辆逐模块验证）
-        │
-        ▼
-⑥ 调参与性能评测（定位/感知/规划调参、控制器与实时性能）
-        │
-        ▼
-⑦ 在 AWSIM 中集成自己的车辆（在数字孪生里先验证）
-        │
-        ▼
-⑧ 集成额外传感器（例如相机）
-```
+实车集成的主线是 8 步：先建仓库与描述包，再做模型标定、车辆接口、地图，然后启动、调参评测、AWSIM 集成，最后接入相机等额外传感器。点击步骤查看每一步的交付物、过关检查点与对应教程页面：
 
-| 步骤 | 你要做什么 | 关键产物 | 本站页面 |
-|---:|---|---|---|
-| 1 | 创建元仓库与车辆/传感器描述包，适配 launch | 你的 `autoware` fork、`YOUR_VEHICLE_launch`、`YOUR_SENSOR_KIT_launch` | [T2 总体流程与仓库](/tutorials/integration/overview) |
-| 2 | 写车辆与传感器模型并完成标定 | `vehicle_info.param.yaml`、URDF/xacro、传感器标定 YAML | [T3 车辆/传感器模型与标定](/tutorials/integration/vehicle-sensor) |
-| 3 | 实现车辆接口并接到线控 | `vehicle_interface` 包与 launch | [T4 车辆接口](/tutorials/integration/vehicle-interface) |
-| 4 | 制作点云地图、矢量地图与投影信息 | `pointcloud_map.pcd`、`lanelet2_map.osm`、`map_projector_info.yaml` | [T5 建图与地图](/tutorials/integration/maps) |
-| 5 | 按模块启动并验证，设置初始位姿/目标位姿并接管 | 实车上可运行的全栈 | 后续页面将补充（启动/调参）；可先看 [启动与运行架构](/architecture/launch-runtime) |
-| 6 | 调参、控制器性能与实时性能评测 | 适配你车辆与环境的参数 | 后续页面将补充；评测入口见 [场景仿真与评测](/simulation/scenario-eval#_4-evaluation) |
-| 7 | 把车辆模型集成进 AWSIM | 仿真中可验证的车辆 | 后续页面将补充；先看 [AWSIM](/simulation/awsim) |
-| 8 | 接入相机等额外传感器 | 相机驱动、标定与感知链路 | 后续页面将补充；相机集成见 T3 概览 |
+<TutorialPipeline initial-step="1" />
+
+> 前 4 步由 [T2](/tutorials/integration/overview)–[T5](/tutorials/integration/maps) 详解；第 5–8 步集中在 [T6 启动、调参与评测](/tutorials/integration/launch-tuning)（其中第 8 步相机集成也与 [T3](/tutorials/integration/vehicle-sensor) 相互引用）。
 
 ## 4. 按目标选读路径
 
 | 你的目标 | 推荐顺序 | 说明 |
 |---|---|---|
-| 要把 Autoware 装到自己的实车 | T2 → T3 → T4 → T5 → 后续启动/调参 → 后续 AWSIM 集成 → 后续额外传感器 | 严格按 8 步走；每完成一步都在规划仿真验证，再进实车 |
+| 要把 Autoware 装到自己的实车 | T2 → T3 → T4 → T5 → [T6](/tutorials/integration/launch-tuning)（启动/调参/评测/AWSIM/额外传感器） | 严格按 8 步走；每完成一步都在规划仿真验证，再进实车 |
 | 先验证车辆/传感器描述包是否能跑 | T2 → T3 → [规划仿真](/simulation/planning/lane-driving)（换成 `vehicle_model:=YOUR_VEHICLE` / `sensor_model:=YOUR_SENSOR_KIT`） | 先用样例地图，不急着做完整地图或线控 |
 | 要接自己的线控底盘 | T2 → T3 → T4 | 先理解命令/状态话题与 Type A/Type B；Ackermann 与差速模型转换 |
 | 要制作自己的运行区域地图 | [S1 仿真总览](/simulation/) → [S2 规划仿真](/simulation/planning/lane-driving) → T5 | 地图先在 planning simulator 里用 `map_path` 验证，再上实车 |
-| 训练/替换 ML 模型 | 先完成安装与数据准备： [I5 数据准备](/installation/artifacts) → 后续模型训练专题 | 与实车集成主线相对独立；部署时注意 2.0.0 变体目录布局 |
-| 开发、调试与评测 | [T2](/tutorials/integration/overview) 了解仓库结构 → 按主题查阅后续开发/调试/评测页面；已有内容见 [安装设置](/installation/settings) 与 [场景评测](/simulation/scenario-eval) | 可独立选读，不必按 8 步顺序 |
-| 想了解参考硬件与系统方案 | 后续参考设计板块 | 实车集成之外的系统选型视角 |
+| 训练/替换 ML 模型 | 先完成安装与数据准备：[I5 数据准备](/installation/artifacts) → [T7 模型训练与部署](/tutorials/ml-models) | 与实车集成主线相对独立；部署时注意 2.0.0 变体目录布局 |
+| 开发、调试与评测 | [T2](/tutorials/integration/overview) 了解仓库结构 → [T8 开发与调试技巧](/tutorials/dev-debug) → [安装设置](/installation/settings) 与 [场景评测](/simulation/scenario-eval) | 可独立选读，不必按 8 步顺序；无 CUDA、分片地图与评测方法都在 T8 |
+| 想了解参考硬件与系统方案 | [R1 参考设计总览](/reference-design/) → [R2 指南与示例平台](/reference-design/guidelines) → [R3 指标与参考硬件](/reference-design/metrics-hardware) | 实车集成之外的系统选型视角 |
 
 ## 5. 开始实车集成的准备清单
 
@@ -126,7 +96,7 @@ description: Autoware 2.0.0 教程总览：官方三部分（实车集成 8 步�
 | 在 2.0.0 还去找 `sample_vehicle_launch` 独立仓库 | Autoware 2.0.0 中样例车辆/传感器包位于 `autoware_launch` 仓库；旧的独立仓库已归档 |
 | 以为 `individual_params` 仍是 2.0.0 的标定方式 | 2.0.0 不使用 `autoware_individual_params`；标定文件放在 `<sensor_model>_description/config/`，见 [T3](/tutorials/integration/vehicle-sensor) |
 | 跳过地图/标定直接调规划 | 规划与定位高度依赖正确的地图与标定；先做 T3/T5 再调参 |
-| 把后续未整理页面当成不存在 | 本批先完成 T1–T5；第 5–8 步与模型/开发页面将在后续批次补齐，当前可先用官方原文链接 |
+| 把 T6 当成只需启动一次就结束 | T6 覆盖启动、调参、性能评测、AWSIM 集成与额外传感器；每步都要有可复现的验证记录 |
 
 ## 相关页面
 
@@ -141,6 +111,9 @@ description: Autoware 2.0.0 教程总览：官方三部分（实车集成 8 步�
 - [T3 实车集成：车辆/传感器模型与标定](/tutorials/integration/vehicle-sensor)
 - [T4 实车集成：车辆接口](/tutorials/integration/vehicle-interface)
 - [T5 实车集成：建图与地图](/tutorials/integration/maps)
+- [T6 实车集成：启动、调参与评测](/tutorials/integration/launch-tuning)
+- [T7 模型训练与部署](/tutorials/ml-models)
+- [T8 开发与调试技巧](/tutorials/dev-debug)
 
 ## 原始文档引用
 

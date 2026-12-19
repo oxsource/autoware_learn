@@ -15,6 +15,8 @@ import DataLayoutTree from './components/DataLayoutTree.vue'
 import SimCompare from './components/SimCompare.vue'
 import SimWorkflow from './components/SimWorkflow.vue'
 import ScenarioCards from './components/ScenarioCards.vue'
+import TutorialPipeline from './components/TutorialPipeline.vue'
+import MapCreationFlow from './components/MapCreationFlow.vue'
 
 export default {
   extends: DefaultTheme,
@@ -32,5 +34,7 @@ export default {
     app.component('SimCompare', SimCompare)
     app.component('SimWorkflow', SimWorkflow)
     app.component('ScenarioCards', ScenarioCards)
+    app.component('TutorialPipeline', TutorialPipeline)
+    app.component('MapCreationFlow', MapCreationFlow)
   }
 } satisfies Theme

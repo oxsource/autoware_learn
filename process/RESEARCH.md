@@ -3,7 +3,7 @@
 > 本文件是学习手册的研究/整理草稿，统一汇总散落的研究要点，**不随站点构建进入 `dist/`**。
 > - 官方文档基线：`autoware-documentation` `main` @ `61389adf4fdea0545d77d3b02f668a39f91d351c`（2026-12-17 提交，2026-12-18 快照）
 > - 主线版本：Autoware 2.0.0（Core 1.10.0 / Universe 0.53.1）
-> - 正式页面：`docs/` 仅保留已完成并发布的页面（目前为首页 `/`、架构设计 A1–A7（7/7）、安装 I1–I6（6/6）、仿真 S1–S8（8/8）与教程 T1–T5（5/8）：`/tutorials/` 及 `/tutorials/integration/overview`、`/tutorials/integration/vehicle-sensor`、`/tutorials/integration/vehicle-interface`、`/tutorials/integration/maps`）
+> - 正式页面：`docs/` 仅保留已完成并发布的页面（目前为首页 `/`、架构设计 A1–A7（7/7）、安装 I1–I6（6/6）、仿真 S1–S8（8/8）、教程 T1–T8（8/8）与参考设计 R1–R3（3/3））：教程含 `/tutorials/`、`/tutorials/integration/{overview,vehicle-sensor,vehicle-interface,maps,launch-tuning}`、`/tutorials/ml-models`、`/tutorials/dev-debug`；参考设计含 `/reference-design/`、`/reference-design/guidelines`、`/reference-design/metrics-hardware`）
 > - 附件目录：`docs/public/<模块>/`；构建后对应 `dist/<模块>/`
 > - 研究过程文档：`process/PLAN.md`、`process/TASK.md`、本文件；均不进入 `docs/` 与 `dist/`
 
@@ -785,7 +785,7 @@ Docker、源码、Core 三条路线，以及数据与模型的准备。
 #### T6 实车集成：启动、调参与评测（Integration: Launch, Tune & Evaluate）
 
 - 路径：`/tutorials/integration/launch-tuning`
-- 状态：研究中
+- 状态：已发布
 - 一句话定位：按模块启动 Autoware，定位瓶颈并调参，最后用指标评测控制与实时性能。
 - 本节精要 / 研究要点：
   - launch-autoware 按模块组织：sensing / map / localization / perception / planning / control / vehicle / system
@@ -803,7 +803,7 @@ Docker、源码、Core 三条路线，以及数据与模型的准备。
 #### T7 模型训练与部署（Model Training & Deployment）
 
 - 路径：`/tutorials/ml-models`
-- 状态：研究中
+- 状态：已发布
 - 一句话定位：训练红绿灯分类、CenterPoint 3D 检测与 YOLOX 细检测模型，并转 ONNX 部署。
 - 本节精要 / 研究要点：
   - 支持训练红绿灯分类器、CenterPoint 3D 检测器、YOLOX 红绿灯细检测
@@ -818,7 +818,7 @@ Docker、源码、Core 三条路线，以及数据与模型的准备。
 #### T8 开发与调试技巧（Development & Debugging）
 
 - 路径：`/tutorials/dev-debug`
-- 状态：研究中
+- 状态：已发布
 - 一句话定位：开发、调试与评测常用技巧：自定义消息、colcon/ccache、调试工具、无 CUDA 运行等。
 - 本节精要 / 研究要点：
   - 开发：添加自定义 ROS 消息、colcon 进阶与 ccache、clang-tidy、固定依赖版本、组件依赖分析
@@ -840,44 +840,60 @@ Docker、源码、Core 三条路线，以及数据与模型的准备。
 #### R1 参考设计总览与选型（Reference Design Overview）
 
 - 路径：`/reference-design/`
-- 状态：研究中
+- 状态：已发布
 - 一句话定位：Reference Design 的定义、Autoware Index 标记与四问决策树。
 - 本节精要 / 研究要点：
   - Reference Design = Deployment Profile（车辆/环境/用例）+ Reference Software Stack（模块/模型/参数）
   - Autoware Index 标记 Reference Design 条目；可在 index.autoware.org 查找
   - 决策树四问：技术成熟度（TRL）→ 环境 → 位置 → 车辆尺寸
   - TRL 7+ 参考生产平台示例；TRL 6 及以下从设计指南开始
+  - 决策树细节：纯室内 -> LSA/竞速机器人；室内外混合 -> LSA；封闭园区 -> LSA 或 Delivery；公路 -> PoV；非铺装 -> Off-road；城市大型车 -> Bus、轿车尺寸 -> RoboTaxi；GoKart 无主树分支
+  - 生产平台示例：KingWayTek Micro LSV（混合交通/低预算/RTK GNSS）、ITRI Bus（固定路线接驳）、RoboTaxi（按需出行）；概念指南含 PoV/LSA/Off-road/Truck(planned)/RoboRacer/GoKart/Delivery；真实案例 TalTech iseAuto（定制电动接驳车、3D LiDAR/车规相机/GNSS-IMU、私有 5G）与 NC A&T Aggie Auto（GEM e6、NovAtel 双天线、PACMod、25 mph）
 - 前置：A1 架构总览（/architecture/）；T1 教程总览与阅读地图（/tutorials/）
 - 官方引用：
   - https://docs.autoware.org/main/reference-design/
   - https://docs.autoware.org/main/reference-design/get-started/find-your-reference-design/
+  - https://docs.autoware.org/main/reference-design/get-started/build-examples/
 
 #### R2 参考设计指南与示例平台（Guidelines & Example Platforms）
 
 - 路径：`/reference-design/guidelines`
-- 状态：研究中
+- 状态：已发布
 - 一句话定位：按场景比较 PoV、LSA、Off-road、赛车指南与 ITRI Bus、AutoSDV、Delivery vehicle 等示例。
 - 本节精要 / 研究要点：
   - 主要指南：PoV（高速私家车，Vision Pilot L2+/2++ → Vision Drive L4）、LSA（室内外低速）、Off-road（无图、AI/E2E）、Racing robots（RoboRacer、GoKart）
   - 示例平台/概念：ITRI Bus、AutoSDV、Delivery vehicle
   - 指南覆盖传感器、ECU、执行器、ODD、软件栈与评测，但不强制特定底盘
   - 先按决策树选指南，再读适用场景/环境/定位/关键特征对比；外部指南文档在页内给出外链
+  - PoV：TRL-6 模块化指南，单相机 Vision Pilot（SAE L2+/2++）→ 多传感器 → Vision Drive（L4），端到端 ML 管线
+  - RoboRacer（原 F1TENTH）：1/10 竞速/教育，Traxxas Slash 4x4/VESC 6 MK III、Hokuyo UTM-30LX 或 10LX、可选 ZED 2/RealSense、Jetson Xavier NX；历史集成 Ubuntu 20.04 + ROS 2 Galactic + JetPack 5.1.1，驱动栈现用 Humble，2.0.0 需重新适配
+  - GoKart：室外卡丁车，TopKart 底盘、线控油门/转向/制动、Ouster OS1 或 Velodyne Velarray M1600、OAK-D、Septentrio RTK-GNSS、Adafruit 9-DoF、x86+GPU 笔记本与 STM32 Nucleo
+  - ITRI Bus：Bus ODD 项目两车之一，2022 采用 Autoware Universe，2023 完成最终集成测试/公共道路演示；未公开硬件；AutoSDV：NTU NEWSLab 1/10 教育平台，AGX Orin 64GB/ZED X Mini/MPU9250，Autoware 2025.02 + JetPack 6.0 + ROS 2 Humble（develop v0.2.0 用 1.5.0）；Delivery AW1：2024-12 概念，3500×1900×2350–2660 mm、轴距 2800、20 km/h、4×22kW 轮毂电机、1000kg、96V/23kWh、四轮转向/蟹行、1 LiDAR+3相机+1短距雷达+1 GPS/IMU，线控/相机/GNSS-IMU 未定
+  - LSA 五配置：Campus（AGX Orin 32/64GB+OS1-64+2–4 相机+双天线 RTK；LiDAR 10Hz/相机 15Hz/规划 10Hz/控制 50Hz/端到端 <200ms、ECU <50W）；Indoor（Orin+OSDome+LiDAR SLAM+AprilTag，无 GNSS）；High-Performance（x86+RTX 4090+OS2+OSDome+6–8相机+GNSS/SLAM 融合，150–450W）；Budget（Orin NX 16GB+OS0/OS1-32+1–2相机+单 GNSS）；Compact（Orin Nano/NX+OSDome+相机 SLAM）
 - 前置：R1 参考设计总览与选型（/reference-design/）
 - 官方引用：
   - https://docs.autoware.org/main/reference-design/
   - https://docs.autoware.org/main/reference-design/get-started/find-your-reference-design/
   - https://docs.autoware.org/main/reference-design/get-started/build-examples/
+  - https://docs.autoware.org/main/reference-design/itri-bus/
+  - https://docs.autoware.org/main/reference-design/get-started/AutoSDV/
+  - https://docs.autoware.org/main/reference-design/get-started/Delivery/
+  - https://docs.autoware.org/main/reference-design/get-started/GoKart/
+  - https://docs.autoware.org/main/reference-design/get-started/RoboRacer/
 
 #### R3 指标与参考硬件（Metrics & Reference Hardware）
 
 - 路径：`/reference-design/metrics-hardware`
-- 状态：研究中
+- 状态：已发布
 - 一句话定位：Meta-info / Tech-info 0–5 分指标与参考硬件分类，用于横向比较平台。
 - 本节精要 / 研究要点：
   - Meta-info 指标：openness、vehicle length、hardware/software requirements、automation level、sensors、maturity、availability 等
   - Tech-info 指标：payload、cost、communication、speed、disengagement distance、power consumption 等
   - 指标采用 0–5 分级，用于横向比较平台与参考设计
   - 参考硬件分类：传感器、LiDAR、雷达、相机、GNSS/IMU、计算单元、线控、远程驾驶、车辆平台
+  - 已补齐 Meta-info 8 项（Openness、Vehicle length、Hardware/Software requirements、Automation level、Sensors、Maturity、Availability）与 Tech-info 6 项（Payload、Cost、Communication、Vehicle speed、Disengagement distance、Power consumption）0–5 定义；官方未定义 Payload 2–5/Communication 5，Vehicle speed 区间原文有重叠，Availability 4/5 原文同文
+  - 参考硬件 11 类：AD 计算机、LiDAR、雷达、相机、热成像相机、IMU/AHRS/GNSS-INS、DBW、车辆平台、远程驾驶/急停、AD Sensor Kit、完整驱动清单；代表产品与规格已整理（如 TIER IV C1/C2/C3、Ouster OS1/OSDome、Smartmicro DRVEGRD、NovAtel/SBG/Applanix、Dataspeed/PACMod、LEO Drive/TIER IV ADK）
+  - 硬件列表为社区贡献：有 ROS 2 驱动并经社区测试，但 AWF 不销售/不开发/不直接支持；热成像 FLIR ADK 无已测试 ROS 2 驱动，2.0.0 无专用热成像感知节点
 - 前置：R1 参考设计总览与选型（/reference-design/）
 - 官方引用：
   - https://docs.autoware.org/main/reference-design/metrics/
