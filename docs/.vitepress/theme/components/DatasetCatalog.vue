@@ -433,6 +433,7 @@ const isS3 = (url: string) => url.startsWith('s3://')
 }
 
 .dc-columns .dc-section {
+  min-width: 0;
   margin-top: 0;
   padding: 10px;
   border-radius: 10px;
@@ -445,9 +446,11 @@ const isS3 = (url: string) => url.startsWith('s3://')
 }
 
 .dc-download {
+  min-width: 0;
   padding: 8px 9px;
   border-radius: 8px;
   background: var(--vp-c-bg-soft);
+  overflow-wrap: anywhere;
 }
 
 .dc-download a,
