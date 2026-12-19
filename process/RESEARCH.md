@@ -3,7 +3,7 @@
 > 本文件是学习手册的研究/整理草稿，统一汇总散落的研究要点，**不随站点构建进入 `dist/`**。
 > - 官方文档基线：`autoware-documentation` `main` @ `61389adf4fdea0545d77d3b02f668a39f91d351c`（2026-12-17 提交，2026-12-18 快照）
 > - 主线版本：Autoware 2.0.0（Core 1.10.0 / Universe 0.53.1）
-> - 正式页面：`docs/` 仅保留已完成并发布的页面（目前为首页 `/`、架构总览 `/architecture/`、核心概念与仓库模型 `/architecture/concepts-repos`、架构 2.0：生成器—选择器 `/architecture/architecture-v2` 与组件栈（上）`/architecture/components-environment`）
+> - 正式页面：`docs/` 仅保留已完成并发布的页面（目前为首页 `/`、架构总览 `/architecture/`、核心概念与仓库模型 `/architecture/concepts-repos`、架构 2.0：生成器—选择器 `/architecture/architecture-v2`、组件栈（上）`/architecture/components-environment` 与组件栈（下）`/architecture/components-planning`）
 > - 附件目录：`docs/public/<模块>/`；构建后对应 `dist/<模块>/`
 > - 研究过程文档：`process/PLAN.md`、`process/TASK.md`、本文件；均不进入 `docs/` 与 `dist/`
 
@@ -284,18 +284,30 @@ Autoware 如何拆分模块、组织仓库与定义接口：先看清全景。
 #### A5 组件栈（下）：规划、控制、车辆接口（Components: Planning & Control）
 
 - 路径：`/architecture/components-planning`
-- 状态：研究中
-- 一句话定位：规划、控制与车辆接口如何把目标轨迹变成可执行的控制指令。
+- 状态：已发布
+- 一句话定位：七栈后三个组件把“去哪、怎么走”变成真实动作：Planning 产出轨迹与灯语，Control 跟踪轨迹并选择安全命令源，Vehicle Interface 把通用控制量转为线控信号并回传车辆状态。
 - 本节精要 / 研究要点：
-  - Planning 分为 mission / behavior / motion / validation 四层，输出轨迹与速度
-  - Control 通过 trajectory follower、shift decider、vehicle command gate 等生成控制指令
-  - Operation mode、MRM 与 checkers 负责故障安全与运行模式切换
-  - Vehicle interface 把控制指令转成线控信号，并回传车辆状态
+  - Planning：Mission（路线）→ Behavior（路径/可行驶区域）→ Motion（速度/轨迹）→ Validation；输出 /planning/trajectory 与转向灯/危险灯；规划 preset 控制模块开关（planning_module_preset 默认 default）
+  - Planning 模块化平台；当前实现有 scenario layer 与 behavior/motion 耦合差异；车道跟随由 behavior_path_planner 本身沿 Lanelet 中心线生成；支持插件模块、新 ROS 节点、新 scenario 扩展
+  - 规划安全：Planning Validator（latency/trajectory/intersection/rear checkers）；AEB 在 Control 是最后安全层；MRM 在 System（mrm_handler + emergency/comfortable stop operators）
+  - Control：Trajectory follower（横向 MPC 默认/pure_pursuit、纵向 PID）、Shift decider、Vehicle command gate（轨迹/外部操作员/MRM 选择 + 异常值限制）、Operation mode transition manager、External command selector/converter、Control checkers（control_validator/AEB/lane_departure/collision_detector 等）
+  - 控制命令 /control/command/control_cmd 为通用量：横向 steering_tire_angle/rotation_rate，纵向 velocity/acceleration/jerk，不含踏板/制动压力；Type 2 车辆由 raw_vehicle_cmd_converter 转为 actuation_cmd
+  - 车辆适配：Type 1 直接接受部分通用量；Type 2 需要 raw_vehicle_cmd_converter（accel/brake map、转向映射/PID、标定）；当前横向仅前轮转向；假定车辆具备 ABS/ESC
+  - Vehicle Interface：输入 control_cmd、gear/turn/hazard、control_mode_request、可选 actuation_cmd；输出 velocity/steering/gear/turn/hazard/control_mode 等状态；速度状态经 Sensing 转 twist 给 Localization
+  - Operation mode（Autoware 控制下）：Stop / Autonomous / Local / Remote；另有 Direct control；切换受诊断图（地图/定位/规划/感知/控制/车辆/系统）与 MRM DELEGATE 影响；is_in_transition 期间安全由操作员负责
+  - MRM：状态 NORMAL / MRM_OPERATING / MRM_SUCCEEDED / MRM_FAILED；行为 NONE/EMERGENCY_STOP/COMFORTABLE_STOP/PULL_OVER；autoware_launch 默认 use_pull_over=false，只用舒适停车与紧急停车；请求策略 CANCEL/DELEGATE
+  - Vehicle Interface 频率假设：状态设计 10 Hz（实际如 simple planning simulator 40 Hz）；控制命令约 33 Hz；没有手刹/大灯/喇叭/雨刮标准消息
 - 前置：A1 架构总览（/architecture/）；A4 组件栈（上）：传感、地图、定位、感知（/architecture/components-environment）
 - 官方引用：
   - https://docs.autoware.org/main/design/autoware-architecture-v1/components/planning/
   - https://docs.autoware.org/main/design/autoware-architecture-v1/components/control/
   - https://docs.autoware.org/main/design/autoware-architecture-v1/components/vehicle/
+  - https://docs.autoware.org/main/design/autoware-architecture-v1/interfaces/components/planning/
+  - https://docs.autoware.org/main/design/autoware-architecture-v1/interfaces/components/control/
+  - https://docs.autoware.org/main/design/autoware-architecture-v1/interfaces/components/vehicle-interface/
+  - https://docs.autoware.org/main/design/autoware-architecture-v1/interfaces/ad-api/features/fail-safe/
+  - https://docs.autoware.org/main/design/autoware-architecture-v1/interfaces/ad-api/features/operation_mode/
+  - https://docs.autoware.org/main/tutorials/integrating-autoware/launch-autoware/system/
 
 #### A6 接口设计（Interface Design）
 
