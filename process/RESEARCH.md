@@ -3,7 +3,7 @@
 > 本文件是学习手册的研究/整理草稿，统一汇总散落的研究要点，**不随站点构建进入 `dist/`**。
 > - 官方文档基线：`autoware-documentation` `main` @ `61389adf4fdea0545d77d3b02f668a39f91d351c`（2026-12-17 提交，2026-12-18 快照）
 > - 主线版本：Autoware 2.0.0（Core 1.10.0 / Universe 0.53.1）
-> - 正式页面：`docs/` 仅保留已完成并发布的页面（目前为首页 `/` 及架构设计 A1–A7（7/7）：`/architecture/`、`/architecture/concepts-repos`、`/architecture/architecture-v2`、`/architecture/components-environment`、`/architecture/components-planning`、`/architecture/interfaces`、`/architecture/launch-runtime`）
+> - 正式页面：`docs/` 仅保留已完成并发布的页面（目前为首页 `/`、架构设计 A1–A7（7/7）与安装 I1：`/installation/`）
 > - 附件目录：`docs/public/<模块>/`；构建后对应 `dist/<模块>/`
 > - 研究过程文档：`process/PLAN.md`、`process/TASK.md`、本文件；均不进入 `docs/` 与 `dist/`
 
@@ -369,16 +369,28 @@ Docker、源码、Core 三条路线，以及数据与模型的准备。
 #### I1 安装总览与路线选择（Installation Overview）
 
 - 路径：`/installation/`
-- 状态：研究中
-- 一句话定位：先确认平台与硬件，再在 Universe/Core、Docker/源码/Debian 之间做选择。
+- 状态：已发布
+- 一句话定位：先确认 Ubuntu + ROS 2 平台与硬件，再在 Universe/Core/Index 和 Docker/源码/Debian 之间做选择，最后准备地图与模型所在的 ~/autoware_data。
 - 本节精要 / 研究要点：
-  - 官方支持 Ubuntu 22.04 + ROS 2 Humble 与 Ubuntu 24.04 + ROS 2 Jazzy（amd64 / arm64）
-  - 推荐最低 8 核 CPU、16 GB RAM；GPU 可选，但神经网络感知与红绿灯功能需要 NVIDIA GPU
-  - Autoware Universe 包含全栈与第三方包；Core 只含基础包且无 NVIDIA 依赖
-  - 安装路线：Docker（快速开始）、源码（需要定制环境）、Debian 包（Core）
+  - 平台：Ubuntu 22.04 + Humble、Ubuntu 24.04 + Jazzy；架构 amd64/arm64；推荐 8 核 CPU、16GB RAM、NVIDIA GPU 4GB 可选；LiDAR/相机目标检测与红绿灯检测分类必须 NVIDIA GPU
+  - Universe 完整栈 + 第三方 + ML 感知/规划；Core 仅必要基础包（车道行驶、障碍物检测），无 NVIDIA 依赖且暂无神经网络目标检测；Index 是社区包注册表，非第三大版本
+  - Docker：GHCR 多架构 runtime/devel/CUDA/Core 镜像，tag 格式 `<stage>-<ros_distro>[-<date>|-<version>]`；`universe-jazzy`（无 GPU）、`universe-cuda-jazzy`、`universe-jazzy-2.0.0`、`universe-devel-jazzy`、`core-jazzy`、`core-devel-jazzy` 等；Open AD Kit 提供部署扩展；CUDA 镜像需接受 NVIDIA 许可
+  - 源码：细粒度控制/定制，推荐有经验用户；Ansible `install_dev_env` + vcs/rosdep/colcon；Core 可 `--tags core` 与 `--base-paths src/core`
+  - Debian：仅 Core；`ros-jazzy-autoware-core` 或 `ros-humble-autoware-core`；ROS build farm 版本可能旧于发布标签固定版本（2.0.0 pins core 1.10.0）；需精确版本用源码或 Core Docker
+  - 数据：`~/autoware_data/maps/` 与 `~/autoware_data/ml_models/`；`data_path` 默认 `$(env HOME)/autoware_data/ml_models`（不是整个 autoware_data），`map_path` 单独指向地图目录；`artifacts` 下载模型（如 diffusion_planner/v5.0、vad/v0.1），`demo_artifacts` 下载样例地图与 rosbag；Docker dev/basic 挂载 `~/autoware_data` 到 `/home/aw/autoware_data`
+  - 相关工具按评估需要安装（如端到端仿真器）；开发者附加设置包含 console 与网络/DDS/CycloneDDS/Zenoh/lo 组播/多机
+  - 决策：先跑丰富功能 → Docker Universe；改代码/调试 → 源码 Universe 或 Docker devel/devcontainer；仅 Core/无 GPU → Core Docker/源码/Debian；社区包 → 源码 + Index
 - 前置：H1 首页总览（/）
 - 官方引用：
   - https://docs.autoware.org/main/installation/
+  - https://docs.autoware.org/main/installation/autoware/docker-installation/
+  - https://docs.autoware.org/main/installation/autoware/source-installation/
+  - https://docs.autoware.org/main/installation/autoware/core-docker-installation/
+  - https://docs.autoware.org/main/installation/autoware/core-source-installation/
+  - https://docs.autoware.org/main/installation/autoware/core-debian-installation/
+  - https://docs.autoware.org/main/installation/autoware/autoware-index/
+  - https://docs.autoware.org/main/installation/related-tools/
+  - https://docs.autoware.org/main/installation/additional-settings-for-developers/
 
 #### I2 Docker 安装（Universe）（Docker Installation）
 

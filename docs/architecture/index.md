@@ -54,7 +54,7 @@ description: Autoware 2.0.0 的分层全景：microautonomy、Core/Universe/Inde
 | 架构 2.0 | Generator 输出候选轨迹，Selector 做安全检查与排序；2.0.0 中仅单个生成器生效 | 架构 2.0 |
 | 接口 | 三类接口（AD API / 组件 / 局部）与四种通信方式 | [接口设计](/architecture/interfaces) |
 | 启动装配 | `autoware_launch` 提供 planning、logging、e2e 三类启动配置 | [启动与运行架构](/architecture/launch-runtime) |
-| 版本与平台 | 主线 Autoware 2.0.0；支持 Ubuntu 22.04 + Humble 与 24.04 + Jazzy | 安装总览 |
+| 版本与平台 | 主线 Autoware 2.0.0；支持 Ubuntu 22.04 + Humble 与 24.04 + Jazzy | [安装总览](/installation/) |
 | 数据目录 | 地图、模型等默认位于 `~/autoware_data`（如 `maps`、`ml_models`） | 数据准备 |
 | 验证入口 | 先跑规划仿真，再进入场景、Rosbag 回放、AWSIM 或场景评测 | 仿真总览 |
 | 参考设计 | Deployment Profile + Reference Software Stack，按 TRL 等四问选择 | 参考设计总览 |
@@ -175,7 +175,7 @@ Sensing ──► Map / Localization / Perception ──► Planning ──► C
 
 | 你的目标 | 先读 | 再读 | 对应路线 |
 |---|---|---|---|
-| 第一次跑起来 | 安装总览 → Docker 安装 → 数据准备 | 规划仿真主流程 → 基础场景 → Rosbag 回放 → AWSIM | 快速跑通 |
+| 第一次跑起来 | [安装总览](/installation/) → Docker 安装 → 数据准备 | 规划仿真主流程 → 基础场景 → Rosbag 回放 → AWSIM | 快速跑通 |
 | 理解系统设计 | 本页 → [核心概念与仓库模型](/architecture/concepts-repos) → [接口设计](/architecture/interfaces) | [架构 2.0](/architecture/architecture-v2) → [组件栈（上）](/architecture/components-environment) → [组件栈（下）](/architecture/components-planning) → [启动与运行架构](/architecture/launch-runtime) | 架构理解 |
 | 部署到实车 | 教程总览 → 实车集成总体流程 | 车辆/传感模型与标定 → 车辆接口 → 建图与地图 → 启动调参与评测 | 实车集成 |
 | 用数据与模型 | 数据集总览 → 数据集详解与下载 | 模型训练与部署 → 数据匿名化 → 场景评测 | 数据与模型 |

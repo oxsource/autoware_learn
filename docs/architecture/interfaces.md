@@ -190,7 +190,8 @@ Control 组件
 - [组件栈（下）：规划、控制、车辆接口](/architecture/components-planning)
 - 本页：接口设计
 - [启动与运行架构](/architecture/launch-runtime)
-- 延伸阅读（整理中）：安装总览、源码安装、Docker 安装
+- [安装总览与路线选择](/installation/)
+- 延伸阅读（整理中）：源码安装、Docker 安装
 
 ## 原始文档引用
 

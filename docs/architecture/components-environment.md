@@ -344,7 +344,8 @@ Perception 基于 Sensing 提供的数据识别周围环境，为 Planning 提�
 - [组件栈（下）：规划、控制、车辆接口](/architecture/components-planning)
 - [接口设计](/architecture/interfaces)
 - [启动与运行架构](/architecture/launch-runtime)
-- 延伸阅读（整理中）：安装总览、规划仿真主流程、建图与地图、开发与调试技巧
+- [安装总览与路线选择](/installation/)
+- 延伸阅读（整理中）：规划仿真主流程、建图与地图、开发与调试技巧
 
 ## 原始文档引用
 

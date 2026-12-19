@@ -31,7 +31,8 @@ export default defineConfig({
 
     nav: [
       { text: '首页', link: '/' },
-      { text: '架构设计', link: '/architecture/', activeMatch: '^/architecture/' }
+      { text: '架构设计', link: '/architecture/', activeMatch: '^/architecture/' },
+      { text: '安装', link: '/installation/', activeMatch: '^/installation/' }
     ],
 
     sidebar: {
@@ -47,6 +48,12 @@ export default defineConfig({
             { text: '接口设计', link: '/architecture/interfaces' },
             { text: '启动与运行架构', link: '/architecture/launch-runtime' }
           ]
+        }
+      ],
+      '/installation/': [
+        {
+          text: '二、安装',
+          items: [{ text: '安装总览与路线选择', link: '/installation/' }]
         }
       ]
     },
