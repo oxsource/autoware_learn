@@ -3,7 +3,7 @@
 > 本文件是学习手册的研究/整理草稿，统一汇总散落的研究要点，**不随站点构建进入 `dist/`**。
 > - 官方文档基线：`autoware-documentation` `main` @ `61389adf4fdea0545d77d3b02f668a39f91d351c`（2026-12-17 提交，2026-12-18 快照）
 > - 主线版本：Autoware 2.0.0（Core 1.10.0 / Universe 0.53.1）
-> - 正式页面：`docs/` 仅保留已完成并发布的页面（目前为首页 `/`、架构设计 A1–A7（7/7）、安装 I1–I6（6/6）、仿真 S1–S8（8/8）、教程 T1–T8（8/8）、参考设计 R1–R3（3/3）、数据集 D1–D3（3/3）与知识索引 K1（1/5，K2–K5 待发布））：数据集含 `/datasets/`、`/datasets/catalog`、`/datasets/anonymization`；知识索引当前含 `/knowledge/`；发布路由集合同步维护在 `docs/.vitepress/data/published.ts`）
+> - 正式页面：`docs/` 仅保留已完成并发布的页面（41/41 全部发布：首页 `/`、架构设计 A1–A7（7/7）、安装 I1–I6（6/6）、仿真 S1–S8（8/8）、教程 T1–T8（8/8）、参考设计 R1–R3（3/3）、数据集 D1–D3（3/3）与知识索引 K1–K5（5/5））：数据集含 `/datasets/`、`/datasets/catalog`、`/datasets/anonymization`；知识索引含 `/knowledge/`、`/knowledge/roadmap`、`/knowledge/official-index`、`/knowledge/glossary`、`/knowledge/cheatsheet`；发布路由集合同步维护在 `docs/.vitepress/data/published.ts`）
 > - 附件目录：`docs/public/<模块>/`；构建后对应 `dist/<模块>/`
 > - 研究过程文档：`process/PLAN.md`、`process/TASK.md`、本文件；均不进入 `docs/` 与 `dist/`
 
@@ -982,6 +982,7 @@ Docker、源码、Core 三条路线，以及数据与模型的准备。
   - 已新增 `docs/.vitepress/data/published.ts` 发布集合并接入 KnowledgeGraph：41 个规划节点中未发布页面（K2–K5）显示虚线“待发布”、禁用跳转；列表卡片同样禁用；发布后只需更新发布集合
   - 修复 1440px 下图谱越界被侧栏遮挡：viewBox 缩为 1050×900、COL_GAP 136、NODE_W 150 并移除超宽 CSS；K1 手机默认列表视图正常
   - 六方向精要卡片（每方向 4 要点 + 必读页面）、读图说明、学习规划表与误区已交付；已注册 KnowledgeGraph 主题组件
+  - K2–K5 发布后发布集合已包含全部 41 页，图谱 41 节点全部可跳转、无待发布节点；CK1 增强搜索（含 keyPoints）、详情邻接（前置/后续链接）与空结果提示；K1 新增 PageIndex 全站页面索引（CK4）
 - 前置：H1 首页总览（/）
 - 官方引用：
   - https://docs.autoware.org/main/
@@ -989,13 +990,14 @@ Docker、源码、Core 三条路线，以及数据与模型的准备。
 #### K2 学习路线（Learning Roadmap）
 
 - 路径：`/knowledge/roadmap`
-- 状态：研究中
+- 状态：已发布
 - 一句话定位：4 条按目标划分的学习路线：每条含阶段目标、必读页面与过关检查点。
 - 本节精要 / 研究要点：
   - 4 条路线：快速跑通、架构理解、实车集成、数据与模型
   - 每条路线包含阶段目标、必读页面与过关检查点
   - 按目标选一条路线走完，不必从第一页线性读到最后
   - 路线中的页面都可回到文末官方原文深入核对
+  - 已交付：路线选择表、路线关系图、四条路线 4/3/4/4 阶段表（目标/必读页面/过关检查点）、自测方式、完成标志与误区；所有阶段页面均已发布可跳转
 - 前置：K1 知识图谱与六方向精要（/knowledge/）
 - 官方引用：
   - https://docs.autoware.org/main/
@@ -1003,13 +1005,14 @@ Docker、源码、Core 三条路线，以及数据与模型的准备。
 #### K3 官方文档全景索引（Official Documentation Index）
 
 - 路径：`/knowledge/official-index`
-- 状态：研究中
+- 状态：已发布
 - 一句话定位：官方 6 个方向与 Home / Contributing / Community 到本站页面的映射表。
 - 本节精要 / 研究要点：
   - 把官方 6 个方向以及 Home / Contributing / Community 映射到本站页面
   - 每条标注官方 URL、必掌握要点与优先级（必读/选读/查阅）
   - 适合查漏补缺，或判断某个主题在官方文档中的原文位置
   - 遇到与官方不一致时，以官方链接原文为准
+  - 已交付 `OfficialIndex` 组件（33 条映射：必读 14/选读 8/查阅 11；方向/优先级/关键词筛选、重置、官方 URL 外链、本站页面映射、空结果）；页面补充九个官方入口说明、筛选技巧与本站/官方关系
 - 前置：K1 知识图谱与六方向精要（/knowledge/）
 - 官方引用：
   - https://docs.autoware.org/main/
@@ -1017,13 +1020,15 @@ Docker、源码、Core 三条路线，以及数据与模型的准备。
 #### K4 术语速查表（Glossary）
 
 - 路径：`/knowledge/glossary`
-- 状态：研究中
+- 状态：已发布
 - 一句话定位：80+ Autoware / ROS 2 中英术语，按主题分组并支持搜索与跳转。
 - 本节精要 / 研究要点：
   - 80+ Autoware / ROS 2 中英术语，按主题分组
   - 覆盖 Core/Universe/Index、microautonomy、Generator/Selector、AD API、Lanelet2、PCD、EKF、NDT、MRM、TRL、ODD、PoV/LSA、E2E、rosbag、MCAP、AWSIM 等
   - 支持关键词搜索、分组筛选，并可跳转到相关页面
   - 术语解释为学习整理；规范定义以官方文档与标准为准
+  - 实际数据 133 条术语分 8 组：ROS 2 基础 24、架构与仓库 20、组件与算法 19、安装与工具 17、实车集成 17、仿真 9、数据与模型 12、参考设计与指标 15
+  - 已交付 `GlossaryTable`（搜索/分组计数/重置/清空/空结果/相关页面跳转）；页面补充搜索技巧、易混术语速记（Core/Universe/Index、NDT/EKF、MRM/AEB、PoV/LSA/Off-road 等）
 - 前置：H1 首页总览（/）
 - 官方引用：
   - https://docs.autoware.org/main/
@@ -1031,13 +1036,14 @@ Docker、源码、Core 三条路线，以及数据与模型的准备。
 #### K5 命令与场景速查卡（Commands & Scenarios Cheatsheet）
 
 - 路径：`/knowledge/cheatsheet`
-- 状态：研究中
+- 状态：已发布
 - 一句话定位：把安装、仿真、教程、数据集与排障中的高频命令集中成可复制速查卡。
 - 本节精要 / 研究要点：
   - 按方向分组的可复制命令与要点：安装、仿真、教程、数据集、验收与排障
   - 涵盖 vcs/rosdep/colcon、三类 launch、ros2 bag play、S3/Drive 下载、匿名化等高频操作
   - 命令注明执行目录与 source 前提；保留官方原始写法
   - 命令参数以官方文档与对应页面引用为准
+  - 已交付分组命令：使用前检查、Docker/源码/Core/artifacts（含 --skip-tags nvidia）、三类 launch、API 服务、RViz 快捷键与场景表、描述包/实车启动/分片点云/vcs/colcon graph/rqt、applanix_msgs/AWS CLI、AutoCore、匿名化与 controller/PlotJuggler；附排障入口表
 - 前置：I1 安装总览与路线选择（/installation/）；T1 教程总览与阅读地图（/tutorials/）
 - 官方引用：
   - https://docs.autoware.org/main/

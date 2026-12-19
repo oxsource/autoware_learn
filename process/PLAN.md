@@ -297,8 +297,12 @@ autoware_learn/
 │   │   ├── index.md                     # 已发布：数据集总览与使用方式
 │   │   ├── catalog.md                   # 已发布：数据集详解与下载
 │   │   └── anonymization.md             # 已发布：数据匿名化与共享
-│   ├── knowledge/                       # 七、知识索引（1/5 已发布）
-│   │   └── index.md                     # 已发布：知识图谱与六方向精要（K2–K5 待发布）
+│   ├── knowledge/                       # 七、知识索引（5/5 已发布）
+│   │   ├── index.md                     # 已发布：知识图谱与六方向精要
+│   │   ├── roadmap.md                   # 已发布：学习路线
+│   │   ├── official-index.md            # 已发布：官方文档全景索引
+│   │   ├── glossary.md                  # 已发布：术语速查表
+│   │   └── cheatsheet.md                # 已发布：命令与场景速查卡
 │   └── .vitepress/
 │       ├── config.mts
 │       ├── data/{topology,official-index,glossary,scenarios,datasets,summary,published}.ts
@@ -359,7 +363,7 @@ autoware_learn/
 
 ### M2 内容完成
 
-> 执行状态：`[~]` 进行中（2026-12-18，`H1` 已完成；2026-12-19，`A1`–`A7`、`CA1`–`CA6`、`I1`–`I6`、`CI1`–`CI3`、`S1`–`S8`、`CS1`–`CS3`、`T1`–`T8`、`CT1`–`CT2`、`R1`–`R3`、`D1`–`D3`、`CR1`–`CR4`、`K1` 已完成；进度见 `TASK.md`）。
+> 执行状态：`[~]` 进行中（2026-12-18，`H1` 已完成；2026-12-19，`A1`–`A7`、`CA1`–`CA6`、`I1`–`I6`、`CI1`–`CI3`、`S1`–`S8`、`CS1`–`CS3`、`T1`–`T8`、`CT1`–`CT2`、`R1`–`R3`、`D1`–`D3`、`CR1`–`CR4`、`K1`–`K5`、`CK1`–`CK4` 已完成，M2 内容与组件仅剩 V1–V4 验收；进度见 `TASK.md`）。
 
 - 架构 7 + 安装 6 + 仿真 8 + 教程 8 + 参考设计 3 + 数据集 3 + 知识索引 5 全部完成，无未完成占位。
 - 每页具备：一句话定位、本节精要 3–5 条、结构化正文（表格/步骤/命令）、常见坑、相关页面、官方原文链接。

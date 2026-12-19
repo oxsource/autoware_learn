@@ -22,6 +22,9 @@ import GuidelineCards from './components/GuidelineCards.vue'
 import MetricMatrix from './components/MetricMatrix.vue'
 import DatasetCatalog from './components/DatasetCatalog.vue'
 import KnowledgeGraph from './components/KnowledgeGraph.vue'
+import GlossaryTable from './components/GlossaryTable.vue'
+import OfficialIndex from './components/OfficialIndex.vue'
+import PageIndex from './components/PageIndex.vue'
 
 export default {
   extends: DefaultTheme,
@@ -46,5 +49,8 @@ export default {
     app.component('MetricMatrix', MetricMatrix)
     app.component('DatasetCatalog', DatasetCatalog)
     app.component('KnowledgeGraph', KnowledgeGraph)
+    app.component('GlossaryTable', GlossaryTable)
+    app.component('OfficialIndex', OfficialIndex)
+    app.component('PageIndex', PageIndex)
   }
 } satisfies Theme

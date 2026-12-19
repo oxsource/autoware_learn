@@ -35,5 +35,9 @@ export const publishedRoutes = new Set([
   '/datasets/',
   '/datasets/catalog',
   '/datasets/anonymization',
-  '/knowledge/'
+  '/knowledge/',
+  '/knowledge/roadmap',
+  '/knowledge/official-index',
+  '/knowledge/glossary',
+  '/knowledge/cheatsheet'
 ])

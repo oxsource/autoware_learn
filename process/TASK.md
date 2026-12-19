@@ -39,10 +39,10 @@
 ### 当前状态
 
 - **当前阶段**：M2 内容与组件（进行中）
-- **当前任务**：`K2` 学习路线（下一步立即执行）
-- **下一步顺序**：`K2` → `K3` → `K4` → `K5` → `CK1` → `CK2` → `CK3` → `CK4`（下一批 8 个任务：知识索引剩余 4 页 + 4 个组件，完成后进入 M2 验收）
-- **已完成里程碑**：M0（基线冻结）、M1（地基可预览，4 个基础组件 + 41 路由占位，验收记录见第 8 节）；M2 已完成 `H1`、`A1`–`A7`、`CA1`–`CA6`、`I1`–`I6`、`CI1`–`CI3`、`S1`–`S8`、`CS1`–`CS3`、`T1`–`T8`、`CT1`–`CT2`、`R1`–`R3`、`D1`–`D3`、`CR1`–`CR4`、`K1`
-- **目录策略**：正式页面在 `docs/`（当前为首页、架构设计 7 页 A1–A7、安装 6 页 I1–I6、仿真 8 页 S1–S8、教程 8 页 T1–T8、参考设计 3 页 R1–R3、数据集 3 页 D1–D3 与知识索引 1 页 K1；K2–K5 待发布）；研究单文件 `process/RESEARCH.md`；过程文档 `process/`；附件 `docs/public/<模块>/` → `dist/<模块>/`
+- **当前任务**：`V1` 构建与死链检查（下一步立即执行）
+- **下一步顺序**：`V1` → `V2` → `V3` → `V4` → `M3-01` → `M3-02` → `M3-03` → `M3-04`（下一批 8 个任务：M2 验收 4 项 + GitHub Pages/Nginx/Docker/部署说明 4 项，完成后进入最终交付收尾）
+- **已完成里程碑**：M0（基线冻结）、M1（地基可预览，4 个基础组件 + 41 路由占位，验收记录见第 8 节）；M2 已完成 `H1`、`A1`–`A7`、`CA1`–`CA6`、`I1`–`I6`、`CI1`–`CI3`、`S1`–`S8`、`CS1`–`CS3`、`T1`–`T8`、`CT1`–`CT2`、`R1`–`R3`、`D1`–`D3`、`CR1`–`CR4`、`K1`、`K2`–`K5`、`CK1`–`CK4`
+- **目录策略**：正式页面在 `docs/`（41/41 全部发布：首页、架构设计 7 页 A1–A7、安装 6 页 I1–I6、仿真 8 页 S1–S8、教程 8 页 T1–T8、参考设计 3 页 R1–R3、数据集 3 页 D1–D3 与知识索引 5 页 K1–K5）；研究单文件 `process/RESEARCH.md`；过程文档 `process/`；附件 `docs/public/<模块>/` → `dist/<模块>/`
 - **已冻结基线**：`autoware-documentation` `main` @ `61389adf4fdea0545d77d3b02f668a39f91d351c`（2026-12-17 提交，2026-12-18 快照）/ Autoware 2.0.0
 - **必需口径速记**：
   - 规模：41 页 = 首页 1 + 架构 7 + 安装 6 + 仿真 8 + 教程 8 + 参考设计 3 + 数据集 3 + 知识索引 5
@@ -67,11 +67,11 @@
 |---|---:|---:|---:|---:|---|
 | M0 方案冻结与基线 | 4 | 4 | 0 | 0 | `[x]` 已完成 |
 | M1 地基可预览 | 16 | 16 | 0 | 0 | `[x]` 已完成 |
-| M2 内容与组件 | 67 | 55 | 0 | 12 | `[~]` 进行中 |
+| M2 内容与组件 | 67 | 63 | 0 | 4 | `[~]` 进行中 |
 | M3 部署与最终验收 | 10 | 0 | 0 | 10 | `[ ]` 待办 |
-| **合计** | **97** | **75** | **0** | **22** | — |
+| **合计** | **97** | **83** | **0** | **14** | — |
 
-交付物进度：正式页面 37/41（`H1`、`A1`–`A7`、`I1`–`I6`、`S1`–`S8`、`T1`–`T8`、`R1`–`R3`、`D1`–`D3`、`K1` 已发布；其余 4 页 K2–K5 研究要点合并至 `process/RESEARCH.md`，不生成占位 md）；交互组件完整度 19/23（`HomeLanding`、`ArchLayers`、`RepoLayers`、`GeneratorSelector`、`ComponentFlow`、`InterfaceMatrix`、`LaunchArchitecture`、`InstallDecision`、`InstallFlow`、`DataLayoutTree`、`SimCompare`、`SimWorkflow`、`ScenarioCards`、`TutorialPipeline`、`MapCreationFlow`、`ReferenceDecision`、`GuidelineCards`、`MetricMatrix`、`DatasetCatalog` 完整；`ReferenceDecision`/`GuidelineCards`/`MetricMatrix` 已分别接入 R1/R2/R3，`DatasetCatalog` 已接入 D1/D2；`KnowledgeGraph` 已注册并接入 K1（已具备筛选/搜索/邻接高亮/拖拽缩放/列表视图与待发布节点禁用，CK1 再做完整验收）；`GlossaryTable`/`OfficialIndex` 待 CK2/CK3，`PageIndex` 待 CK4 完整启用）；附件目录：7 个模块已在 `docs/public/<模块>/` 预留并映射到 `dist/<模块>/`；部署文件 0/4；README 0/1。
+交付物进度：正式页面 41/41 全部发布（`H1`、`A1`–`A7`、`I1`–`I6`、`S1`–`S8`、`T1`–`T8`、`R1`–`R3`、`D1`–`D3`、`K1`–`K5`；无占位 md）；交互组件完整度 23/23（`KnowledgeGraph` 完成 CK1：方向/优先级筛选、搜索含 keyPoints、邻接高亮与前置/后续详情、拖拽/缩放/重置、空结果提示、待发布禁用与发布集统一；`GlossaryTable` 完成 CK2：8 组筛选/搜索/重置/跳转；`OfficialIndex` 完成 CK3：方向/优先级/关键词筛选 + 本站页面映射；`PageIndex` 完成 CK4：全部 41 页按方向/关键词索引并接入 K1）；附件目录：7 个模块已在 `docs/public/<模块>/` 预留并映射到 `dist/<模块>/`；部署文件 0/4；README 0/1。
 
 ---
 
@@ -202,14 +202,14 @@
 | ID | 任务 | 路径 / 文件 | 产出要点 | 依赖 | 状态 |
 |---|---|---|---|---|---|
 | K1 | 知识图谱与六方向精要 | `/knowledge/` | 覆盖 41 页节点的交互图谱 + 六方向精要总结（每方向 3–5 条 + 必读页面） | 2E 完成、链接冻结 | `[x]` |
-| K2 | 学习路线 | `/knowledge/roadmap` | 4 条路线（快速跑通/架构理解/实车集成/数据与模型），含目标、必读页面、过关检查点 | 2E 完成 | `[ ]` |
-| K3 | 官方文档全景索引 | `/knowledge/official-index` | 6 方向 + Home/Contributing/Community 映射、官方 URL、要点、对应页面、优先级 | 2E 完成 | `[ ]` |
-| K4 | 术语速查表 | `/knowledge/glossary` | 80+ 术语，分组筛选与跳转 | M1-08 | `[ ]` |
-| K5 | 命令与场景速查卡 | `/knowledge/cheatsheet` | 按方向分组的可复制命令（安装/仿真/教程/数据集）与排障入口 | 2E 完成 | `[ ]` |
-| CK1 | `KnowledgeGraph` 完整 | `theme/components/KnowledgeGraph.vue` | 六方向筛选、邻接高亮、搜索、拖拽/缩放/重置、跳转；手机触控与列表视图完整 | M1-14、K1 | `[ ]` |
-| CK2 | `GlossaryTable` | `theme/components/GlossaryTable.vue` | 分组筛选、搜索、跳转 | K4 | `[ ]` |
-| CK3 | `OfficialIndex` | `theme/components/OfficialIndex.vue` | 映射表筛选与优先级筛选 | K3 | `[ ]` |
-| CK4 | `PageIndex` 完整 | `theme/components/PageIndex.vue` | 全站页面按方向/关键词索引，与拓扑数据一致 | M1-13 | `[ ]` |
+| K2 | 学习路线 | `/knowledge/roadmap` | 4 条路线（快速跑通/架构理解/实车集成/数据与模型），含目标、必读页面、过关检查点 | 2E 完成 | `[x]` |
+| K3 | 官方文档全景索引 | `/knowledge/official-index` | 6 方向 + Home/Contributing/Community 映射、官方 URL、要点、对应页面、优先级 | 2E 完成 | `[x]` |
+| K4 | 术语速查表 | `/knowledge/glossary` | 80+ 术语，分组筛选与跳转 | M1-08 | `[x]` |
+| K5 | 命令与场景速查卡 | `/knowledge/cheatsheet` | 按方向分组的可复制命令（安装/仿真/教程/数据集）与排障入口 | 2E 完成 | `[x]` |
+| CK1 | `KnowledgeGraph` 完整 | `theme/components/KnowledgeGraph.vue` | 六方向筛选、邻接高亮、搜索、拖拽/缩放/重置、跳转；手机触控与列表视图完整 | M1-14、K1 | `[x]` |
+| CK2 | `GlossaryTable` | `theme/components/GlossaryTable.vue` | 分组筛选、搜索、跳转 | K4 | `[x]` |
+| CK3 | `OfficialIndex` | `theme/components/OfficialIndex.vue` | 映射表筛选与优先级筛选 | K3 | `[x]` |
+| CK4 | `PageIndex` 完整 | `theme/components/PageIndex.vue` | 全站页面按方向/关键词索引，与拓扑数据一致 | M1-13 | `[x]` |
 
 ### 2G M2 验收与同步
 
@@ -349,3 +349,12 @@
 | 2026-12-19 | 完成 M2-CR4 `DatasetCatalog`：实现三数据集卡片切换、传感器/内容、下载入口、可复制命令、Istanbul topic 表、消息说明、回放/风险与三数据集对比表；支持 `initialDataset`；扩展 `data/datasets.ts`（topics/messages/commands/cautions 等）；注册主题组件并接入 D1、D2；构建与桌面验证通过 |
 | 2026-12-19 | 完成 M2-K1 知识图谱与六方向精要：交付 `/knowledge/`；接入并注册 `KnowledgeGraph`，新增共享 `data/published.ts` 发布集与待发布节点禁用（41 规划节点中 K2–K5 显示虚线待发布）、修复 1440px 下图谱溢出/遮挡并压缩几何适配内容列；六方向精要卡片（每方向 4 条 + 必读链接）、读图说明、学习路径与误区；加入知识索引导航/侧边栏/首页发布集；构建与桌面/手机列表视图验证通过 |
 | 2026-12-19 | 完成数据集与知识索引首批批次验收：`npm run build` 通过；构建产物 38 个页面内部链接/锚点检查 0 错误（含相对链接解析）；38 条路由全部 200；R1–R3、D1–D3、K1 与组件桌面 1440px/手机 390px 截图走查通过；修复 K1 粗体中文引号渲染与图谱响应式布局 |
+| 2026-12-19 | 完成 M2-K2 学习路线：交付 `/knowledge/roadmap`；覆盖四条路线（快速跑通/架构理解/实车集成/数据与模型）的目标、阶段表（目标/必读页面/过关检查点）、路线关系图、选择表、自测方式与误区；所有阶段页面均可跳转；构建与桌面/手机验证通过 |
+| 2026-12-19 | 完成 M2-K3 官方文档全景索引：交付 `/knowledge/official-index`；接入 `OfficialIndex`，覆盖 33 条官方映射（必读 14/选读 8/查阅 11）、9 个官方入口说明、筛选/搜索/重置、官方 URL 与本站页面映射、优先级说明与边界；构建与桌面/手机验证通过 |
+| 2026-12-19 | 完成 M2-K4 术语速查表：交付 `/knowledge/glossary`；接入 `GlossaryTable`（133 条术语、8 组计数、搜索/分组/重置、空结果提示、相关页面跳转）；补充搜索技巧、易混术语速记与学习边界；构建与桌面/手机验证通过 |
+| 2026-12-19 | 完成 M2-K5 命令与场景速查卡：交付 `/knowledge/cheatsheet`；按使用前/安装构建/仿真操作/实车与建图调试/数据集与匿名化/排障入口分组，含 `$HOME`、source 前提、三类 launch、RViz 快捷键与场景表、applanix_msgs/AWS CLI、匿名化与验证命令；构建与桌面验证通过 |
+| 2026-12-19 | 完成 M2-CK1 `KnowledgeGraph` 完整：增强搜索匹配 keyPoints、节点详情邻接（前置/后续可点击链接）、无结果提示、保留待发布禁用与 `published.ts` 统一发布集；更新发布集纳入 K2–K5 后 41 节点全部可跳转；修复图谱布局与移动端列表/触控交互，已接入 K1；构建与桌面/手机验证通过 |
+| 2026-12-19 | 完成 M2-CK2 `GlossaryTable`：分组 chips（含计数）、关键词搜索、清空/重置、按组 sections、术语卡片与相关页面链接、无结果状态；注册主题组件并接入 K4；构建与桌面/手机验证通过 |
+| 2026-12-19 | 完成 M2-CK3 `OfficialIndex`：方向/优先级 chips 与关键词搜索、结果计数、官方 URL 外链、本站页面标签与优先级徽章、空结果/重置；注册主题组件并接入 K3；构建与桌面/手机验证通过 |
+| 2026-12-19 | 完成 M2-CK4 `PageIndex` 完整：注册主题组件并接入 K1“全站页面索引”；按方向/关键词过滤 41 页、显示摘要与前置页面、withBase 跳转；与拓扑数据一致；构建与桌面/手机验证通过 |
+| 2026-12-19 | 完成知识索引批次验收：`npm run build` 通过；构建产物 42 个页面内部链接/锚点检查 0 错误；42 条路由全部 200（41 正式页 + 首页）；K1–K5 与 OfficialIndex/GlossaryTable/PageIndex/KnowledgeGraph 桌面 1440px 与手机 390px 截图走查通过；同步发布集、导航/侧边栏、交叉链接与过程文档 |

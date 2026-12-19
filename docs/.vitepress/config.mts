@@ -121,7 +121,13 @@ export default defineConfig({
       '/knowledge/': [
         {
           text: '七、知识索引',
-          items: [{ text: '知识图谱与六方向精要', link: '/knowledge/' }]
+          items: [
+            { text: '知识图谱与六方向精要', link: '/knowledge/' },
+            { text: '学习路线', link: '/knowledge/roadmap' },
+            { text: '官方文档全景索引', link: '/knowledge/official-index' },
+            { text: '术语速查表', link: '/knowledge/glossary' },
+            { text: '命令与场景速查卡', link: '/knowledge/cheatsheet' }
+          ]
         }
       ]
     },

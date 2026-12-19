@@ -88,7 +88,7 @@ function matches(page: PageNode): boolean {
   if (selectedCategory.value !== 'all' && page.category !== selectedCategory.value) return false
   const q = query.value.trim().toLowerCase()
   if (!q) return true
-  return `${page.pageId} ${page.label} ${page.en} ${page.summary} ${page.to}`
+  return `${page.pageId} ${page.label} ${page.en} ${page.summary} ${page.to} ${page.keyPoints.join(' ')}`
     .toLowerCase()
     .includes(q)
 }
@@ -109,6 +109,23 @@ const listGroups = computed(() =>
 const activeNode = computed<PageNode | null>(() =>
   hoverId.value ? (pageMap[hoverId.value] ?? null) : null
 )
+
+const activeNeighbors = computed(() => {
+  const pre: PageNode[] = []
+  const next: PageNode[] = []
+  if (!hoverId.value) return { pre, next }
+  for (const edge of edges) {
+    if (edge.to === hoverId.value) {
+      const page = pageMap[edge.from]
+      if (page) pre.push(page)
+    }
+    if (edge.from === hoverId.value) {
+      const page = pageMap[edge.to]
+      if (page) next.push(page)
+    }
+  }
+  return { pre, next }
+})
 
 const neighborIds = computed(() => {
   const ids = new Set<string>()
@@ -492,6 +509,13 @@ onBeforeUnmount(() => {
         </g>
       </svg>
 
+      <div
+        v-if="filteredPages.length === 0"
+        class="kg-empty kg-empty-graph"
+      >
+        没有匹配的节点，换个关键词或方向试试。
+      </div>
+
       <div class="kg-detail" aria-live="polite">
         <template v-if="activeNode">
           <div class="kg-detail-head">
@@ -504,6 +528,31 @@ onBeforeUnmount(() => {
             <strong>{{ activeNode.label }}</strong>
           </div>
           <p>{{ activeNode.summary }}</p>
+          <div
+            v-if="activeNeighbors.pre.length || activeNeighbors.next.length"
+            class="kg-detail-neighbors"
+          >
+            <template v-if="activeNeighbors.pre.length">
+              <span>前置</span>
+              <a
+                v-for="page in activeNeighbors.pre"
+                :key="`pre-${page.id}`"
+                :href="isPublished(page) ? withBase(page.to) : undefined"
+              >
+                {{ page.pageId }} {{ page.label }}
+              </a>
+            </template>
+            <template v-if="activeNeighbors.next.length">
+              <span>后续</span>
+              <a
+                v-for="page in activeNeighbors.next"
+                :key="`next-${page.id}`"
+                :href="isPublished(page) ? withBase(page.to) : undefined"
+              >
+                {{ page.pageId }} {{ page.label }}
+              </a>
+            </template>
+          </div>
           <a v-if="isPublished(activeNode)" :href="withBase(activeNode.to)">打开页面 →</a>
           <span v-else class="kg-detail-pending">该页面将在后续批次发布</span>
         </template>
@@ -1035,5 +1084,48 @@ onBeforeUnmount(() => {
 .kg-card.is-pending:hover {
   transform: none;
   border-color: var(--vp-c-divider);
+}
+
+.kg-detail-neighbors {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+  margin: 4px 0 7px;
+  font-size: 11px;
+}
+
+.kg-detail-neighbors > span {
+  font-weight: 700;
+  color: var(--vp-c-text-3);
+}
+
+.kg-detail-neighbors a {
+  display: inline-flex;
+  padding: 2px 6px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 6px;
+  background: var(--vp-c-bg-soft);
+  color: var(--vp-c-text-2);
+  font-size: 10.5px;
+  font-weight: 500;
+}
+
+.kg-detail-neighbors a:hover {
+  border-color: var(--vp-c-brand-1);
+  color: var(--vp-c-brand-1);
+  text-decoration: none;
+}
+
+.kg-empty-graph {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+  padding: 12px 16px;
+  border: 1px dashed var(--vp-c-divider);
+  border-radius: 10px;
+  background: var(--vp-c-bg);
 }
 </style>
